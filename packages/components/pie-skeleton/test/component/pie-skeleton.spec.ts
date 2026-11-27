@@ -516,6 +516,74 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('prop applicability', () => {
+        // `lines` and `stars` only apply to their own variant; `borderRadius` and `aspectRatio`
+        // only apply to `box`; `width` is ignored by `circle` and `star` (covered by the circle and
+        // star sizing tests above).
+        const nonTextVariants = ['box', 'circle', 'pill', 'star'];
+        const nonStarVariants = ['box', 'circle', 'pill', 'text'];
+        const nonBoxVariants = ['circle', 'pill', 'text', 'star'];
+
+        // A height valid for the variant, so the ignored prop is the only variable.
+        const heightFor = (variant: string) => (variant === 'text' ? 'font-body-l' : '48px');
+
+        test.describe('lines', () => {
+            nonTextVariants.forEach((variant) => {
+                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+                    // Arrange
+                    const skeleton = await loadSkeleton(page, {
+                        variant, width: '200px', height: heightFor(variant), lines: 5,
+                    });
+
+                    // Assert - no text lines are rendered
+                    await expect(skeleton.lineLocator).toHaveCount(0);
+                });
+            });
+        });
+
+        test.describe('stars', () => {
+            nonStarVariants.forEach((variant) => {
+                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+                    // Arrange
+                    const skeleton = await loadSkeleton(page, {
+                        variant, width: '200px', height: heightFor(variant), stars: 5,
+                    });
+
+                    // Assert - no stars are rendered
+                    await expect(skeleton.starLocator).toHaveCount(0);
+                });
+            });
+        });
+
+        test.describe('borderRadius', () => {
+            nonBoxVariants.forEach((variant) => {
+                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+                    // Arrange
+                    const skeleton = await loadSkeleton(page, {
+                        variant, width: '200px', height: heightFor(variant), borderRadius: 'radius-rounded-g',
+                    });
+
+                    // Assert - the radius class is not applied
+                    await expect(skeleton.containerLocator).not.toHaveClass(/c-skeleton--radius-rounded-g/);
+                });
+            });
+        });
+
+        test.describe('aspectRatio', () => {
+            nonBoxVariants.forEach((variant) => {
+                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+                    // Arrange
+                    const skeleton = await loadSkeleton(page, {
+                        variant, width: '200px', height: heightFor(variant), aspectRatio: '4by3',
+                    });
+
+                    // Assert - the aspect ratio class is not applied
+                    await expect(skeleton.containerLocator).not.toHaveClass(/c-skeleton--4by3/);
+                });
+            });
+        });
+    });
+
     test.describe('accessibility', () => {
         const variants = ['box', 'circle', 'pill', 'text', 'star'];
 
