@@ -677,44 +677,48 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('typography identifiers ignored by other variants', () => {
-        test('should be ignored by the box variant', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: 'font-body-l' });
+    test.describe('inapplicable heights are ignored', () => {
+        // `text` only accepts typography identifiers and `pill` only accepts button-* (and spacing
+        // or absolute) heights. The other variants accept neither. Each variant falls back to its
+        // default height when given a height it does not accept.
+        const cases: Array<[string, string[]]> = [
+            // [variant, heights the variant does not accept]
+            ['box', ['font-body-l', 'button-medium']],
+            ['circle', ['font-body-l', 'button-medium']],
+            ['pill', ['font-body-l']],
+            ['text', ['button-medium']],
+            ['star', ['font-body-l', 'button-medium']],
+        ];
 
-            // Assert - the box keeps its default 1:1 ratio (200px tall), not the line height
-            const box = await skeleton.containerLocator.boundingBox();
-            expect(box?.height).toBe(200);
-        });
+        cases.forEach(([variant, heights]) => {
+            heights.forEach((height) => {
+                test(`should ignore the ${height} height on the ${variant} variant`, async ({ page }) => {
+                    // Arrange
+                    const skeleton = await loadSkeleton(page, { variant, width: '200px', height });
 
-        test('should be ignored by the circle variant', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'circle', height: 'font-body-l' });
-
-            // Assert - the circle keeps its default 1:1 ratio, filling its parent
-            const host = await skeleton.hostLocator.boundingBox();
-            const box = await skeleton.containerLocator.boundingBox();
-            expect(box?.width).toBeCloseTo(host?.width ?? 0, 0);
-            expect(box?.height).toBeCloseTo(box?.width ?? 0, 0);
-        });
-
-        test('should be ignored by the pill variant', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height: 'font-body-l' });
-
-            // Assert - the pill keeps its default button-medium height (48px)
-            const box = await skeleton.containerLocator.boundingBox();
-            expect(box?.height).toBe(48);
-        });
-
-        test('should be ignored by the star variant', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'star', height: 'font-body-l', stars: 2 });
-
-            // Assert - each star keeps its default spacing-e size (24px), so two stars span 48px
-            const box = await skeleton.containerLocator.boundingBox();
-            expect(box?.width).toBe(48);
-            expect(box?.height).toBe(24);
+                    // Assert - the variant keeps its default height
+                    if (variant === 'box') {
+                        const box = await skeleton.containerLocator.boundingBox();
+                        expect(box?.height).toBe(200);
+                    } else if (variant === 'circle') {
+                        const host = await skeleton.hostLocator.boundingBox();
+                        const box = await skeleton.containerLocator.boundingBox();
+                        expect(box?.width).toBeCloseTo(host?.width ?? 0, 0);
+                        expect(box?.height).toBeCloseTo(box?.width ?? 0, 0);
+                    } else if (variant === 'pill') {
+                        const box = await skeleton.containerLocator.boundingBox();
+                        expect(box?.height).toBe(48);
+                    } else if (variant === 'text') {
+                        const box = await skeleton.lineLocator.first().boundingBox();
+                        expect(box?.height).toBe(24);
+                    } else {
+                        // star
+                        const box = await skeleton.containerLocator.boundingBox();
+                        expect(box?.width).toBe(24);
+                        expect(box?.height).toBe(24);
+                    }
+                });
+            });
         });
     });
 
