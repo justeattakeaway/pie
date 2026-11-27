@@ -167,6 +167,42 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('responsive typography', () => {
+        // Heading and subheading identifiers have narrow and wide values, switching at the md
+        // breakpoint (768px). The line box height is the token's line height.
+        const cases: Array<[string, number, number]> = [
+            // [typography identifier, narrow line height, wide line height]
+            ['font-heading-l', 28, 32],
+            ['font-subheading-l', 24, 28],
+        ];
+
+        cases.forEach(([height, narrowLineHeight, wideLineHeight]) => {
+            test(`should use the narrow ${height} line height below the md breakpoint`, async ({ page }) => {
+                // Arrange
+                await page.setViewportSize({ width: 375, height: 800 });
+                const skeleton = await loadSkeleton(page, {
+                    variant: 'text', width: '200px', height, lines: 1,
+                });
+
+                // Assert
+                const box = await skeleton.lineLocator.first().boundingBox();
+                expect(box?.height).toBe(narrowLineHeight);
+            });
+
+            test(`should use the wide ${height} line height at the md breakpoint and above`, async ({ page }) => {
+                // Arrange
+                await page.setViewportSize({ width: 1280, height: 800 });
+                const skeleton = await loadSkeleton(page, {
+                    variant: 'text', width: '200px', height, lines: 1,
+                });
+
+                // Assert
+                const box = await skeleton.lineLocator.first().boundingBox();
+                expect(box?.height).toBe(wideLineHeight);
+            });
+        });
+    });
+
     test.describe('star variant', () => {
         test('should render the requested number of stars', async ({ page }) => {
             // Arrange
