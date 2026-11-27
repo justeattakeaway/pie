@@ -205,3 +205,22 @@ PercentageSizing.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
+
+// Each pie-button size paired with a pill skeleton using the matching `button-*` height, side by
+// side, so the browser tests can assert the pill matches a real button (catching any drift from it).
+const buttonHeightParitySizes = ['xsmall', 'small-productive', 'small-expressive', 'medium', 'large'];
+
+const ButtonHeightParityTemplate: TemplateFunction<SkeletonProps> = () => html`
+    <div style="display: grid; gap: 16px; justify-items: start;">
+        ${buttonHeightParitySizes.map((size) => html`
+            <div style="display: flex; align-items: center; gap: 16px;" data-button-pair="${size}">
+                <pie-skeleton variant="pill" height="button-${size}"></pie-skeleton>
+                <pie-button size="${size}">Button</pie-button>
+            </div>`)}
+    </div>`;
+
+export const ButtonHeightParity = ButtonHeightParityTemplate.bind({});
+ButtonHeightParity.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};

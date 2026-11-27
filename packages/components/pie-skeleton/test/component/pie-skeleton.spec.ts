@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
 import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
+import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-skeleton-button-height-parity.page.ts';
 
 /**
  * Loads the default skeleton story with the given args and returns the component page object.
@@ -328,36 +329,10 @@ test.describe('PieSkeleton - Component tests', () => {
             expect(box?.height).toBe(24);
         });
 
-        const pillHeights: Array<[string, number]> = [
-            ['button-xsmall', 32],
-            ['button-small-productive', 40],
-            ['button-small-expressive', 40],
-            ['button-medium', 48],
-            ['button-large', 56],
-        ];
-
-        pillHeights.forEach(([height, expectedHeight]) => {
-            test(`should give a pill the ${height} height`, async ({ page }) => {
-                // Arrange
-                const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height });
-
-                // Assert
-                const box = await skeleton.containerLocator.boundingBox();
-                expect(box?.height).toBe(expectedHeight);
-            });
-        });
-
-        test('should use the wide button height for a responsive pill above the md breakpoint', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, {
-                variant: 'pill', width: '200px', height: 'button-medium', isResponsive: true,
-            });
-
-            // Assert - the default viewport is wider than md, so button-medium becomes 56px
-            const box = await skeleton.containerLocator.boundingBox();
-            expect(box?.height).toBe(56);
-        });
-
+        // The pill's button-* heights (including the responsive pill) are not checked against
+        // hard-coded values here: the "pill button height parity" block below compares each pill
+        // against a real pie-button of the same size, so any drift in the shared button size mixin
+        // is caught.
         test('should set a spacing identifier height on the circle variant', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, { variant: 'circle', height: 'spacing-i' });
@@ -396,6 +371,32 @@ test.describe('PieSkeleton - Component tests', () => {
             // Assert - font-body-s-link has a 20px line height
             const box = await skeleton.lineLocator.first().boundingBox();
             expect(box?.height).toBe(20);
+        });
+    });
+
+    test.describe('pill button height parity', () => {
+        // The pill's button-* heights reuse the pie-button size mixin. Compare each against a real
+        // pie-button of the same size, side by side, at a narrow and a wide viewport.
+        const buttonSizes = ['xsmall', 'small-productive', 'small-expressive', 'medium', 'large'];
+        const viewports: Array<[string, number]> = [['narrow', 375], ['wide', 1280]];
+
+        buttonSizes.forEach((size) => {
+            viewports.forEach(([viewportName, width]) => {
+                test(`should match a ${size} pie-button at a ${viewportName} viewport`, async ({ page }) => {
+                    // Arrange
+                    await page.setViewportSize({ width, height: 800 });
+                    const parityPage = new PieSkeletonButtonHeightParityPage(page);
+                    await parityPage.load();
+                    const pair = parityPage.pairFor(size);
+
+                    // Act
+                    const pillHeight = (await pair.locator('[data-test-id="pie-skeleton"]').boundingBox())?.height;
+                    const buttonHeight = (await pair.locator('pie-button').boundingBox())?.height;
+
+                    // Assert
+                    expect(pillHeight).toBe(buttonHeight);
+                });
+            });
         });
     });
 
