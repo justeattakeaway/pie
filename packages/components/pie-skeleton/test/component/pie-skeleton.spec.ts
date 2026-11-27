@@ -584,6 +584,64 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('typography identifiers ignored by other variants', () => {
+        test('should be ignored by the box variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: 'font-body-l' });
+
+            // Assert - the box keeps its default 1:1 ratio (200px tall), not the line height
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.height).toBe(200);
+        });
+
+        test('should be ignored by the circle variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'circle', height: 'font-body-l' });
+
+            // Assert - the circle keeps its default 1:1 ratio, filling its parent
+            const host = await skeleton.hostLocator.boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBeCloseTo(host?.width ?? 0, 0);
+            expect(box?.height).toBeCloseTo(box?.width ?? 0, 0);
+        });
+
+        test('should be ignored by the pill variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height: 'font-body-l' });
+
+            // Assert - the pill keeps its default button-medium height (48px)
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.height).toBe(48);
+        });
+
+        test('should be ignored by the star variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'star', height: 'font-body-l', stars: 2 });
+
+            // Assert - each star keeps its default spacing-e size (24px), so two stars span 48px
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(48);
+            expect(box?.height).toBe(24);
+        });
+    });
+
+    test.describe('non-typography heights ignored by text', () => {
+        const ignoredHeights = ['40px', '50%', 'spacing-e'];
+
+        ignoredHeights.forEach((height) => {
+            test(`should ignore the ${height} height`, async ({ page }) => {
+                // Arrange
+                const skeleton = await loadSkeleton(page, {
+                    variant: 'text', width: '200px', height, lines: 1,
+                });
+
+                // Assert - the line keeps the default font-body-l line height (24px)
+                const box = await skeleton.lineLocator.first().boundingBox();
+                expect(box?.height).toBe(24);
+            });
+        });
+    });
+
     test.describe('accessibility', () => {
         const variants = ['box', 'circle', 'pill', 'text', 'star'];
 
