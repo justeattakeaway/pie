@@ -678,16 +678,18 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('inapplicable heights are ignored', () => {
-        // `text` only accepts typography identifiers and `pill` only accepts button-* (and spacing
-        // or absolute) heights. The other variants accept neither. Each variant falls back to its
-        // default height when given a height it does not accept.
+        // Each variant falls back to its default height when given a height it does not accept:
+        // - `text` only accepts typography identifiers
+        // - `pill` only accepts button-* (and spacing or absolute) heights
+        // - `star` ignores percentages
+        // - `box` and `circle` accept neither typography identifiers nor button-* heights
         const cases: Array<[string, string[]]> = [
             // [variant, heights the variant does not accept]
             ['box', ['font-body-l', 'button-medium']],
             ['circle', ['font-body-l', 'button-medium']],
             ['pill', ['font-body-l']],
             ['text', ['button-medium']],
-            ['star', ['font-body-l', 'button-medium']],
+            ['star', ['font-body-l', 'button-medium', '50%']],
         ];
 
         cases.forEach(([variant, heights]) => {
