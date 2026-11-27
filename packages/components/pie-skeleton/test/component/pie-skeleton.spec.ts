@@ -74,14 +74,18 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('text variant', () => {
-        test('should render the requested number of lines', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 4,
-            });
+        const lineCounts = [1, 5, 10];
 
-            // Assert
-            await expect(skeleton.lineLocator).toHaveCount(4);
+        lineCounts.forEach((lines) => {
+            test(`should draw ${lines} line${lines === 1 ? '' : 's'}`, async ({ page }) => {
+                // Arrange
+                const skeleton = await loadSkeleton(page, {
+                    variant: 'text', width: '200px', height: 'font-body-l', lines,
+                });
+
+                // Assert
+                await expect(skeleton.lineLocator).toHaveCount(lines);
+            });
         });
 
         test('should render the last line at half width when there is more than one line', async ({ page }) => {
@@ -268,12 +272,16 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('star variant', () => {
-        test('should render the requested number of stars', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 5 });
+        const starCounts = [1, 5, 10];
 
-            // Assert
-            await expect(skeleton.starLocator).toHaveCount(5);
+        starCounts.forEach((stars) => {
+            test(`should draw ${stars} star${stars === 1 ? '' : 's'}`, async ({ page }) => {
+                // Arrange
+                const skeleton = await loadSkeleton(page, { variant: 'star', stars });
+
+                // Assert
+                await expect(skeleton.starLocator).toHaveCount(stars);
+            });
         });
 
         test('should clamp stars above the maximum to 10', async ({ page }) => {
@@ -287,6 +295,14 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should clamp stars below the minimum to 1', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, { variant: 'star', stars: 0 });
+
+            // Assert
+            await expect(skeleton.starLocator).toHaveCount(1);
+        });
+
+        test('should fall back to 1 star when stars is not a number', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 'not-a-number' });
 
             // Assert
             await expect(skeleton.starLocator).toHaveCount(1);
