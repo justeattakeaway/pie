@@ -136,6 +136,37 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('line gap', () => {
+        // The line box is the token's line height; the shimmer bar (the ::after) is 1em, the font
+        // size, centred in the line. The gap between two bars is therefore line height - font size.
+        const cases: Array<[string, number, number]> = [
+            // [typography identifier, font size (bar height), line height]
+            ['font-body-s-link', 14, 20],
+            ['font-body-l', 16, 24],
+        ];
+
+        cases.forEach(([height, barHeight, lineHeight]) => {
+            test(`should give the ${height} lines a ${lineHeight - barHeight}px gap`, async ({ page }) => {
+                // Arrange
+                const skeleton = await loadSkeleton(page, {
+                    variant: 'text', width: '200px', height, lines: 2,
+                });
+                const firstLine = skeleton.lineLocator.first();
+                const secondLine = skeleton.lineLocator.nth(1);
+
+                // Act
+                const firstBox = await firstLine.boundingBox();
+                const secondBox = await secondLine.boundingBox();
+                const renderedBarHeight = await firstLine.evaluate((el) => parseFloat(getComputedStyle(el, '::after').height));
+
+                // Assert
+                expect(firstBox?.height).toBe(lineHeight);
+                expect(renderedBarHeight).toBe(barHeight);
+                expect((secondBox?.y ?? 0) - (firstBox?.y ?? 0) - renderedBarHeight).toBe(lineHeight - barHeight);
+            });
+        });
+    });
+
     test.describe('star variant', () => {
         test('should render the requested number of stars', async ({ page }) => {
             // Arrange
