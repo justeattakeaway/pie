@@ -180,3 +180,28 @@ AccessibleLoadingRegion.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
+
+// Percentage width and height resolve against the skeleton's parent, so each skeleton sits in a
+// fixed 400 x 400 grid cell. The grid stretches the pie-skeleton host to the cell size, giving the
+// percentages a definite size to resolve against. Used by the browser tests to check percentage sizing.
+const PercentageSizingTemplate: TemplateFunction<SkeletonProps> = () => html`
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: start;">
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="box-width">
+            <pie-skeleton variant="box" width="50%"></pie-skeleton>
+        </div>
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="box-height">
+            <pie-skeleton variant="box" height="50%"></pie-skeleton>
+        </div>
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="pill-width">
+            <pie-skeleton variant="pill" width="50%" height="button-medium"></pie-skeleton>
+        </div>
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="circle-height">
+            <pie-skeleton variant="circle" height="50%"></pie-skeleton>
+        </div>
+    </div>`;
+
+export const PercentageSizing = PercentageSizingTemplate.bind({});
+PercentageSizing.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};

@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
+import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
 
 /**
  * Loads the default skeleton story with the given args and returns the component page object.
@@ -49,6 +50,26 @@ test.describe('PieSkeleton - Component tests', () => {
                 // Assert
                 await expect(skeleton.containerLocator).toHaveClass(new RegExp(className));
             });
+        });
+    });
+
+    test.describe('width', () => {
+        test('should set an absolute width on the box variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '120px' });
+
+            // Assert
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(120);
+        });
+
+        test('should set an absolute width on the pill variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '120px', height: 'button-medium' });
+
+            // Assert
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(120);
         });
     });
 
@@ -189,6 +210,89 @@ test.describe('PieSkeleton - Component tests', () => {
             const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(56);
         });
+
+        test('should set a spacing identifier height on the circle variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'circle', height: 'spacing-i' });
+
+            // Assert
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(64);
+            expect(box?.height).toBe(64);
+        });
+
+        test('should set a spacing identifier height on the pill variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height: 'spacing-e' });
+
+            // Assert
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.height).toBe(24);
+        });
+
+        test('should set a spacing identifier height on the star variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, { variant: 'star', height: 'spacing-e', stars: 2 });
+
+            // Assert
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(48);
+            expect(box?.height).toBe(24);
+        });
+
+        test('should set a typography identifier line height on the text variant', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, {
+                variant: 'text', width: '200px', height: 'font-body-s-link', lines: 1,
+            });
+
+            // Assert - font-body-s-link has a 20px line height
+            const box = await skeleton.lineLocator.first().boundingBox();
+            expect(box?.height).toBe(20);
+        });
+    });
+
+    test.describe('percentage sizing', () => {
+        test('should resolve a box percentage width against the parent', async ({ page }) => {
+            // Arrange
+            const percentagePage = new PieSkeletonPercentageSizingPage(page);
+            await percentagePage.load();
+
+            // Assert - the container is 400px wide, so 50% is 200px
+            const box = await percentagePage.skeletonIn('box-width').boundingBox();
+            expect(box?.width).toBe(200);
+        });
+
+        test('should resolve a box percentage height against the parent', async ({ page }) => {
+            // Arrange
+            const percentagePage = new PieSkeletonPercentageSizingPage(page);
+            await percentagePage.load();
+
+            // Assert - the container is 400px tall, so 50% is 200px
+            const box = await percentagePage.skeletonIn('box-height').boundingBox();
+            expect(box?.height).toBe(200);
+        });
+
+        test('should resolve a pill percentage width against the parent', async ({ page }) => {
+            // Arrange
+            const percentagePage = new PieSkeletonPercentageSizingPage(page);
+            await percentagePage.load();
+
+            // Assert
+            const box = await percentagePage.skeletonIn('pill-width').boundingBox();
+            expect(box?.width).toBe(200);
+        });
+
+        test('should resolve a circle percentage height against the parent, staying 1:1', async ({ page }) => {
+            // Arrange
+            const percentagePage = new PieSkeletonPercentageSizingPage(page);
+            await percentagePage.load();
+
+            // Assert
+            const box = await percentagePage.skeletonIn('circle-height').boundingBox();
+            expect(box?.width).toBe(200);
+            expect(box?.height).toBe(200);
+        });
     });
 
     test.describe('circle variant', () => {
@@ -227,13 +331,23 @@ test.describe('PieSkeleton - Component tests', () => {
             expect(box?.height).toBe(200);
         });
 
-        test('should apply the requested aspect ratio', async ({ page }) => {
-            // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', aspectRatio: '4by3' });
+        const aspectRatios: Array<[string, number]> = [
+            ['1by1', 1],
+            ['4by3', 4 / 3],
+            ['16by9', 16 / 9],
+            ['3by4', 3 / 4],
+            ['9by16', 9 / 16],
+        ];
 
-            // Assert
-            const box = await skeleton.containerLocator.boundingBox();
-            expect(box?.height).toBe(150);
+        aspectRatios.forEach(([aspectRatio, ratio]) => {
+            test(`should apply the ${aspectRatio} aspect ratio`, async ({ page }) => {
+                // Arrange
+                const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', aspectRatio });
+
+                // Assert - the height is the width divided by the ratio
+                const box = await skeleton.containerLocator.boundingBox();
+                expect(box?.height).toBeCloseTo(200 / ratio, 0);
+            });
         });
 
         test('should prioritise an explicit height over the aspect ratio', async ({ page }) => {
@@ -245,6 +359,29 @@ test.describe('PieSkeleton - Component tests', () => {
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(100);
+        });
+    });
+
+    test.describe('border radius', () => {
+        const borderRadii = [
+            'radius-rounded-none',
+            'radius-rounded-a',
+            'radius-rounded-b',
+            'radius-rounded-c',
+            'radius-rounded-d',
+            'radius-rounded-e',
+            'radius-rounded-f',
+            'radius-rounded-g',
+        ];
+
+        borderRadii.forEach((borderRadius) => {
+            test(`should apply the ${borderRadius} corner radius`, async ({ page }) => {
+                // Arrange
+                const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', borderRadius });
+
+                // Assert
+                await expect(skeleton.containerLocator).toHaveClass(new RegExp(`c-skeleton--${borderRadius}`));
+            });
         });
     });
 
