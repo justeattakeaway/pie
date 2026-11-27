@@ -530,6 +530,16 @@ test.describe('PieSkeleton - Component tests', () => {
                 await expect(skeleton.containerLocator).toHaveClass(new RegExp(`c-skeleton--${borderRadius}`));
             });
         });
+
+        test('should fall back to radius-rounded-b for an unsupported value', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, {
+                variant: 'box', width: '200px', borderRadius: 'radius-rounded-z',
+            });
+
+            // Assert
+            await expect(skeleton.containerLocator).toHaveClass(/c-skeleton--radius-rounded-b/);
+        });
     });
 
     test.describe('prop applicability', () => {
