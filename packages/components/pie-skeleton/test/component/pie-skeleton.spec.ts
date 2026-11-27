@@ -203,6 +203,61 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('default height fallback', () => {
+        // When `height` is missing or is a value the variant doesn't accept, the variant falls back
+        // to its default height (see the README's "Default height" table).
+        test('should fall back to the default text line height', async ({ page }) => {
+            // Arrange - the identifier matches no typography token, so the line keeps the default
+            const skeleton = await loadSkeleton(page, {
+                variant: 'text', width: '200px', height: 'not-a-height', lines: 1,
+            });
+
+            // Assert - the default text line height is font-body-l (24px)
+            const box = await skeleton.lineLocator.first().boundingBox();
+            expect(box?.height).toBe(24);
+        });
+
+        test('should fall back to the default box height', async ({ page }) => {
+            // Arrange - an invalid height leaves the box at its default 1:1 ratio
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: 'not-a-height' });
+
+            // Assert - a 200px wide box is 200px tall at 1:1
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(200);
+            expect(box?.height).toBe(200);
+        });
+
+        test('should fall back to the default circle height', async ({ page }) => {
+            // Arrange - an invalid height leaves the circle at its default 1:1 ratio, filling its parent
+            const skeleton = await loadSkeleton(page, { variant: 'circle', width: '200px', height: 'not-a-height' });
+
+            // Assert - the circle matches the parent width and stays 1:1
+            const host = await skeleton.hostLocator.boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBeCloseTo(host?.width ?? 0, 0);
+            expect(box?.height).toBeCloseTo(box?.width ?? 0, 0);
+        });
+
+        test('should fall back to the default pill height', async ({ page }) => {
+            // Arrange - an invalid height leaves the pill at its default button size
+            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height: 'not-a-height' });
+
+            // Assert - the default pill height is button-medium (48px)
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.height).toBe(48);
+        });
+
+        test('should fall back to the default star height', async ({ page }) => {
+            // Arrange - an invalid height leaves each star at its default size
+            const skeleton = await loadSkeleton(page, { variant: 'star', height: 'not-a-height', stars: 2 });
+
+            // Assert - the default star size is spacing-e (24px), so two stars span 48px
+            const box = await skeleton.containerLocator.boundingBox();
+            expect(box?.width).toBe(48);
+            expect(box?.height).toBe(24);
+        });
+    });
+
     test.describe('star variant', () => {
         test('should render the requested number of stars', async ({ page }) => {
             // Arrange
