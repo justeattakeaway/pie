@@ -1,26 +1,23 @@
 import { test, expect, type Page } from '@playwright/test';
-import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
-import { skeleton } from '../helpers/selectors.ts';
-
-const storyId = 'skeleton--default';
-const { container, line, star } = skeleton.selectors;
+import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
+import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
 
 /**
- * Loads the skeleton story with the given args and returns the root element locator.
+ * Loads the default skeleton story with the given args and returns the component page object.
  */
 const loadSkeleton = async (page: Page, args: Record<string, unknown> = {}) => {
-    const basePage = new BasePage(page, storyId);
-    await basePage.load(args);
-    return page.getByTestId(container.dataTestId);
+    const skeletonPage = new PieSkeletonDefaultPage(page);
+    await skeletonPage.load(args);
+    return skeletonPage.skeletonComponent;
 };
 
 test.describe('PieSkeleton - Component tests', () => {
     test('should render successfully', async ({ page }) => {
         // Arrange
-        await loadSkeleton(page, { width: '200px' });
+        const skeleton = await loadSkeleton(page, { width: '200px' });
 
         // Assert
-        await expect(page.getByTestId(container.dataTestId)).toBeVisible();
+        await expect(skeleton.containerLocator).toBeVisible();
     });
 
     test.describe('variants', () => {
@@ -29,10 +26,10 @@ test.describe('PieSkeleton - Component tests', () => {
         variants.forEach((variant) => {
             test(`should render the ${variant} variant`, async ({ page }) => {
                 // Arrange
-                await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
 
                 // Assert
-                await expect(page.getByTestId(container.dataTestId)).toHaveClass(new RegExp(`c-skeleton--${variant}`));
+                await expect(skeleton.containerLocator).toHaveClass(new RegExp(`c-skeleton--${variant}`));
             });
         });
     });
@@ -47,10 +44,10 @@ test.describe('PieSkeleton - Component tests', () => {
         Object.entries(backgroundColours).forEach(([value, className]) => {
             test(`should apply the ${value} background colour`, async ({ page }) => {
                 // Arrange
-                await loadSkeleton(page, { width: '200px', backgroundColor: value });
+                const skeleton = await loadSkeleton(page, { width: '200px', backgroundColor: value });
 
                 // Assert
-                await expect(page.getByTestId(container.dataTestId)).toHaveClass(new RegExp(className));
+                await expect(skeleton.containerLocator).toHaveClass(new RegExp(className));
             });
         });
     });
@@ -58,109 +55,108 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('text variant', () => {
         test('should render the requested number of lines', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 4,
             });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(line.css)).toHaveCount(4);
+            await expect(skeleton.lineLocator).toHaveCount(4);
         });
 
         test('should render the last line at half width when there is more than one line', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 2,
             });
-            const lines = page.getByTestId(container.dataTestId).locator(line.css);
 
             // Assert
-            await expect(lines.first()).not.toHaveClass(/is-last/);
-            await expect(lines.last()).toHaveClass(/is-last/);
+            await expect(skeleton.lineLocator.first()).not.toHaveClass(/is-last/);
+            await expect(skeleton.lineLocator.last()).toHaveClass(/is-last/);
         });
 
         test('should not mark a single line as the last line', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 1,
             });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(line.css)).not.toHaveClass(/is-last/);
+            await expect(skeleton.lineLocator).not.toHaveClass(/is-last/);
         });
 
         test('should clamp lines above the maximum to 10', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 12,
             });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(line.css)).toHaveCount(10);
+            await expect(skeleton.lineLocator).toHaveCount(10);
         });
 
         test('should clamp lines below the minimum to 1', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 0,
             });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(line.css)).toHaveCount(1);
+            await expect(skeleton.lineLocator).toHaveCount(1);
         });
 
         test('should fall back to 1 line when lines is not a number', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 'not-a-number',
             });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(line.css)).toHaveCount(1);
+            await expect(skeleton.lineLocator).toHaveCount(1);
         });
     });
 
     test.describe('star variant', () => {
         test('should render the requested number of stars', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'star', stars: 5 });
+            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 5 });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(star.css)).toHaveCount(5);
+            await expect(skeleton.starLocator).toHaveCount(5);
         });
 
         test('should clamp stars above the maximum to 10', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'star', stars: 12 });
+            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 12 });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(star.css)).toHaveCount(10);
+            await expect(skeleton.starLocator).toHaveCount(10);
         });
 
         test('should clamp stars below the minimum to 1', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'star', stars: 0 });
+            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 0 });
 
             // Assert
-            await expect(page.getByTestId(container.dataTestId).locator(star.css)).toHaveCount(1);
+            await expect(skeleton.starLocator).toHaveCount(1);
         });
     });
 
     test.describe('height resolution', () => {
         test('should set an absolute height', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'box', width: '200px', height: '40px' });
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: '40px' });
 
             // Assert
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(40);
         });
 
         test('should set a spacing identifier height', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'box', width: '200px', height: 'spacing-e' });
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: 'spacing-e' });
 
             // Assert
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(24);
         });
 
@@ -175,22 +171,22 @@ test.describe('PieSkeleton - Component tests', () => {
         pillHeights.forEach(([height, expectedHeight]) => {
             test(`should give a pill the ${height} height`, async ({ page }) => {
                 // Arrange
-                await loadSkeleton(page, { variant: 'pill', width: '200px', height });
+                const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height });
 
                 // Assert
-                const box = await page.getByTestId(container.dataTestId).boundingBox();
+                const box = await skeleton.containerLocator.boundingBox();
                 expect(box?.height).toBe(expectedHeight);
             });
         });
 
         test('should use the wide button height for a responsive pill above the md breakpoint', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'pill', width: '200px', height: 'button-medium', isResponsive: true,
             });
 
             // Assert - the default viewport is wider than md, so button-medium becomes 56px
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(56);
         });
     });
@@ -198,10 +194,10 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('circle variant', () => {
         test('should size a circle by its height and ignore width', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'circle', width: '200px', height: '80px' });
+            const skeleton = await loadSkeleton(page, { variant: 'circle', width: '200px', height: '80px' });
 
             // Assert
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.width).toBe(80);
             expect(box?.height).toBe(80);
         });
@@ -210,12 +206,12 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('star variant sizing', () => {
         test('should size the row from the star size and number of stars, ignoring width', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'star', width: '500px', height: '20px', stars: 2,
             });
 
             // Assert - 2 stars of 20px, so the row is 40px wide regardless of the width prop
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.width).toBe(40);
             expect(box?.height).toBe(20);
         });
@@ -224,30 +220,30 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('box variant', () => {
         test('should apply the default 1by1 aspect ratio', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'box', width: '200px' });
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px' });
 
             // Assert
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(200);
         });
 
         test('should apply the requested aspect ratio', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, { variant: 'box', width: '200px', aspectRatio: '4by3' });
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', aspectRatio: '4by3' });
 
             // Assert
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(150);
         });
 
         test('should prioritise an explicit height over the aspect ratio', async ({ page }) => {
             // Arrange
-            await loadSkeleton(page, {
+            const skeleton = await loadSkeleton(page, {
                 variant: 'box', width: '200px', height: '100px', aspectRatio: '4by3',
             });
 
             // Assert
-            const box = await page.getByTestId(container.dataTestId).boundingBox();
+            const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(100);
         });
     });
@@ -258,10 +254,10 @@ test.describe('PieSkeleton - Component tests', () => {
         variants.forEach((variant) => {
             test(`should hide the ${variant} variant from assistive technology`, async ({ page }) => {
                 // Arrange
-                await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
 
                 // Assert
-                await expect(page.getByTestId(container.dataTestId)).toHaveAttribute('aria-hidden', 'true');
+                await expect(skeleton.containerLocator).toHaveAttribute('aria-hidden', 'true');
             });
         });
 
@@ -299,39 +295,36 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('accessible loading region', () => {
         test('should step from idle to loading to loaded', async ({ page }) => {
             // Arrange
-            const basePage = new BasePage(page, 'skeleton--accessible-loading-region');
-            await basePage.load();
-
-            const region = page.locator('[data-loading-region]');
-            const button = page.locator('[data-load-button]');
+            const loadingRegionPage = new PieSkeletonAccessibleLoadingRegionPage(page);
+            await loadingRegionPage.load();
 
             // Assert - the region starts idle: not busy, no skeletons, no content, no message.
             // The polite live region is on the message, not on the busy container.
-            await expect(region).toHaveAttribute('aria-busy', 'false');
-            await expect(region).not.toHaveAttribute('aria-live');
-            await expect(region.locator('[data-loading-message]')).toHaveAttribute('aria-live', 'polite');
-            await expect(region.locator('[data-loading-message]')).toHaveText('');
-            await expect(region.locator('[data-skeleton-content]')).toBeHidden();
-            await expect(region.locator('[data-loaded-content]')).toBeHidden();
+            await expect(loadingRegionPage.regionLocator).toHaveAttribute('aria-busy', 'false');
+            await expect(loadingRegionPage.regionLocator).not.toHaveAttribute('aria-live');
+            await expect(loadingRegionPage.messageLocator).toHaveAttribute('aria-live', 'polite');
+            await expect(loadingRegionPage.messageLocator).toHaveText('');
+            await expect(loadingRegionPage.skeletonContentLocator).toBeHidden();
+            await expect(loadingRegionPage.loadedContentLocator).toBeHidden();
 
             // Act - step into loading
-            await button.click();
+            await loadingRegionPage.loadButtonLocator.click();
 
             // Assert - the region is busy, shows the skeletons and announces the loading message
-            await expect(region).toHaveAttribute('aria-busy', 'true');
-            await expect(region.locator('[data-loading-message]')).toHaveText('Loading restaurants');
-            await expect(region.locator('[data-skeleton-content]')).toBeVisible();
-            await expect(region.locator('[data-loaded-content]')).toBeHidden();
+            await expect(loadingRegionPage.regionLocator).toHaveAttribute('aria-busy', 'true');
+            await expect(loadingRegionPage.messageLocator).toHaveText('Loading restaurants');
+            await expect(loadingRegionPage.skeletonContentLocator).toBeVisible();
+            await expect(loadingRegionPage.loadedContentLocator).toBeHidden();
 
             // Act - step into loaded
-            await button.click();
+            await loadingRegionPage.loadButtonLocator.click();
 
             // Assert - the region is no longer busy, the skeletons are hidden and the live region
             // announces that loading has finished
-            await expect(region).toHaveAttribute('aria-busy', 'false');
-            await expect(region.locator('[data-loading-message]')).toHaveText('Restaurants loaded');
-            await expect(region.locator('[data-skeleton-content]')).toBeHidden();
-            await expect(region.locator('[data-loaded-content]')).toBeVisible();
+            await expect(loadingRegionPage.regionLocator).toHaveAttribute('aria-busy', 'false');
+            await expect(loadingRegionPage.messageLocator).toHaveText('Restaurants loaded');
+            await expect(loadingRegionPage.skeletonContentLocator).toBeHidden();
+            await expect(loadingRegionPage.loadedContentLocator).toBeVisible();
         });
     });
 });

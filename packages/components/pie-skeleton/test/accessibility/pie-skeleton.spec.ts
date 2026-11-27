@@ -1,12 +1,13 @@
 import { test, expect } from '@justeattakeaway/pie-webc-testing/src/playwright/playwright-fixtures.ts';
-import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
+import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
 
 test.describe('PieSkeleton - Accessibility tests', () => {
     test('a11y - should test the PieSkeleton component WCAG compliance', async ({ page, makeAxeBuilder }) => {
         // Arrange
-        const basePage = new BasePage(page, 'skeleton--default');
+        const skeletonPage = new PieSkeletonDefaultPage(page);
 
-        await basePage.load();
+        await skeletonPage.load();
 
         // Act
         const results = await makeAxeBuilder().analyze();
@@ -16,9 +17,9 @@ test.describe('PieSkeleton - Accessibility tests', () => {
 
     test('a11y - should test the accessible loading region example WCAG compliance', async ({ page, makeAxeBuilder }) => {
         // Arrange
-        const basePage = new BasePage(page, 'skeleton--accessible-loading-region');
+        const loadingRegionPage = new PieSkeletonAccessibleLoadingRegionPage(page);
 
-        await basePage.load();
+        await loadingRegionPage.load();
 
         // Act
         const results = await makeAxeBuilder().analyze();
