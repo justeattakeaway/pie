@@ -400,6 +400,72 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('responsive pill height parity', () => {
+        // `isResponsive` switches a pill with a button-* height to the wide button height above the
+        // md breakpoint. Compare against a real responsive pie-button at both viewports.
+        const buttonSizes = ['xsmall', 'small-productive', 'small-expressive', 'medium', 'large'];
+        const viewports: Array<[string, number]> = [['narrow', 375], ['wide', 1280]];
+
+        buttonSizes.forEach((size) => {
+            viewports.forEach(([viewportName, width]) => {
+                test(`should match a responsive ${size} pie-button at a ${viewportName} viewport`, async ({ page }) => {
+                    // Arrange
+                    await page.setViewportSize({ width, height: 800 });
+                    const parityPage = new PieSkeletonButtonHeightParityPage(page);
+                    await parityPage.load();
+                    const pair = parityPage.responsivePairFor(size);
+
+                    // Act
+                    const pillHeight = (await pair.locator('[data-test-id="pie-skeleton"]').boundingBox())?.height;
+                    const buttonHeight = (await pair.locator('pie-button').boundingBox())?.height;
+
+                    // Assert
+                    expect(pillHeight).toBe(buttonHeight);
+                });
+            });
+        });
+    });
+
+    test.describe('isResponsive has no effect elsewhere', () => {
+        const otherVariants = ['box', 'circle', 'text', 'star'];
+
+        otherVariants.forEach((variant) => {
+            test(`should not change the ${variant} variant`, async ({ page }) => {
+                // Arrange - the height without isResponsive
+                const withoutResponsive = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const expected = (await withoutResponsive.containerLocator.boundingBox())?.height;
+
+                // Act - the height with isResponsive
+                const withResponsive = await loadSkeleton(page, {
+                    variant, width: '200px', height: '48px', isResponsive: true,
+                });
+                const actual = (await withResponsive.containerLocator.boundingBox())?.height;
+
+                // Assert
+                expect(actual).toBe(expected);
+            });
+        });
+
+        const nonButtonHeights = ['spacing-e', '40px'];
+
+        nonButtonHeights.forEach((height) => {
+            test(`should not change a pill with a ${height} height`, async ({ page }) => {
+                // Arrange - the height without isResponsive
+                const withoutResponsive = await loadSkeleton(page, { variant: 'pill', width: '200px', height });
+                const expected = (await withoutResponsive.containerLocator.boundingBox())?.height;
+
+                // Act - the height with isResponsive
+                const withResponsive = await loadSkeleton(page, {
+                    variant: 'pill', width: '200px', height, isResponsive: true,
+                });
+                const actual = (await withResponsive.containerLocator.boundingBox())?.height;
+
+                // Assert
+                expect(actual).toBe(expected);
+            });
+        });
+    });
+
     test.describe('percentage sizing', () => {
         test('should resolve a box percentage width against the parent', async ({ page }) => {
             // Arrange

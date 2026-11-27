@@ -12,4 +12,12 @@ export class PieSkeletonButtonHeightParityPage extends BasePage {
     pairFor (size: string): Locator {
         return this.page.locator(`[data-button-pair="${size}"]`);
     }
+
+    /**
+     * Returns the row holding the responsive pill skeleton and the real responsive pie-button for
+     * the given button size.
+     */
+    responsivePairFor (size: string): Locator {
+        return this.page.locator(`[data-button-pair-responsive="${size}"]`);
+    }
 }
