@@ -745,43 +745,25 @@ test.describe('PieSkeleton - Component tests', () => {
         const variants = ['box', 'circle', 'pill', 'text', 'star'];
 
         variants.forEach((variant) => {
-            test(`should hide the ${variant} variant from assistive technology`, async ({ page }) => {
+            test(`should hide the ${variant} variant from assistive technology and interaction`, async ({ page }) => {
                 // Arrange
                 const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
 
-                // Assert
+                // Assert - hidden from assistive technology
                 await expect(skeleton.containerLocator).toHaveAttribute('aria-hidden', 'true');
+
+                // Assert - not focusable and no tabindex
+                const isFocusable = await skeleton.hostLocator.evaluate((el) => {
+                    (el as HTMLElement).focus();
+                    return document.activeElement === el || el.shadowRoot?.activeElement != null;
+                });
+                expect(isFocusable).toBe(false);
+                await expect(skeleton.hostLocator).not.toHaveAttribute('tabindex');
+
+                // Assert - pointer events disabled
+                const pointerEvents = await skeleton.hostLocator.evaluate((el) => getComputedStyle(el).pointerEvents);
+                expect(pointerEvents).toBe('none');
             });
-        });
-
-        test('should not be focusable and should not expose a tabindex', async ({ page }) => {
-            // Arrange
-            await loadSkeleton(page, { width: '200px' });
-
-            // Act
-            const isFocusable = await page.evaluate(() => {
-                const host = document.querySelector('pie-skeleton') as HTMLElement;
-                host.focus();
-                return document.activeElement === host || host.shadowRoot?.activeElement != null;
-            });
-
-            // Assert
-            expect(isFocusable).toBe(false);
-            await expect(page.locator('pie-skeleton')).not.toHaveAttribute('tabindex');
-        });
-
-        test('should disable pointer events', async ({ page }) => {
-            // Arrange
-            await loadSkeleton(page, { width: '200px' });
-
-            // Act
-            const pointerEvents = await page.evaluate(() => {
-                const host = document.querySelector('pie-skeleton') as HTMLElement;
-                return getComputedStyle(host).pointerEvents;
-            });
-
-            // Assert
-            expect(pointerEvents).toBe('none');
         });
     });
 
