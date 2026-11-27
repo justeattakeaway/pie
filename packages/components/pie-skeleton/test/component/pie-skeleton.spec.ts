@@ -89,20 +89,29 @@ test.describe('PieSkeleton - Component tests', () => {
             const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 2,
             });
+            const lineWidth = (await skeleton.containerLocator.boundingBox())?.width ?? 0;
 
-            // Assert
+            // Assert - only the last line is marked, and its shimmer bar is half the line width
             await expect(skeleton.lineLocator.first()).not.toHaveClass(/is-last/);
             await expect(skeleton.lineLocator.last()).toHaveClass(/is-last/);
+
+            const firstBarWidth = await skeleton.lineLocator.first().evaluate((el) => parseFloat(getComputedStyle(el, '::after').width));
+            const lastBarWidth = await skeleton.lineLocator.last().evaluate((el) => parseFloat(getComputedStyle(el, '::after').width));
+            expect(firstBarWidth).toBeCloseTo(lineWidth, 0);
+            expect(lastBarWidth).toBeCloseTo(lineWidth / 2, 0);
         });
 
-        test('should not mark a single line as the last line', async ({ page }) => {
+        test('should render a single line at full width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
                 variant: 'text', width: '200px', height: 'font-body-l', lines: 1,
             });
+            const lineWidth = (await skeleton.containerLocator.boundingBox())?.width ?? 0;
 
-            // Assert
+            // Assert - the line is not marked as the last, and its shimmer bar is the full width
             await expect(skeleton.lineLocator).not.toHaveClass(/is-last/);
+            const barWidth = await skeleton.lineLocator.evaluate((el) => parseFloat(getComputedStyle(el, '::after').width));
+            expect(barWidth).toBeCloseTo(lineWidth, 0);
         });
 
         test('should clamp lines above the maximum to 10', async ({ page }) => {
