@@ -79,21 +79,32 @@ A label should always be present unless being used as a nested component and an 
   {% endcontentItem %}
 {% endcontentLayout %}
 
+### Secondary text
+
+Use when additional information is needed to clarify information for the user.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/radio/web/modifiers-secondary-text.svg",
+    alt: "A default unselected radio button with a label.",
+    width: 70
+} %}
+
 ---
 
 ## Content
 
-All content should use sentence case.
-
 ### Label
 
-- Always use clear and concise labels for radio buttons.
+- Use sentense case.
+- Always use clear and concise labels for Radio Buttons.
+- Be explicit about the results that will follow if the Radio Button is selected.
 
 ---
 
 ## Overflow
 
-When the label exceeds the available width, it will wrap onto a new line.
+- If you are tight on space, consider rewording the label and secondary text.
+- Long labels or secondary text may wrap to a second line, and this is preferable to truncation. Text should wrap beneath the Radio Button so the control and label are top aligned.
 
 {% contentPageImage {
     src:"../../../assets/img/components/radio/web/overflow.svg",
