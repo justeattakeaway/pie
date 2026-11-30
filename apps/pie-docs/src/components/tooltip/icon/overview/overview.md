@@ -8,7 +8,7 @@ permalink: components/tooltip/icon/
 
 ## Overview
 
-The icon tooltip is a compact variation of the [Tooltip](/components/tooltip/) that is used with icon triggers.
+The tooltip - icon is a compact variation of the [Tooltip](/components/tooltip/) that is used with icon triggers.
 
 The purpose of tooltips is to enhance the user experience by providing context and guidance, particularly when elements may not have enough space to display all the information or when certain functionalities need clarification.
 

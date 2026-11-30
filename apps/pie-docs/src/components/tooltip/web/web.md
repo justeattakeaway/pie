@@ -4,7 +4,6 @@ eleventyNavigation:
     parent: Tooltip
     order: 2
 shouldShowContents: true
-
 ---
 
 ## Dos and Don’ts
@@ -276,7 +275,7 @@ Tooltips can offer a single action through the use of a button.
 
 ### Close
 
-For tooltips that need to be closed manually due to being activated by a tap (on narrow screen).
+For tooltips that need to be closed manually.
 
 {% contentLayout %}
   {% contentItem %}
@@ -347,16 +346,6 @@ By default the tooltip has 4px offset between the pointer and the associated UI 
     width: 200
 } %}
 
-### Position
-
-If the trigger appears near to the edge of the interface, the tooltip will open from a different position or adjust its alignment to avoid cropping, bleeding off the page or covering important information.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/tooltip/web/placement-position.svg",
-    alt: "Example of a tooltip showing the pointer positioned relative to the element.",
-    width: 200
-} %}
-
 ---
 
 ## Behaviours
@@ -422,7 +411,7 @@ When a new tooltip is triggered, the previous one is dismissed, even if the tool
 
 {% notification {
   type: "information",
-  message: "This is the suggested pattern for development, this functionality, if required is handled by pillar engineers'."
+  message: "This is the suggested pattern for development, this functionality, if required is handled by pillar engineers."
 } %}
 
 {% usage {
