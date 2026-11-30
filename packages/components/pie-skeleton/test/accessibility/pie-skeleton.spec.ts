@@ -1,11 +1,9 @@
 import { test, expect } from '@justeattakeaway/pie-webc-testing/src/playwright/playwright-fixtures.ts';
 import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
+import { backgroundColors, variants } from '../../src/defs.ts';
 
 test.describe('PieSkeleton - Accessibility tests', () => {
-    const variants = ['box', 'circle', 'pill', 'text', 'star'];
-    const backgroundColors = ['default', 'strong', 'subtle'];
-
     variants.forEach((variant) => {
         backgroundColors.forEach((backgroundColor) => {
             test(`a11y - should pass for the ${variant} variant with a ${backgroundColor} background`, async ({ page, makeAxeBuilder }) => {

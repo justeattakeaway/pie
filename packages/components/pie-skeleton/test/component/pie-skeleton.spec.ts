@@ -4,6 +4,19 @@ import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/p
 import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
 import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-skeleton-button-height-parity.page.ts';
 import { PieSkeletonFlexSizingPage } from '../helpers/page-object/pie-skeleton-flex-sizing.page.ts';
+import {
+    aspectRatios,
+    backgroundColorClassNames,
+    borderRadii,
+    buttonSizes,
+    variants,
+} from '../../src/defs.ts';
+
+/**
+ * The pie-button size names a pill can match, i.e. the `button-*` height names without the
+ * `button-` prefix.
+ */
+const pieButtonSizes = buttonSizes.map((height) => height.replace('button-', ''));
 
 /**
  * Loads the default skeleton story with the given args and returns the component page object.
@@ -28,8 +41,6 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('variants', () => {
-        const variants = ['box', 'circle', 'pill', 'text', 'star'];
-
         variants.forEach((variant) => {
             test(`should render the ${variant} variant`, async ({ page }) => {
                 // Arrange
@@ -42,13 +53,7 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('background colours', () => {
-        const backgroundColours: Record<string, string> = {
-            default: 'c-skeleton--backgroundDefault',
-            strong: 'c-skeleton--backgroundStrong',
-            subtle: 'c-skeleton--backgroundSubtle',
-        };
-
-        Object.entries(backgroundColours).forEach(([value, className]) => {
+        Object.entries(backgroundColorClassNames).forEach(([value, className]) => {
             test(`should apply the ${value} background colour`, async ({ page }) => {
                 // Arrange
                 const skeleton = await loadSkeleton(page, { width: '200px', backgroundColor: value });
@@ -382,10 +387,9 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('pill button height parity', () => {
         // The pill's button-* heights reuse the pie-button size mixin. Compare each against a real
         // pie-button of the same size, side by side, at a narrow and a wide viewport.
-        const buttonSizes = ['xsmall', 'small-productive', 'small-expressive', 'medium', 'large'];
         const viewports: Array<[string, number]> = [['narrow', 375], ['wide', 1280]];
 
-        buttonSizes.forEach((size) => {
+        pieButtonSizes.forEach((size) => {
             viewports.forEach(([viewportName, width]) => {
                 test(`should match a ${size} pie-button at a ${viewportName} viewport`, async ({ page }) => {
                     // Arrange
@@ -408,10 +412,9 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('responsive pill height parity', () => {
         // `isResponsive` switches a pill with a button-* height to the wide button height above the
         // md breakpoint. Compare against a real responsive pie-button at both viewports.
-        const buttonSizes = ['xsmall', 'small-productive', 'small-expressive', 'medium', 'large'];
         const viewports: Array<[string, number]> = [['narrow', 375], ['wide', 1280]];
 
-        buttonSizes.forEach((size) => {
+        pieButtonSizes.forEach((size) => {
             viewports.forEach(([viewportName, width]) => {
                 test(`should match a responsive ${size} pie-button at a ${viewportName} viewport`, async ({ page }) => {
                     // Arrange
@@ -432,7 +435,7 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('isResponsive has no effect elsewhere', () => {
-        const otherVariants = ['box', 'circle', 'text', 'star'];
+        const otherVariants = variants.filter((variant) => variant !== 'pill');
 
         otherVariants.forEach((variant) => {
             test(`should not change the ${variant} variant`, async ({ page }) => {
@@ -608,22 +611,15 @@ test.describe('PieSkeleton - Component tests', () => {
             expect(box?.height).toBe(200);
         });
 
-        const aspectRatios: Array<[string, number]> = [
-            ['1by1', 1],
-            ['4by3', 4 / 3],
-            ['16by9', 16 / 9],
-            ['3by4', 3 / 4],
-            ['9by16', 9 / 16],
-        ];
-
-        aspectRatios.forEach(([aspectRatio, ratio]) => {
+        aspectRatios.forEach((aspectRatio) => {
             test(`should apply the ${aspectRatio} aspect ratio`, async ({ page }) => {
                 // Arrange
                 const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', aspectRatio });
 
-                // Assert - the height is the width divided by the ratio
+                // Assert - the height is the width divided by the ratio (e.g. `4by3` is 4 / 3)
+                const [widthPart, heightPart] = aspectRatio.split('by').map(Number);
                 const box = await skeleton.containerLocator.boundingBox();
-                expect(box?.height).toBeCloseTo(200 / ratio, 0);
+                expect(box?.height).toBeCloseTo(200 / (widthPart / heightPart), 0);
             });
         });
 
@@ -640,17 +636,6 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('border radius', () => {
-        const borderRadii = [
-            'radius-rounded-none',
-            'radius-rounded-a',
-            'radius-rounded-b',
-            'radius-rounded-c',
-            'radius-rounded-d',
-            'radius-rounded-e',
-            'radius-rounded-f',
-            'radius-rounded-g',
-        ];
-
         borderRadii.forEach((borderRadius) => {
             test(`should apply the ${borderRadius} corner radius`, async ({ page }) => {
                 // Arrange
@@ -676,9 +661,9 @@ test.describe('PieSkeleton - Component tests', () => {
         // `lines` and `stars` only apply to their own variant; `borderRadius` and `aspectRatio`
         // only apply to `box`; `width` is ignored by `circle` and `star` (covered by the circle and
         // star sizing tests above).
-        const nonTextVariants = ['box', 'circle', 'pill', 'star'];
-        const nonStarVariants = ['box', 'circle', 'pill', 'text'];
-        const nonBoxVariants = ['circle', 'pill', 'text', 'star'];
+        const nonTextVariants = variants.filter((variant) => variant !== 'text');
+        const nonStarVariants = variants.filter((variant) => variant !== 'star');
+        const nonBoxVariants = variants.filter((variant) => variant !== 'box');
 
         // A height valid for the variant, so the ignored prop is the only variable.
         const heightFor = (variant: string) => (variant === 'text' ? 'font-body-l' : '48px');
@@ -805,8 +790,6 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('accessibility', () => {
-        const variants = ['box', 'circle', 'pill', 'text', 'star'];
-
         variants.forEach((variant) => {
             test(`should hide the ${variant} variant from assistive technology and interaction`, async ({ page }) => {
                 // Arrange
@@ -840,7 +823,7 @@ test.describe('PieSkeleton - Component tests', () => {
             expect(animationName).toBe('skeletonShimmer');
         });
 
-        const shapes = ['box', 'circle', 'pill'];
+        const shapes = variants.filter((variant) => variant !== 'star' && variant !== 'text');
 
         shapes.forEach((variant) => {
             test(`should not animate the ${variant} shape when the user prefers reduced motion`, async ({ page }) => {

@@ -210,7 +210,8 @@ PercentageSizing.parameters = {
 // side, so the browser tests can assert the pill matches a real button (catching any drift from it).
 // A second set of pairs enables `isResponsive` on both, so the responsive (wide) behaviour can be
 // compared against a real responsive pie-button too.
-const buttonHeightParitySizes = ['xsmall', 'small-productive', 'small-expressive', 'medium', 'large'];
+// The pie-button size names a pill can match, i.e. the `button-*` height names without the prefix.
+const buttonHeightParitySizes = buttonSizes.map((height) => height.replace('button-', ''));
 
 const ButtonHeightParityTemplate: TemplateFunction<SkeletonProps> = () => html`
     <div style="display: grid; gap: 16px; justify-items: start;">
