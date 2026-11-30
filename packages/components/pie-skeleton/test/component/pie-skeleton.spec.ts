@@ -7,9 +7,13 @@ import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-sk
 /**
  * Loads the default skeleton story with the given args and returns the component page object.
  */
-const loadSkeleton = async (page: Page, args: Record<string, unknown> = {}) => {
+const loadSkeleton = async (
+    page: Page,
+    args: Record<string, unknown> = {},
+    globalSettings: Record<string, unknown> = {},
+) => {
     const skeletonPage = new PieSkeletonDefaultPage(page);
-    await skeletonPage.load(args);
+    await skeletonPage.load(args, globalSettings);
     return skeletonPage.skeletonComponent;
 };
 
@@ -811,6 +815,26 @@ test.describe('PieSkeleton - Component tests', () => {
             // Assert
             const animationName = await skeleton.lineLocator.first().evaluate((el) => getComputedStyle(el, '::after').animationName);
             expect(animationName).toBe('none');
+        });
+    });
+
+    test.describe('RTL', () => {
+        test('should reverse the shimmer direction in RTL', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page, {}, { writingDirection: 'rtl' });
+
+            // Assert
+            const animationDirection = await skeleton.containerLocator.evaluate((el) => getComputedStyle(el).animationDirection);
+            expect(animationDirection).toBe('reverse');
+        });
+
+        test('should keep the shimmer direction normal in LTR', async ({ page }) => {
+            // Arrange
+            const skeleton = await loadSkeleton(page);
+
+            // Assert
+            const animationDirection = await skeleton.containerLocator.evaluate((el) => getComputedStyle(el).animationDirection);
+            expect(animationDirection).toBe('normal');
         });
     });
 
