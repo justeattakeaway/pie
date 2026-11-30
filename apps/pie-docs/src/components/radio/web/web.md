@@ -85,7 +85,7 @@ Use when additional information is needed to clarify information for the user.
 
 {% contentPageImage {
     src:"../../../assets/img/components/radio/web/modifiers-secondary-text.svg",
-    alt: "A default unselected radio button with a label.",
+    alt: "A radio button with secondary text.",
     width: 70
 } %}
 
@@ -104,11 +104,11 @@ Use when additional information is needed to clarify information for the user.
 ## Overflow
 
 - If you are tight on space, consider rewording the label and secondary text.
-- Long labels or secondary text may wrap to a second line, and this is preferable to truncation. Text should wrap beneath the Radio Button so the control and label are top aligned.
+- Long label and secondary text may wrap to a second line, and this is preferable to truncation. Text should wrap beneath the Radio Button so the control and label are top aligned.
 
 {% contentPageImage {
     src:"../../../assets/img/components/radio/web/overflow.svg",
-    alt: "A default unselected radio button with a label.",
+    alt: "Radio button component with overflowing label and secondary text.",
     width: 282
 } %}
 

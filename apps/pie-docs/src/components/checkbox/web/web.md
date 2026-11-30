@@ -110,9 +110,9 @@ message: "Use only one label per checkbox."
 Use when additional information is needed to clarify information for the user.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/checkbox/modifiers-seoncdary-text.svg",
-    alt: "Unchecked checkbox without label.",
-    width: "24px"
+    src:"../../../assets/img/components/checkbox/modifiers-secondary-text.svg",
+    alt: "A checkbox with secondary text.",
+    width: "150px"
 } %}
 
 ### Assistive text
@@ -139,7 +139,7 @@ Assistive text is used where needed to provide additional information or error /
 
 {% contentPageImage {
     src:"../../../assets/img/components/checkbox/content-overrides.svg",
-    alt: "A checkbox with a long text label containing a link.",
+    alt: "A checkbox with a link content.",
     width: "350px"
 } %}
 
@@ -159,7 +159,7 @@ items: [
 
 {% contentPageImage {
     src:"../../../assets/img/components/checkbox/overflow.svg",
-    alt: "A blank checkbox followed by the label that exceeds the available width and wraps onto a new line.",
+    alt: "A checkbox component with overflowing label and secondary text.",
     width: "281px"
 } %}
 
