@@ -3,6 +3,7 @@ import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-defa
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
 import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
 import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-skeleton-button-height-parity.page.ts';
+import { PieSkeletonFlexSizingPage } from '../helpers/page-object/pie-skeleton-flex-sizing.page.ts';
 
 /**
  * Loads the default skeleton story with the given args and returns the component page object.
@@ -510,6 +511,64 @@ test.describe('PieSkeleton - Component tests', () => {
             const box = await percentagePage.skeletonIn('circle-height').boundingBox();
             expect(box?.width).toBe(200);
             expect(box?.height).toBe(200);
+        });
+    });
+
+    test.describe('width inside a non-stretch flex container', () => {
+        // A percentage width must resolve against the container, not a shrink-wrapped host, even
+        // when the flex container does not stretch its items (align-items: flex-start).
+        const cases: Array<[string, number]> = [
+            // [case, the width as a fraction of the container]
+            ['box-full', 1],
+            ['box-half', 0.5],
+            ['text-half', 0.5],
+            ['pill-half', 0.5],
+        ];
+
+        cases.forEach(([caseName, fraction]) => {
+            test(`should resolve the ${caseName} width against the flex container`, async ({ page }) => {
+                // Arrange
+                const flexPage = new PieSkeletonFlexSizingPage(page);
+                await flexPage.load();
+                const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
+
+                // Act
+                const skeletonWidth = (await flexPage.skeletonIn(caseName).boundingBox())?.width ?? 0;
+
+                // Assert
+                expect(skeletonWidth).toBeCloseTo(containerWidth * fraction, 0);
+            });
+        });
+    });
+
+    test.describe('shapes do not fill a flex container', () => {
+        // `circle` and `star` ignore width, so their host must size to the shape, not the container.
+        test('should size a circle to its shape', async ({ page }) => {
+            // Arrange
+            const flexPage = new PieSkeletonFlexSizingPage(page);
+            await flexPage.load();
+            const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
+
+            // Act
+            const host = await flexPage.hostIn('circle').boundingBox();
+
+            // Assert - the circle is 40px wide (its height), not the 500px container
+            expect(host?.width).toBe(40);
+            expect(host?.width).toBeLessThan(containerWidth);
+        });
+
+        test('should size a star row to its shape', async ({ page }) => {
+            // Arrange
+            const flexPage = new PieSkeletonFlexSizingPage(page);
+            await flexPage.load();
+            const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
+
+            // Act
+            const host = await flexPage.hostIn('star').boundingBox();
+
+            // Assert - 3 stars of spacing-e (24px) is 72px, not the 500px container
+            expect(host?.width).toBe(72);
+            expect(host?.width).toBeLessThan(containerWidth);
         });
     });
 

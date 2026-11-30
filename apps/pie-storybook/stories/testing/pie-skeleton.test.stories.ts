@@ -231,3 +231,23 @@ ButtonHeightParity.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
+
+// A column flex container that does not stretch its items (`align-items: flex-start`). A percentage
+// width must still resolve against the container, not a shrink-wrapped host, while `circle` and
+// `star` (which ignore width) must keep sizing to their shape rather than filling the container.
+// Used by the browser tests to check the sizing behaviour inside flex containers.
+const FlexSizingTemplate: TemplateFunction<SkeletonProps> = () => html`
+    <div style="display: flex; flex-direction: column; align-items: flex-start; inline-size: 500px;" data-flex-container>
+        <pie-skeleton data-flex-case="box-full" variant="box" height="20px" width="100%"></pie-skeleton>
+        <pie-skeleton data-flex-case="box-half" variant="box" height="20px" width="50%"></pie-skeleton>
+        <pie-skeleton data-flex-case="text-half" variant="text" width="50%"></pie-skeleton>
+        <pie-skeleton data-flex-case="pill-half" variant="pill" width="50%"></pie-skeleton>
+        <pie-skeleton data-flex-case="circle" variant="circle" height="40px"></pie-skeleton>
+        <pie-skeleton data-flex-case="star" variant="star" height="spacing-e" stars="3"></pie-skeleton>
+    </div>`;
+
+export const FlexSizing = FlexSizingTemplate.bind({});
+FlexSizing.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};

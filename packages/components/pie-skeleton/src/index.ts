@@ -177,13 +177,8 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
      * @private
      */
     private get _rootStyles (): string {
-        const { variant, width } = this;
+        const { variant } = this;
         const styles: string[] = [];
-
-        // `width` is ignored by the circle and star variants.
-        if (width && variant !== 'circle' && variant !== 'star') {
-            styles.push(`width: ${width}`);
-        }
 
         if (variant === 'circle') {
             // A circle is sized by its height; width follows so it stays 1:1.
@@ -203,6 +198,20 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
         }
 
         return styles.join('; ');
+    }
+
+    /**
+     * The width applied to the host element. Applying the width to the host (rather than the inner
+     * element) means a percentage width resolves against the skeleton's container, exactly like a
+     * plain block element, even inside a flex container that does not stretch its items.
+     *
+     * @private
+     */
+    private get _hostWidth (): string | undefined {
+        const { variant, width } = this;
+        // `width` is ignored by the circle and star variants.
+        if (variant === 'circle' || variant === 'star') return undefined;
+        return width || '100%';
     }
 
     /**
@@ -247,6 +256,16 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
         if (this.variant === 'text') return this._renderTextLines();
         if (this.variant === 'star') return this._renderStars();
         return nothing;
+    }
+
+    protected updated (): void {
+        const hostWidth = this._hostWidth;
+
+        if (hostWidth) {
+            this.style.width = hostWidth;
+        } else {
+            this.style.removeProperty('width');
+        }
     }
 
     render () {
