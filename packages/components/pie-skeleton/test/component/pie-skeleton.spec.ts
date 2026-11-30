@@ -767,6 +767,53 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
+    test.describe('reduced motion', () => {
+        test('should animate the shimmer by default', async ({ page }) => {
+            // Arrange - no motion preference. The control proves the shimmer is otherwise running.
+            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: '48px' });
+
+            // Assert
+            const animationName = await skeleton.containerLocator.evaluate((el) => getComputedStyle(el).animationName);
+            expect(animationName).toBe('skeletonShimmer');
+        });
+
+        const shapes = ['box', 'circle', 'pill'];
+
+        shapes.forEach((variant) => {
+            test(`should not animate the ${variant} shape when the user prefers reduced motion`, async ({ page }) => {
+                // Arrange
+                await page.emulateMedia({ reducedMotion: 'reduce' });
+                const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+
+                // Assert
+                const animationName = await skeleton.containerLocator.evaluate((el) => getComputedStyle(el).animationName);
+                expect(animationName).toBe('none');
+            });
+        });
+
+        test('should not animate the star shimmer when the user prefers reduced motion', async ({ page }) => {
+            // Arrange
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 1 });
+
+            // Assert
+            const animationName = await skeleton.starLocator.first().evaluate((el) => getComputedStyle(el).animationName);
+            expect(animationName).toBe('none');
+        });
+
+        test('should not animate the text line shimmer when the user prefers reduced motion', async ({ page }) => {
+            // Arrange
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            const skeleton = await loadSkeleton(page, {
+                variant: 'text', width: '200px', height: 'font-body-l', lines: 1,
+            });
+
+            // Assert
+            const animationName = await skeleton.lineLocator.first().evaluate((el) => getComputedStyle(el, '::after').animationName);
+            expect(animationName).toBe('none');
+        });
+    });
+
     test.describe('accessible loading region', () => {
         test('should step from idle to loading to loaded', async ({ page }) => {
             // Arrange
