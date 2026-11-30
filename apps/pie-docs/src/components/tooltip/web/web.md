@@ -450,7 +450,7 @@ When a new tooltip is triggered, the previous one is dismissed, even if the tool
 
 ### Close
 
-A tooltip can be closed in one of three ways: either by hovering away from the trigger, or alternatively by clicking/tapping on the close icon or outside the tooltip.
+A tooltip can be closed in one of three ways: by hovering away from the trigger, or alternatively by clicking/tapping on the close icon or outside the tooltip.
 
 {% contentLayout %}
   {% contentItem %}
