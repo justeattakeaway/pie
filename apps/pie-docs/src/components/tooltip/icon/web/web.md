@@ -6,7 +6,7 @@ eleventyNavigation:
 shouldShowContents: true
 ---
 
-## Dos and don'ts
+## Dos and Don’ts
 
 {% usage {
     do: {
