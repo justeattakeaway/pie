@@ -3865,7 +3865,7 @@ __metadata:
     "@justeattakeaway/pie-spinner": "npm:1.5.12"
     "@justeattakeaway/pie-webc-core": "npm:22.1.0"
     "@justeattakeaway/pie-wrapper-react": "npm:0.14.5"
-    element-internals-polyfill: "npm:1.3.11"
+    element-internals-polyfill: "npm:1.3.13"
   languageName: unknown
   linkType: soft
 
@@ -4046,7 +4046,7 @@ __metadata:
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.14"
     "@justeattakeaway/pie-spinner": "npm:1.5.12"
     "@justeattakeaway/pie-webc-core": "npm:22.1.0"
-    element-internals-polyfill: "npm:1.3.11"
+    element-internals-polyfill: "npm:1.3.13"
   languageName: unknown
   linkType: soft
 
@@ -4379,7 +4379,7 @@ __metadata:
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.14"
     "@justeattakeaway/pie-webc-core": "npm:22.1.0"
     "@justeattakeaway/pie-wrapper-react": "npm:0.14.5"
-    element-internals-polyfill: "npm:1.3.11"
+    element-internals-polyfill: "npm:1.3.13"
   languageName: unknown
   linkType: soft
 
@@ -4419,7 +4419,7 @@ __metadata:
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.14"
     "@justeattakeaway/pie-webc-core": "npm:22.1.0"
     "@justeattakeaway/pie-wrapper-react": "npm:0.14.5"
-    element-internals-polyfill: "npm:1.3.11"
+    element-internals-polyfill: "npm:1.3.13"
   languageName: unknown
   linkType: soft
 
@@ -12288,10 +12288,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"element-internals-polyfill@npm:1.3.11":
-  version: 1.3.11
-  resolution: "element-internals-polyfill@npm:1.3.11"
-  checksum: 10/8e86562c84cac451801c8d1593e8d8d7224a91e85037f0b651072a628f7e3b23155c3d520d369be9a733e9675f7fc0763a6ca61f54f5485f6840eb5709bf269e
+"element-internals-polyfill@npm:1.3.13":
+  version: 1.3.13
+  resolution: "element-internals-polyfill@npm:1.3.13"
+  checksum: 10/1ba6394f06dab57331394da4210229f3cde9c88ce0f186f0fc32dc37f14d6646720f8d98ca9e5788cb81441a718802141eb458a4cee7c98de3ae7cbcbe527db5
   languageName: node
   linkType: hard
 

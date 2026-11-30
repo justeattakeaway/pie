@@ -52,7 +52,7 @@
   "dependencies": {
     "@justeattakeaway/pie-assistive-text": "1.0.20",
     "@justeattakeaway/pie-webc-core": "22.1.0",
-    "element-internals-polyfill": "1.3.11"
+    "element-internals-polyfill": "1.3.13"
   },
   "customElements": "custom-elements.json",
   "sideEffects": [
