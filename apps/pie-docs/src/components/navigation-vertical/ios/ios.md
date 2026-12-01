@@ -12,17 +12,18 @@ shouldShowContents: true
     do: {
         type: usageTypes.text,
         items: [
-            "Use minimum 3 and maximum 5 tabs for navigation across the app.",
+            "Use a minimum of 3 and a maximum of 5 tabs for navigation across the app.",
             "Make the navigation bar always visible. The exception is when an overlay is opened.",
-            "Use a clear visual hierarchy to indicate the currently active destination."
+            "Use a clear visual hierarchy to indicate the currently active destination.",
+            "Prefer icon-only item representations in vertical bars, because the fixed width suits icons better than text."
         ]
     },
     dont: {
         type: usageTypes.text,
         items: [
             "Don't change the tabs for a specific user flow. The navigation bar should be consistent across app screens.",
-            "Avoid using complex icons. Ensure the icons are simple and universally understood to minimise confusion.",
-            "Avoid long or complex wording; keep labels concise and direct."
+            "Don't use complex icons. Ensure the icons are simple and universally understood to minimise confusion.",
+            "Don't place text-only items, segmented controls, or items that switch between symbol and text into the vertical bar. These stay horizontal."
         ]
     }
 } %}
@@ -32,36 +33,42 @@ shouldShowContents: true
 ## Anatomy
 
 {% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/anatomy.svg",
-    alt: "A docked bottom navigation bar anchored at the bottom of a mobile screen.",
+    src:"../../../assets/img/components/navigation-vertical/ios/anatomy.png",
+    alt: "A vertical navigation bar with numbered annotations.",
     width: "200"
 } %}
 
 {% list {
     type: listTypes.ordered,
     items: [
-        "**Container:** Provides a filled background.",
-        "**Icon (selected):** The icon is always filled and is visually distinguished from the inactive ones.",
-        "**Label:** Describes the purpose and function of the tab to provide clarity, especially for less common or ambiguous icons.",
-        "**Home indicator:** Navigation bar for accessing core system functions on iOS.",
-        "**Icon (unselected):** Visually supports the label and doesn't have a fill.",
-        "**Notification badge:** Displays notifications, or counts on navigation items."
+        "**Container:** Provides a Liquid Glass background.",
+        "**Tab (selected):** The icon is always filled and is visually distinguished from the inactive ones.",
+        "**Selection indicator:** Provides a visual container around the selected tab. This becomes Liquid Glass when interacted with.",
+        "**Icon (unselected):** The icon is always filled and is visually distinguished from the active tab.",
+        "**Notification badge:** Displays notifications, or counts on navigation items.",
+        "**Prominent tab (optional)**: A tab with prominent visual treatment displayed as a separate element in the navigation bar."
     ]
 } %}
 
 ---
 
+## Devices
+
+As of November 2026, the vertical app bar is only available for iPhone Duo.
+
+---
+
 ## Variants
 
-The bottom navigation bar on iOS 26 (and later) dynamically shifts between Bright and Dim when used above specific content to increase legibility.
+The iOS 27 vertical navigation bar dynamically shifts between Bright and Dim when used above specific content, this is to increase legibility.
 
 {% contentLayout %}
   {% contentItem %}
     <h3>Bright</h3>
     When used above bright or light content and images.
     {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/variants-bright.svg",
-        alt: "A bottom navigation bar with four tabs in the bright variant.",
+        src:"../../../assets/img/components/navigation-vertical/ios/variants-bright.png",
+        alt: "A vertical navigation bar with four tabs in the bright variant.",
         width: "200"
     } %}
   {% endcontentItem %}
@@ -69,8 +76,40 @@ The bottom navigation bar on iOS 26 (and later) dynamically shifts between Brigh
     <h3>Dim</h3>
     When used above dim or darker content and images.
     {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/variants-dim.svg",
-        alt: "A bottom navigation bar with four tabs in the dim variant.",
+        src:"../../../assets/img/components/navigation-vertical/ios/variants-dim.png",
+        alt: "A vertical navigation bar with four tabs in the dim variant.",
+        variant: "inverse",
+        width: "200"
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
+
+---
+
+## Modifiers
+
+### Prominent tab
+
+The prominent tab is an individual tab placed outside the tab group. Only one prominent tab can be displayed at a time.
+
+The prominent tab should only use an icon rather than a text label so it maintains legibility within the constrained width of the vertical bar.
+
+#### Position
+
+In the vertical navigation bar, the prominent tab appears as a separate element detached from the main tab group. Its position follows the vertical bar's top-to-bottom hierarchy.
+
+{% contentLayout %}
+  {% contentItem %}
+    {% contentPageImage {
+        src:"../../../assets/img/components/navigation-vertical/ios/modifiers-prominent-tab-bright.png",
+        alt: "A vertical navigation bar with three tabs and a prominent tab in the bright variant.",
+        width: "200"
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    {% contentPageImage {
+        src:"../../../assets/img/components/navigation-vertical/ios/modifiers-prominent-tab-dim.png",
+        alt: "A vertical navigation bar with three tabs and a prominent tab in the dim variant.",
         variant: "inverse",
         width: "200"
     } %}
@@ -81,30 +120,20 @@ The bottom navigation bar on iOS 26 (and later) dynamically shifts between Brigh
 
 ## Content
 
-### Label
-
-Labels should always be one word with clear meaning to aid navigation through the app. Avoid long or complex wording; keep labels concise and direct.
-
-{% contentPageImage {
-  src:"../../../assets/img/components/bottom-navigation/ios/content-label.svg",
-  alt: "A bottom navigation bar showing concise labels beneath each icon.",
-  width: "200"
-} %}
-
 ### Notification badge
 
 Badges appear on top of the icon. They show the number of notifications in a specific tab. The badge will change size depending on the number of digits contained without changing position.
-
-#### Position
 
 {% notification {
   type: "information",
   message: "There are no editable properties in iOS native badges."
 } %}
 
+#### Position
+
 {% contentPageImage {
-  src:"../../../assets/img/components/bottom-navigation/ios/content-notification-badge.svg",
-  alt: "A bottom navigation bar showing a notification badge on a tab.",
+  src:"../../../assets/img/components/navigation-vertical/ios/content-notification-position.png",
+  alt: "A vertical navigation bar showing a notification badge on a tab and on a prominent tab.",
   width: "200"
 } %}
 
@@ -121,8 +150,8 @@ Badges appear on top of the icon. They show the number of notifications in a spe
 } %}
 
 {% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/content-notification-character-count.svg",
-    alt: "A bottom navigation bar showing notification badges with the maximum character count of two digits and a plus sign.",
+    src:"../../../assets/img/components/navigation-vertical/ios/content-notification-character-count.png",
+    alt: "A vertical navigation bar showing notification badges with the maximum character count of two digits and a plus sign.",
     width: "200"
 } %}
 
@@ -131,18 +160,8 @@ Badges appear on top of the icon. They show the number of notifications in a spe
 Always use solid icons to ensure the best possible legibility when used with Liquid Glass.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/content-icon.svg",
-    alt: "A bottom navigation bar with legible icons in each tab.",
-    width: "200"
-} %}
-
-### Overflow
-
-Labels should not go over one line of text. If they do the text will truncate. Avoid this happening by keeping text label succinct and testing any translations across devices. Use alternative titles if translations are too long.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/content-overflow.svg",
-    alt: "A bottom navigation bar showing truncated label text on a tab.",
+    src:"../../../assets/img/components/navigation-vertical/ios/content-icon.png",
+    alt: "A vertical navigation bar with legible icons in each tab.",
     width: "200"
 } %}
 
@@ -150,11 +169,60 @@ Labels should not go over one line of text. If they do the text will truncate. A
 
 ## Placement
 
-Sits on top of content with 26px padding around the element.
+{% notification {
+  type: "warning",
+  message: "**Accessibility consideration:** The Navigation - Vertical component is placed to the edge of the screen. Consider thumb reach when placing primary actions at the top of the vertical bar."
+} %}
+
+The vertical bar appears in the following display configurations:
+
+### Outer display - portrait
+
+Bars return to horizontal at the top and bottom.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/placement.svg",
-    alt: "A floating bottom navigation bar with padding around it on a mobile screen.",
+    src:"../../../assets/img/components/navigation-vertical/ios/placement-outer-display-portrait.png",
+    alt: "A floating vertical navigation bar positioned on the bottom right side of a mobile screen in the outer display portrait pose.",
+    width: "200"
+} %}
+
+### Outer display - landscape
+
+Controls move to the right side of the display. This maximises vertical content space and makes the controls easier to reach with your right thumb.
+
+{% notification {
+  type: "information",
+  message: "Landscape mode in the outer display is currently disabled on the JET customer app. However, this mode is applied automatically when the user has the picture-in-picture enabled, for example, when the user has a video playing on one half of the screen and an app open on the other half."
+} %}
+
+{% contentPageImage {
+    src:"../../../assets/img/components/navigation-vertical/ios/placement-outer-display-landscape.png",
+    alt: "A floating vertical navigation bar positioned on the bottom right side of a mobile screen in the outer display landscape pose.",
+    width: "200"
+} %}
+
+### Inner display - landscape
+
+Bars remain vertical on the side edge.
+
+{% notification {
+  type: "warning",
+  message: "**Inner display - portrait doesn’t use vertical controls.** Use the Navigation - App bar with the Navigation - Bottom navigation components. This is the only pose where horizontal components are displayed in foldable iOS devices because there is plenty of vertical space for app content."
+} %}
+
+{% contentPageImage {
+    src:"../../../assets/img/components/navigation-vertical/ios/placement-inner-display-landscape.png",
+    alt: "A floating vertical navigation bar positioned on the bottom right side of a mobile screen in the inner display landscape pose.",
+    width: "200"
+} %}
+
+### Split view
+
+When iPhone Duo is open in landscape mode two apps can be opened at the same time. When an app sits on the left side of the display, its controls move to the left edge of the screen.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/navigation-vertical/ios/placement-split-view.png",
+    alt: "Split screen mode showing two apps in the inner screen landscape mode. The left side app shows the vertical navigation bar positioned on the bottom left side of a mobile screen and the right side app shows the vertical navigation bar positioned on the bottom right side of a mobile screen.",
     width: "200"
 } %}
 
@@ -167,8 +235,8 @@ Sits on top of content with 26px padding around the element.
 Defines the touch targets of interactive elements across variants.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/interactions-touch-target.svg",
-    alt: "A bottom navigation bar showing the touch target areas for each tab.",
+    src:"../../../assets/img/components/navigation-vertical/ios/interactions-touch-target.png",
+    alt: "A vertical navigation bar showing the touch target areas for each tab.",
     width: "200"
 } %}
 
@@ -184,8 +252,8 @@ Defines the touch targets of interactive elements across variants.
 The selection indicator lifts from the navigation bar and becomes Liquid Glass when interacted with.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/bottom-navigation/ios/interactions-selection-indicator.svg",
-    alt: "A bottom navigation bar showing the selection indicator in a tab.",
+    src:"../../../assets/img/components/navigation-vertical/ios/interactions-selection-indicator.png",
+    alt: "A vertical navigation bar showing the selection indicator in a tab.",
     width: "200"
 } %}
 
@@ -196,28 +264,28 @@ The selection indicator lifts from the navigation bar and becomes Liquid Glass w
 {% contentLayout %}
   {% contentItem %}
     <h3>Default</h3>
-    The icon doesn't have a fill.
+    The colour of the filled icon is dark in a transparent background.
     {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/interactive-states-default.svg",
-        alt: "A bottom navigation bar showing tabs in the default state with unfilled icons.",
+        src:"../../../assets/img/components/navigation-vertical/ios/interactive-states-default.svg",
+        alt: "A vertical navigation bar in the default state with a filled icon.",
         width: "200"
     } %}
   {% endcontentItem %}
   {% contentItem %}
     <h3>Active</h3>
-    The icon doesn't have a fill but has a background using `$active-01`.
+    The selection indicator is Liquid Glass with the filled icon using the brand orange colour.
     {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/interactive-states-active.svg",
-        alt: "A bottom navigation bar showing a tab in the active state with a background highlight.",
+        src:"../../../assets/img/components/navigation-vertical/ios/interactive-states-active.png",
+        alt: "A vertical navigation bar showing a tab in the active state with Liquid Glass.",
         width: "200"
     } %}
   {% endcontentItem %}
   {% contentItem %}
     <h3>Selected</h3>
-    The icon has a fill, a background with opacity and the colour changes.
+    The colour of the icon changes and the selection indicator container becomes visible.
     {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/interactive-states-selected.svg",
-        alt: "A bottom navigation bar showing a tab in the selected state with a filled icon and coloured background.",
+        src:"../../../assets/img/components/navigation-vertical/ios/interactive-states-selected.png",
+        alt: "A vertical navigation bar showing a tab in the selected state with a filled icon and coloured background.",
         width: "200"
     } %}
   {% endcontentItem %}
@@ -229,42 +297,20 @@ The selection indicator lifts from the navigation bar and becomes Liquid Glass w
 
 ### LTR examples
 
-Here are some examples of the iOS Bottom navigation in left-to-right context.
+Here is an example of the [iOS] Navigation - Vertical in left-to-right context:
 
-{% contentLayout %}
-  {% contentItem %}
-    {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/examples-ltr-1.svg",
-        alt: "An example of the iOS bottom navigation in a left-to-right layout.",
-        width: "200"
-    } %}
-  {% endcontentItem %}
-  {% contentItem %}
-    {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/examples-ltr-2.svg",
-        alt: "An example of the iOS bottom navigation in a left-to-right layout.",
-        width: "200"
-    } %}
-  {% endcontentItem %}
-{% endcontentLayout %}
+{% contentPageImage {
+    src:"../../../assets/img/components/navigation-vertical/ios/examples-ltr-1.png",
+    alt: "An example of the iOS vertical navigation in a left-to-right layout.",
+    width: "200"
+} %}
 
 ### RTL examples
 
-Here are some examples of the iOS Bottom navigation in right-to-left context.
+Here is an example of the [iOS] Navigation - Vertical in right-to-left context.
 
-{% contentLayout %}
-  {% contentItem %}
-    {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/examples-rtl-1.svg",
-        alt: "An example of the iOS bottom navigation in a right-to-left layout.",
-        width: "200"
-    } %}
-  {% endcontentItem %}
-  {% contentItem %}
-    {% contentPageImage {
-        src:"../../../assets/img/components/bottom-navigation/ios/examples-rtl-2.svg",
-        alt: "An example of the iOS bottom navigation in a right-to-left layout.",
-        width: "200"
-    } %}
-  {% endcontentItem %}
-{% endcontentLayout %}
+{% contentPageImage {
+    src:"../../../assets/img/components/navigation-vertical/ios/examples-ltr-2.png",
+    alt: "An example of the iOS vertical navigation in a right-to-left layout.",
+    width: "200"
+} %}
