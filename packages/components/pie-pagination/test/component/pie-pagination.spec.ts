@@ -477,4 +477,55 @@ test.describe('PiePagination - Component tests', () => {
         expect(snapshots).toHaveLength(1);
         expect(snapshots[0]).toEqual({ currentPage: 4 });
     });
+
+    test.describe('aria', () => {
+        test('should apply aria.previousPage and aria.nextPage to the previous and next controls', async ({ page }) => {
+            // Arrange
+            const paginationPage = new PaginationDefaultPage(page);
+
+            // Act
+            await paginationPage.load({
+                currentPage: 2,
+                totalPages: 5,
+                aria: { previousPage: 'Vorige pagina', nextPage: 'Volgende pagina' },
+            });
+
+            // Assert
+            await expect(paginationPage.paginationComponent.previousButtonLocator).toHaveAttribute('aria-label', 'Vorige pagina');
+            await expect(paginationPage.paginationComponent.nextButtonLocator).toHaveAttribute('aria-label', 'Volgende pagina');
+        });
+
+        test('should replace the {page} placeholder in aria.page for each page control', async ({ page }) => {
+            // Arrange
+            const paginationPage = new PaginationDefaultPage(page);
+            await paginationPage.load({ currentPage: 1, totalPages: 5 });
+
+            // Act — the label contains `{}`, which Storybook's URL args reject, so set the prop directly.
+            await page.evaluate(() => {
+                const pagination = document.querySelector('pie-pagination');
+                if (!pagination) return undefined;
+                pagination.aria = { page: 'Pagina {page}' };
+                return pagination.updateComplete;
+            });
+
+            // Assert
+            await expect(paginationPage.paginationComponent.getPageButton(1)).toHaveAttribute('aria-label', 'Pagina 1');
+            await expect(paginationPage.paginationComponent.getPageButton(4)).toHaveAttribute('aria-label', 'Pagina 4');
+        });
+
+        test('should not set aria-label on the page controls when aria.page is not provided', async ({ page }) => {
+            // Arrange
+            const paginationPage = new PaginationDefaultPage(page);
+
+            // Act
+            await paginationPage.load({
+                currentPage: 1,
+                totalPages: 5,
+                aria: { page: undefined },
+            });
+
+            // Assert
+            await expect(paginationPage.paginationComponent.getPageButton(2)).not.toHaveAttribute('aria-label');
+        });
+    });
 });

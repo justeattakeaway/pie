@@ -173,7 +173,7 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
                             size="xsmall"
                             variant="ghost-secondary"
                             ?disabled="${isPreviousDisabled}"
-                            .aria="${{ label: 'Previous page' }}"
+                            .aria="${{ label: aria?.previousPage }}"
                             @click="${this._handlePreviousClick}">
                             ${this._renderChevronIcon('previous')}
                         </pie-icon-button>
@@ -206,7 +206,7 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
                                     data-test-id="pie-pagination-page"
                                     ?disabled="${disabled}"
                                     aria-current="${ifDefined(isCurrent ? 'page' : undefined)}"
-                                    aria-label="Page ${page}"
+                                    aria-label="${ifDefined(aria?.page?.replace('{page}', String(page)))}"
                                     @click="${() => this._handlePageClick(page)}">
                                     ${page}
                                 </button>
@@ -219,7 +219,7 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
                             size="xsmall"
                             variant="ghost-secondary"
                             ?disabled="${isNextDisabled}"
-                            .aria="${{ label: 'Next page' }}"
+                            .aria="${{ label: aria?.nextPage }}"
                             @click="${this._handleNextClick}">
                             ${this._renderChevronIcon('next')}
                         </pie-icon-button>

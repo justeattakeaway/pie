@@ -36,7 +36,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `currentPage` | `number`| The currently active page (1-based). This component is fully controlled, so it never updates this value itself; the consumer is responsible for updating it in response to the `pie-pagination-page-change` event. | `1`     |
 | `totalPages`  | `number`| The total number of pages to render.                                                                                                                                                                            | `1`     |
 | `disabled`    | `boolean`| When true, all pagination controls are disabled.                                                                                                                                                               | `false` |
-| `aria`        | `object`| The ARIA attributes for the pagination landmark. Offers a `label` used for the `aria-label` of the wrapping `<nav>` element.                                                                                      | `undefined` |
+| `aria`        | `object`| The ARIA attributes for the pagination. Offers `label` (the `<nav>` landmark, defaults to `"Pagination"`), `previousPage` and `nextPage` (the icon buttons — always provide these, as the buttons have no visible text), and `page` (the page-number buttons; a `{page}` placeholder is replaced with the page number, e.g. `"Page {page}"`).                                                                                      | `undefined` |
 
 ### Slots
 This component does not use any slots.
