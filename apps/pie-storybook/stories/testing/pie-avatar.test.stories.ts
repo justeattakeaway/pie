@@ -30,15 +30,20 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'Used to load an image to display inside the Avatar',
             control: 'text',
         },
+        isIcon: {
+            description: 'Sets the default icon when true, even if `label` and `src` are provided.',
+            control: 'boolean',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria,
+    label, tag, src, aria, isIcon,
 }: AvatarProps) => html`
     <pie-avatar
+    ?isIcon="${isIcon}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
@@ -71,4 +76,11 @@ export const WithButtonAsImage = createStory<OptionalAvatarProps>(Template, {
 export const WithButtonAsIcon = createStory<OptionalAvatarProps>(Template, {
     tag: 'button',
     aria: { label: 'Accessible button' },
+})();
+
+export const WithIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    label: 'Alice Johnson',
+    src: './static/images/pie-avatar--static-image.jpg',
+    isIcon: true,
 })();

@@ -29,11 +29,17 @@ export interface AvatarProps {
      */
     src?: string;
 
+    /**
+     * If true sets default icon as avatar.
+     */
+    isIcon?: boolean;
+
 }
 
 export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria'>>;
 export const defaultProps: DefaultProps = {
     tag: 'div',
+    isIcon: false,
 };
 
 export type Initials = {
