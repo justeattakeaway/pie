@@ -105,6 +105,16 @@ message: "Use only one label per checkbox."
   {% endcontentItem %}
 {% endcontentLayout %}
 
+### Secondary text
+
+Use when additional information is needed to clarify information for the user.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/checkbox/modifiers-secondary-text.svg",
+    alt: "A checkbox with secondary text.",
+    width: "150px"
+} %}
+
 ### Assistive text
 
 Assistive text is used where needed to provide additional information or error / success messaging. The assistive text is always used for an error state to provide the user with the information required to complete the form element.
@@ -119,18 +129,17 @@ Assistive text is used where needed to provide additional information or error /
 
 ## Content
 
-All content should use sentence case.
-
 ### Label
 
-- Always use clear and concise labels for checkboxes.
-- Labels appear to the right of checkbox input by default.
+- Use sentence case.
+- Always use clear and concise labels for Checkboxes.
+- Be explicit about the results that will follow if the Checkbox is selected.
 
 ### Overrides
 
 {% contentPageImage {
     src:"../../../assets/img/components/checkbox/content-overrides.svg",
-    alt: "A checkbox with a long text label containing a link.",
+    alt: "A checkbox with a link content.",
     width: "350px"
 } %}
 
@@ -145,13 +154,12 @@ items: [
 
 ## Overflow
 
-### Multiple words overflow
-
-When the label exceeds the available width, the label will wrap onto a new line.
+- If you are tight on space, consider rewording the label and secondary text.
+- Long label and secondary text may wrap to a second line, and this is preferable to truncation - text should wrap beneath the Checkbox so the control and label are top aligned.
 
 {% contentPageImage {
     src:"../../../assets/img/components/checkbox/overflow.svg",
-    alt: "A blank checkbox followed by the label that exceeds the available width and wraps onto a new line.",
+    alt: "A checkbox component with overflowing label and secondary text.",
     width: "281px"
 } %}
 
