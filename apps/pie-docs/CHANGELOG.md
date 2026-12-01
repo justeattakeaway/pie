@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.25.0
+
+### Minor Changes
+
+- [Added] - New tooltip icon page ([#3351](https://github.com/justeattakeaway/pie/pull/3351)) by [@tingting-lau](https://github.com/tingting-lau)
+
+  [Added] - New tooltip and tooltip - icon content on web and motion
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.4
+
 ## 5.24.1
 
 ### Patch Changes
