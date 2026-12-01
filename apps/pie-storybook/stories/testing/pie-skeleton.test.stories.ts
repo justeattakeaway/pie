@@ -180,3 +180,75 @@ AccessibleLoadingRegion.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
+
+// Percentage width and height resolve against the skeleton's parent, so each skeleton sits in a
+// fixed 400 x 400 grid cell. The grid stretches the pie-skeleton host to the cell size, giving the
+// percentages a definite size to resolve against. Used by the browser tests to check percentage sizing.
+const PercentageSizingTemplate: TemplateFunction<SkeletonProps> = () => html`
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: start;">
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="box-width">
+            <pie-skeleton variant="box" width="50%"></pie-skeleton>
+        </div>
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="box-height">
+            <pie-skeleton variant="box" height="50%"></pie-skeleton>
+        </div>
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="pill-width">
+            <pie-skeleton variant="pill" width="50%" height="button-medium"></pie-skeleton>
+        </div>
+        <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="circle-height">
+            <pie-skeleton variant="circle" height="50%"></pie-skeleton>
+        </div>
+    </div>`;
+
+export const PercentageSizing = PercentageSizingTemplate.bind({});
+PercentageSizing.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+// Each pie-button size paired with a pill skeleton using the matching `button-*` height, side by
+// side, so the browser tests can assert the pill matches a real button (catching any drift from it).
+// A second set of pairs enables `isResponsive` on both, so the responsive (wide) behaviour can be
+// compared against a real responsive pie-button too.
+// The pie-button size names a pill can match, i.e. the `button-*` height names without the prefix.
+const buttonHeightParitySizes = buttonSizes.map((height) => height.replace('button-', ''));
+
+const ButtonHeightParityTemplate: TemplateFunction<SkeletonProps> = () => html`
+    <div style="display: grid; gap: 16px; justify-items: start;">
+        ${buttonHeightParitySizes.map((size) => html`
+            <div style="display: flex; align-items: center; gap: 16px;" data-button-pair="${size}">
+                <pie-skeleton variant="pill" height="button-${size}"></pie-skeleton>
+                <pie-button size="${size}">Button</pie-button>
+            </div>`)}
+        ${buttonHeightParitySizes.map((size) => html`
+            <div style="display: flex; align-items: center; gap: 16px;" data-button-pair-responsive="${size}">
+                <pie-skeleton variant="pill" height="button-${size}" isResponsive></pie-skeleton>
+                <pie-button size="${size}" isResponsive>Button</pie-button>
+            </div>`)}
+    </div>`;
+
+export const ButtonHeightParity = ButtonHeightParityTemplate.bind({});
+ButtonHeightParity.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+// A column flex container that does not stretch its items (`align-items: flex-start`). A percentage
+// width must still resolve against the container, not a shrink-wrapped host, while `circle` and
+// `star` (which ignore width) must keep sizing to their shape rather than filling the container.
+// Used by the browser tests to check the sizing behaviour inside flex containers.
+const FlexSizingTemplate: TemplateFunction<SkeletonProps> = () => html`
+    <div style="display: flex; flex-direction: column; align-items: flex-start; inline-size: 500px;" data-flex-container>
+        <pie-skeleton data-flex-case="box-full" variant="box" height="20px" width="100%"></pie-skeleton>
+        <pie-skeleton data-flex-case="box-half" variant="box" height="20px" width="50%"></pie-skeleton>
+        <pie-skeleton data-flex-case="text-half" variant="text" width="50%"></pie-skeleton>
+        <pie-skeleton data-flex-case="pill-half" variant="pill" width="50%"></pie-skeleton>
+        <pie-skeleton data-flex-case="circle" variant="circle" height="40px"></pie-skeleton>
+        <pie-skeleton data-flex-case="star" variant="star" height="spacing-e" stars="3"></pie-skeleton>
+    </div>`;
+
+export const FlexSizing = FlexSizingTemplate.bind({});
+FlexSizing.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};

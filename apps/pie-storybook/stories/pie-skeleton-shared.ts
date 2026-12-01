@@ -7,7 +7,8 @@ const skeletonRow = () => html`
     <div class="c-demoRow">
         <pie-skeleton variant="circle" height="40px"></pie-skeleton>
         <div class="c-demoRowText">
-            <pie-skeleton variant="text" height="font-body-l" lines="2"></pie-skeleton>
+            <pie-skeleton variant="text" height="font-body-l" lines="1"></pie-skeleton>
+            <pie-skeleton variant="text" height="font-body-s" lines="1"></pie-skeleton>
         </div>
     </div>`;
 
@@ -134,14 +135,16 @@ export const skeletonLoadingRegionTemplate = (): TemplateResult => html`
         .c-demoName {
             margin: 0;
             font-family: var(--dt-font-body-l-family);
-            font-size: var(--dt-font-body-l-size);
+            font-size: calc(var(--dt-font-body-l-size) * 1px);
+            line-height: calc(var(--dt-font-body-l-line-height) * 1px);
         }
 
         .c-demoMeta {
             margin: 0;
             color: var(--dt-color-content-subdued);
             font-family: var(--dt-font-body-s-family);
-            font-size: var(--dt-font-body-s-size);
+            font-size: calc(var(--dt-font-body-s-size) * 1px);
+            line-height: calc(var(--dt-font-body-s-line-height) * 1px);
         }
 
         .c-demoVisuallyHidden {
