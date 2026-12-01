@@ -39,7 +39,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     public src: AvatarProps['src'];
 
     @property({ type: Boolean })
-    public isIcon: AvatarProps['isIcon'];
+    public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
 
     @query('img')
     private img!: HTMLImageElement;

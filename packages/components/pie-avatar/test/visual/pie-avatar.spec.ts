@@ -55,5 +55,16 @@ test.describe('PieAvatar - Visual tests`', () => {
         await expect.soft(avatarButton).toBeVisible();
         await percySnapshot(page, 'PieAvatar - Button With Image Test');
     });
+
+    test('should display the PieAvatar user icon when isIcon is true', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-icon');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarIcon = page.getByTestId(avatar.selectors.icon.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarIcon).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - isIcon Test');
+    });
 });
 

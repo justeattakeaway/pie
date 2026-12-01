@@ -162,12 +162,14 @@ test.describe('PieAvatar - isIcon', () => {
     test('should render the user icon when isIcon is true, even when a label is provided', async ({ page }) => {
         // Arrange
         const avatarPage = new BasePage(page, 'avatar--default');
-        await avatarPage.load({ isIcon: 'true' });
+        await avatarPage.load({ isIcon: true });
         await page.locator('pie-avatar').waitFor({ state: 'visible' });
 
         // Act
-        await page.evaluate(() => {
-            document.querySelector('pie-avatar')?.setAttribute('label', 'Alice Johnson');
+        await page.evaluate(async () => {
+            const avatar = document.querySelector('pie-avatar');
+            avatar?.setAttribute('label', 'Alice Johnson');
+            await avatar?.updateComplete;
         });
 
         // Assert
@@ -178,7 +180,7 @@ test.describe('PieAvatar - isIcon', () => {
     test('should render the user icon when isIcon is true, even when src is provided', async ({ page }) => {
         // Arrange
         const avatarPage = new BasePage(page, 'avatar--with-static-image');
-        await avatarPage.load({ isIcon: 'true' });
+        await avatarPage.load({ isIcon: true });
 
         // Assert
         await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();

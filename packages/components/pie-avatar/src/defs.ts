@@ -30,7 +30,7 @@ export interface AvatarProps {
     src?: string;
 
     /**
-     * If true sets default icon as avatar.
+     * When true, always renders the user icon, even if label and src are provided.
      */
     isIcon?: boolean;
 
