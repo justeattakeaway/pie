@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import percySnapshot from '@percy/playwright';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
-import { skeleton } from '../helpers/selectors.ts';
+import { skeleton } from '../helpers/page-object/selectors.ts';
 
 // The testing stories that make up the visual regression coverage, with a readable snapshot name.
 const visualStories: Array<[string, string]> = [
