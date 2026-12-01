@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-skeleton
 
+## 0.3.1
+
+### Patch Changes
+
+- [Fixed] - Apply the `width` to the host element, so a percentage width always resolves against the skeleton's container, including flex containers that doesn't stretch its items (e.g. `align-items: flex-start`) ([#3361](https://github.com/justeattakeaway/pie/pull/3361)) by [@fernandofranca](https://github.com/fernandofranca)
+
 ## 0.3.0
 
 ### Minor Changes
