@@ -40,8 +40,8 @@ describe('PIE Docs - llms.txt generator', () => {
         expect(labels).toEqual(expect.arrayContaining([
             'Dropdown - Overview',
             'Dropdown - Web',
-            'Dropdown - Android',
-            'Dropdown - iOS',
+            'Dropdown - Dropdown Search - Overview',
+            'Dropdown - Dropdown Search - Web',
         ]));
     });
 });
