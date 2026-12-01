@@ -3,7 +3,7 @@ eleventyNavigation:
     key: numeric-stepper
     title: 'Numeric Stepper'
     parent: Components
-    order: 32
+    order: 33
     subPageDropdown: true
 title: 'Numeric Stepper'
 ---

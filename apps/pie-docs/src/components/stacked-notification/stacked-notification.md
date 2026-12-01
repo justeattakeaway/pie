@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: Stacked Notification
     parent: Components
-    order: 48
+    order: 49
     url: /components/stacked-notification/
 permalink: false
 ---

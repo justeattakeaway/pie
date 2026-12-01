@@ -297,7 +297,7 @@ The selection indicator lifts from the navigation bar and becomes Liquid Glass w
 
 ### LTR examples
 
-Here is an example of the [iOS] Navigation - Vertical in left-to-right context:
+Here are some examples of the [iOS] Navigation - Vertical in left-to-right context:
 
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/examples-ltr-1.png",
@@ -305,12 +305,15 @@ Here is an example of the [iOS] Navigation - Vertical in left-to-right context:
     width: "200"
 } %}
 
-### RTL examples
-
-Here is an example of the [iOS] Navigation - Vertical in right-to-left context.
-
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/examples-ltr-2.png",
     alt: "An example of the iOS vertical navigation in a right-to-left layout.",
     width: "200"
+} %}
+
+### RTL examples
+
+{% notification {
+  type: "warning",
+  message: "No changes in RTL. Same as LTR."
 } %}

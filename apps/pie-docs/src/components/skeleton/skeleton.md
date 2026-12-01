@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Skeleton'
     parent: Components
-    order: 45
+    order: 46
     url: /components/skeleton/
 permalink: false
 ---

@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: Spinner
     parent: Components
-    order: 47
+    order: 48
     url: /components/spinner/
 permalink: false
 ---

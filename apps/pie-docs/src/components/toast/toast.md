@@ -3,6 +3,6 @@ eleventyNavigation:
     key: 'Toast'
     parent: Components
     url: /components/toast/
-    order: 56
+    order: 57
 permalink: false
 ---

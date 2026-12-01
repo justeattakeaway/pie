@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Segmented Controls'
     parent: Components
-    order: 41
+    order: 42
     url: /components/segmented-controls/
 permalink: false
 ---

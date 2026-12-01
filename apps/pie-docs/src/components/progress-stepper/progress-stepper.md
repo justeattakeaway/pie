@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Progress Stepper'
     parent: Components
-    order: 37
+    order: 38
     url: /components/progress-stepper/
 permalink: false
 ---

@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Rating'
     parent: Components
-    order: 40
+    order: 41
     url: /components/rating/
 permalink: false
 ---
