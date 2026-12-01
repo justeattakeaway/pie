@@ -48,3 +48,17 @@ test.describe('PIE - Site Nav Menu', () => {
         await percySnapshot(page, 'PIE - Mobile Nav', mobileWidths);
     });
 });
+
+test.describe('PIE - Side Nav Highlighting', () => {
+    test.beforeEach(async ({ page, baseURL }) => {
+        await page.goto(baseURL);
+    });
+
+    test('Should highlight the active sidebar nav item on a subPageDropdown tab page', async ({ page }) => {
+        // Arrange
+        await page.goto('/components/dropdown/search/web/', { waitUntil: 'networkidle' });
+
+        // Assert - only the most specific sidebar item ("Dropdown Search") should be highlighted
+        await percySnapshot(page, 'PIE - Side Nav - Dropdown Search Web tab', [PERCY_BREAKPOINTS.DESKTOP]);
+    });
+});
