@@ -29,11 +29,17 @@ export interface AvatarProps {
      */
     src?: string;
 
+    /**
+     * When true, always renders the user icon, even if label and src are provided.
+     */
+    isIcon?: boolean;
+
 }
 
 export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria'>>;
 export const defaultProps: DefaultProps = {
     tag: 'div',
+    isIcon: false,
 };
 
 export type Initials = {
