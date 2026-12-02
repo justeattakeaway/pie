@@ -65,7 +65,19 @@ $button-sizes: ('xsmall', 'small-productive', 'small-expressive', 'medium', 'lar
 :host {
     display: block;
 
+    // The host fills its container so a percentage `width` on the inner element resolves against
+    // the container (like a plain block element), even inside a flex container that does not
+    // stretch its items. `circle` and `star` size to their shape instead (see below).
+    inline-size: 100%;
+
     pointer-events: none;
+}
+
+// `circle` and `star` ignore `width`, so their host must size to the shape (and stretch in a
+// block/grid container) rather than always filling like the other variants.
+:host([variant='circle']),
+:host([variant='star']) {
+    inline-size: auto;
 }
 
 .c-skeleton {
