@@ -1,6 +1,6 @@
 ---
 eleventyNavigation:
-  key: iOS
+  key: iOS-Compact
   parent: App Bar
   order: 3
 draft: false
