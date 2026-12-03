@@ -36,7 +36,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `currentPage` | `number`| The currently active page (1-based). This component is fully controlled, so it never updates this value itself; the consumer is responsible for updating it in response to the `pie-pagination-page-change` event. | `1`     |
 | `totalPages`  | `number`| The total number of pages to render.                                                                                                                                                                            | `1`     |
 | `disabled`    | `boolean`| When true, all pagination controls are disabled.                                                                                                                                                               | `false` |
-| `aria`        | `object`| The ARIA attributes for the pagination. Offers `label` (the `<nav>` landmark, defaults to `"Pagination"`), `previousPage` and `nextPage` (the icon buttons — always provide these, as the buttons have no visible text), and `page` (the page-number buttons; a `{page}` placeholder is replaced with the page number, e.g. `"Page {page}"`).                                                                                      | `undefined` |
+| `aria`        | `object`| The ARIA attributes for the pagination. Offers `label` (the `<nav>` landmark — no accessible name is set when omitted), `previousPage` and `nextPage` (both **required** — the icon buttons have no visible text), and `page` (the page-number buttons; a `{page}` placeholder is replaced with the page number, e.g. `"Page {page}"`).                                                                                      | - |
 
 ### Slots
 This component does not use any slots.
@@ -85,6 +85,13 @@ import '@justeattakeaway/pie-webc/components/pagination.js'
 <script>
   const pagination = document.querySelector('pie-pagination');
 
+  // `aria.previousPage` and `aria.nextPage` are required
+  pagination.aria = {
+    label: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+  };
+
   pagination.addEventListener('pie-pagination-page-change', (event) => {
     // The component is controlled — update the prop yourself
     pagination.currentPage = event.detail.currentPage;
@@ -99,6 +106,13 @@ The `pie-pagination-prev` and `pie-pagination-next` events let you hook into the
 
 <script>
   const pagination = document.querySelector('pie-pagination');
+
+  // `aria.previousPage` and `aria.nextPage` are required
+  pagination.aria = {
+    label: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+  };
 
   pagination.addEventListener('pie-pagination-prev', (event) => {
     console.log('previous clicked, requested page:', event.detail.currentPage);
@@ -127,6 +141,11 @@ import { PiePagination } from '@justeattakeaway/pie-webc/react/pagination.js';
 <PiePagination
   currentPage={currentPage}
   totalPages={totalPages}
+  aria={{
+    label: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+  }}
   onPiePaginationPageChange={(event) => setCurrentPage(event.detail.currentPage)}
 />
 ```
@@ -137,6 +156,11 @@ The `pie-pagination-prev` and `pie-pagination-next` events are exposed as `onPie
 <PiePagination
   currentPage={currentPage}
   totalPages={totalPages}
+  aria={{
+    label: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+  }}
   onPiePaginationPrev={(event) => setCurrentPage(event.detail.currentPage)}
   onPiePaginationNext={(event) => setCurrentPage(event.detail.currentPage)}
 />

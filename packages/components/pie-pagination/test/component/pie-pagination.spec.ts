@@ -495,6 +495,23 @@ test.describe('PiePagination - Component tests', () => {
             await expect(paginationPage.paginationComponent.nextButtonLocator).toHaveAttribute('aria-label', 'Volgende pagina');
         });
 
+        test('should not set aria-label on the nav when aria.label is not provided', async ({ page }) => {
+            // Arrange
+            const paginationPage = new PaginationDefaultPage(page);
+            await paginationPage.load({ currentPage: 1, totalPages: 5 });
+
+            // Act — the story defaults include a label, so unset it directly.
+            await page.evaluate(() => {
+                const pagination = document.querySelector('pie-pagination');
+                if (!pagination) return undefined;
+                pagination.aria = { ...pagination.aria, label: undefined };
+                return pagination.updateComplete;
+            });
+
+            // Assert
+            await expect(paginationPage.paginationComponent.navLocator).not.toHaveAttribute('aria-label');
+        });
+
         test('should replace the {page} placeholder in aria.page for each page control', async ({ page }) => {
             // Arrange
             const paginationPage = new PaginationDefaultPage(page);
@@ -504,7 +521,11 @@ test.describe('PiePagination - Component tests', () => {
             await page.evaluate(() => {
                 const pagination = document.querySelector('pie-pagination');
                 if (!pagination) return undefined;
-                pagination.aria = { page: 'Pagina {page}' };
+                pagination.aria = {
+                    previousPage: 'Previous page',
+                    nextPage: 'Next page',
+                    page: 'Pagina {page}',
+                };
                 return pagination.updateComplete;
             });
 

@@ -23,21 +23,21 @@ export const ON_NEXT_EVENT = 'pie-pagination-next';
 type AriaProps = {
     /**
      * The accessible name for the wrapping `<nav>` landmark.
-     * Defaults to `"Pagination"` when unset.
+     * No accessible name is set when unset.
      */
     label?: string;
 
     /**
      * The accessible name for the "previous" icon button.
-     * The button has no visible text and no accessible name when unset — always provide it.
+     * Required — the button has no visible text.
      */
-    previousPage?: string;
+    previousPage: string;
 
     /**
      * The accessible name for the "next" icon button.
-     * The button has no visible text and no accessible name when unset — always provide it.
+     * Required — the button has no visible text.
      */
-    nextPage?: string;
+    nextPage: string;
 
     /**
      * The accessible name for each page-number button. A `{page}` placeholder
@@ -51,9 +51,10 @@ export interface PaginationProps {
     /**
      * The ARIA attributes for the pagination. Offers `label` for the wrapping `<nav>`
      * landmark, `previousPage` and `nextPage` for the icon buttons, and `page` for the
-     * page-number buttons (supports a `{page}` placeholder).
+     * page-number buttons (supports a `{page}` placeholder). `previousPage` and
+     * `nextPage` are required, as the icon buttons have no visible text.
      */
-    aria?: AriaProps;
+    aria: AriaProps;
 
     /**
      * The currently active page (1-based). This component is fully controlled, so

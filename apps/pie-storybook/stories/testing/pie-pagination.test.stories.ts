@@ -39,7 +39,7 @@ const paginationStoryMeta: PaginationStoryMeta = {
             control: 'boolean',
         },
         aria: {
-            description: 'The ARIA attributes for the pagination. Offers `label` for the wrapping `<nav>` landmark, `previousPage` and `nextPage` for the icon buttons, and `page` for the page-number buttons (supports a `{page}` placeholder).',
+            description: 'The ARIA attributes for the pagination. Offers `label` for the wrapping `<nav>` landmark, `previousPage` and `nextPage` for the icon buttons (both required, as the buttons have no visible text), and `page` for the page-number buttons (supports a `{page}` placeholder).',
             control: 'object',
         },
     },

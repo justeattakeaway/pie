@@ -39,7 +39,7 @@ const componentSelector = 'pie-pagination';
 @safeCustomElement('pie-pagination')
 export class PiePagination extends RtlMixin(PieElement) implements PaginationProps {
     @property({ type: Object })
-    public aria: PaginationProps['aria'];
+    public aria!: PaginationProps['aria'];
 
     @property({ type: Number })
     public currentPage = defaultProps.currentPage;
@@ -164,7 +164,7 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
         return html`
             <nav
                 class="${classMap(navClasses)}"
-                aria-label="${aria?.label ?? 'Pagination'}"
+                aria-label="${ifDefined(aria?.label)}"
                 data-test-id="pie-pagination">
                 <ol class="c-pagination-list" data-test-id="pie-pagination-list">
                     <li class="c-pagination-item">
