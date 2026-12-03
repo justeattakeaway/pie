@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Pagination'
     parent: Components
-    order: 32
+    order: 34
     url: /components/pagination/
 permalink: false
 ---

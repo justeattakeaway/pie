@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Map Pin'
     parent: Components
-    order: 27
+    order: 25
     url: /components/map-pin/
 permalink: false
 ---

@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: Card
     parent: Components
-    order: 11
+    order: 9
     url: /components/card/
 permalink: false
 ---

@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Uploader'
     parent: Components
-    order: 58
+    order: 60
     url: /components/uploader/
 permalink: false
 ---

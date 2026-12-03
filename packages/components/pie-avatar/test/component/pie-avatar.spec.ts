@@ -158,6 +158,47 @@ test.describe('PieAvatar - Component tests', () => {
     });
 });
 
+test.describe('PieAvatar - isIcon', () => {
+    test('should render the user icon when isIcon is true, even when a label is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ isIcon: true });
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+
+        // Act
+        await page.evaluate(async () => {
+            const avatar = document.querySelector('pie-avatar');
+            avatar?.setAttribute('label', 'Alice Johnson');
+            await avatar?.updateComplete;
+        });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
+    });
+
+    test('should render the user icon when isIcon is true, even when src is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-static-image');
+        await avatarPage.load({ isIcon: true });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-image')).toHaveCount(0);
+    });
+
+    test('should render the user icon when both label and src are provided and isIcon is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-icon');
+        await avatarPage.load();
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-image')).toHaveCount(0);
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
+    });
+});
+
 test.describe('PieAvatar - Label with no letters or numbers', () => {
     test('should render user icon when label contains no letters or numbers', async ({ page }) => {
         // Arrange
