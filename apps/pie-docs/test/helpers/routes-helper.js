@@ -1,13 +1,9 @@
 const dree = require('dree');
-const redirects = require('../../src/_data/redirects');
-
-// Redirect pages only forward visitors to a new URL, so they are not valid routes to test.
-const redirectRoutes = redirects.map(({ from }) => from);
 
 // Use the 'dree' library to scan the directory of our built pages
 exports.getNavigationRoutes = () => {
     const children = dree.scan('./dist');
-    return readChildren(children).filter((route) => !redirectRoutes.includes(route));
+    return readChildren(children);
 };
 
 // This function gets called recursively so that subdirectories are included as part of our expected routes.

@@ -1,7 +1,7 @@
 ---
 eleventyNavigation:
   key: iOS
-  parent: 'Bottom Navigation'
+  parent: 'Bottom navigation'
   order: 3
 shouldShowContents: true
 ---

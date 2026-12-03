@@ -1,7 +1,7 @@
 ---
 eleventyNavigation:
   key: Android
-  parent: 'Bottom Navigation'
+  parent: 'Bottom navigation'
   order: 2
 shouldShowContents: true
 ---

@@ -1,7 +1,7 @@
 ---
 eleventyNavigation:
     key: Overview
-    parent: 'Bottom Navigation'
+    parent: 'Bottom navigation'
     order: 1
 permalink: components/navigation/bottom-navigation/
 ---
