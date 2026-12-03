@@ -1,6 +1,11 @@
 {
   "name": "@justeattakeaway/pie-icon-with-background",
   "description": "PIE Design System Icon With Background built using Web Components",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/components/pie-icon-with-background"
+  },
   "version": "0.4.7",
   "type": "module",
   "main": "dist/index.js",
