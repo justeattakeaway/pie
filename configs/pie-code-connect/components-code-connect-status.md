@@ -25,6 +25,7 @@
 | Radio                 | ✅ Done        |                                                                                                                                                              |
 | RadioGroup            | ✅ Done        |                                                                                                                                                              |
 | SelectInput           | ✅ Done        | Label is not working, instance needs to be renamed.                                                                                                          |
+| Skeleton              | ✅ Done        | Width and height are not mapped — Code Connect can't read node dimensions (only component properties).                                                      |
 | Spinner               | ✅ Done        |                                                                                                                                                              |
 | Switch                | ✅ Done        |                                                                                                                                                              |
 | Tabs                  | Future         |                                                                                                                                                              |
