@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.26.0
+
+### Minor Changes
+
+- [Added] - Secondary text content in Radio and Checkbox pages ([#3360](https://github.com/justeattakeaway/pie/pull/3360)) by [@tingting-lau](https://github.com/tingting-lau)
+
+### Patch Changes
+
+- [Added] - New Dropdown Search component section with Overview and Web pages ([#3350](https://github.com/justeattakeaway/pie/pull/3350)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - `start` option to the `list` shortcode for ordered lists
+  [Changed] - Migrated Dropdown Web page content and imagery to the updated design documentation
+
+- [Fixed] - Resolve llms.txt navigation labels for two-page component structures (e.g. Dropdown / Dropdown Search) ([#3350](https://github.com/justeattakeaway/pie/pull/3350)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.5
+
 ## 5.25.0
 
 ### Minor Changes
