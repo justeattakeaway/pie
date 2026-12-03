@@ -1,5 +1,40 @@
 # @justeattakeaway/pie-skeleton
 
+## 0.3.2
+
+### Patch Changes
+
+- [Fixed] - Apply the `width` declaratively on the inner element and make the host fill via CSS. This fixes the flash where a skeleton rendered at full width before snapping to its `width` when mounted. ([#3368](https://github.com/justeattakeaway/pie/pull/3368)) by [@fernandofranca](https://github.com/fernandofranca)
+
+  [Changed] - Reflect the `variant` prop to the host so `circle` and `star` can be sized to their shape in CSS
+
+## 0.3.1
+
+### Patch Changes
+
+- [Fixed] - Apply the `width` to the host element, so a percentage width always resolves against the skeleton's container, including flex containers that doesn't stretch its items (e.g. `align-items: flex-start`) ([#3361](https://github.com/justeattakeaway/pie/pull/3361)) by [@fernandofranca](https://github.com/fernandofranca)
+
+## 0.3.0
+
+### Minor Changes
+
+- [Added] - Accessibility behaviour for `pie-skeleton`: every variant is hidden from assistive technology (`aria-hidden="true"`), skeletons are not focusable, pointer events are disabled, and skeletons stay visible in forced colours (high contrast) mode ([#3342](https://github.com/justeattakeaway/pie/pull/3342)) by [@fernandofranca](https://github.com/fernandofranca)
+
+  [Added] - README guidance on accessible loading regions, with an example, and a Storybook story showing the pattern
+
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`7dff68c`](https://github.com/justeattakeaway/pie/commit/7dff68ca731b7ad07387aa2da23ac51a8d030fb7)]:
+  - @justeattakeaway/pie-webc-core@22.1.0
+
+## 0.2.0
+
+### Minor Changes
+
+- [Added] - Added the shimmer animation to `pie-skeleton` variant and background colour ([#3320](https://github.com/justeattakeaway/pie/pull/3320)) by [@fernandofranca](https://github.com/fernandofranca)
+
 ## 0.1.0
 
 ### Minor Changes

@@ -35,7 +35,9 @@ const LENGTH_REGEX = /^\d*\.?\d+(px|rem|em|%|vh|vw)$/;
  */
 @safeCustomElement('pie-skeleton')
 export class PieSkeleton extends PieElement implements SkeletonProps {
-    @property({ type: String })
+    // Reflected so the host can be targeted by `:host([variant="..."])` in CSS (e.g. to size
+    // `circle` and `star` to their shape rather than filling the container).
+    @property({ type: String, reflect: true })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
 
@@ -254,7 +256,8 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
             <div
                 data-test-id="pie-skeleton"
                 class="${classMap(this._rootClasses)}"
-                style="${this._rootStyles}">
+                style="${this._rootStyles}"
+                aria-hidden="true">
                 ${this._renderShapes()}
             </div>
         `;

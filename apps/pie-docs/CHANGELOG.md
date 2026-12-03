@@ -1,5 +1,103 @@
 # Changelog
 
+## 5.26.0
+
+### Minor Changes
+
+- [Added] - Secondary text content in Radio and Checkbox pages ([#3360](https://github.com/justeattakeaway/pie/pull/3360)) by [@tingting-lau](https://github.com/tingting-lau)
+
+### Patch Changes
+
+- [Added] - New Dropdown Search component section with Overview and Web pages ([#3350](https://github.com/justeattakeaway/pie/pull/3350)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - `start` option to the `list` shortcode for ordered lists
+  [Changed] - Migrated Dropdown Web page content and imagery to the updated design documentation
+
+- [Fixed] - Resolve llms.txt navigation labels for two-page component structures (e.g. Dropdown / Dropdown Search) ([#3350](https://github.com/justeattakeaway/pie/pull/3350)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.5
+
+## 5.25.0
+
+### Minor Changes
+
+- [Added] - New tooltip icon page ([#3351](https://github.com/justeattakeaway/pie/pull/3351)) by [@tingting-lau](https://github.com/tingting-lau)
+
+  [Added] - New tooltip and tooltip - icon content on web and motion
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.4
+
+## 5.24.1
+
+### Patch Changes
+
+- [Changed] - updated snapshots after icons update ([#3356](https://github.com/justeattakeaway/pie/pull/3356)) by [@pie-design-system-app](https://github.com/apps/pie-design-system-app)
+
+- Updated dependencies [[`400f709`](https://github.com/justeattakeaway/pie/commit/400f7098cadc6632c0584ede5bfd0d27e025a854)]:
+  - @justeattakeaway/pie-icons@5.35.0
+  - @justeattakeaway/pie-icons-webc@1.32.0
+  - @justeattakeaway/pie-webc@1.1.3
+
+## 5.24.0
+
+### Minor Changes
+
+- [Added] - Added colour and alignment override options across platforms ([#3336](https://github.com/justeattakeaway/pie/pull/3336)) by [@tingting-lau](https://github.com/tingting-lau)
+
+  [Added] - Added badge in leading and trailing content across platforms
+  [Changed] - Apps: applied recent updates from the web audit
+
+### Patch Changes
+
+- [Added] - Added the Web documentation page for the Skeleton component, including anatomy, variants, modifiers, size, position, overrides, colour and accessibility guidance ([#3349](https://github.com/justeattakeaway/pie/pull/3349)) by [@fernandofranca](https://github.com/fernandofranca)
+
+- [Fixed] - Corrected invalid curly-quote `target` attributes on markdown links so they open in a new tab ([#3349](https://github.com/justeattakeaway/pie/pull/3349)) by [@fernandofranca](https://github.com/fernandofranca)
+
+- [Added] - Added a `strong` variant to the `contentPageImage` shortcode for `--dt-color-container-strong` backdrops ([#3349](https://github.com/justeattakeaway/pie/pull/3349)) by [@fernandofranca](https://github.com/fernandofranca)
+
+  [Removed] - Removed the "documentation is being updated" warning from the Skeleton overview page
+
+- [Added] - Added the Motion documentation page for the Skeleton component, covering the shimmer animation, shimmer tokens and the transition to the loaded state ([#3349](https://github.com/justeattakeaway/pie/pull/3349)) by [@fernandofranca](https://github.com/fernandofranca)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.2
+
+## 5.23.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.1
+
+## 5.23.1
+
+### Patch Changes
+
+- Updated dependencies [[`7dff68c`](https://github.com/justeattakeaway/pie/commit/7dff68ca731b7ad07387aa2da23ac51a8d030fb7)]:
+  - @justeattakeaway/pie-webc@1.1.0
+  - @justeattakeaway/pie-icons-webc@1.31.1
+
+## 5.23.0
+
+### Minor Changes
+
+- [Added] - Added stacked button option in Modal wide variants ([#3317](https://github.com/justeattakeaway/pie/pull/3317)) by [@tingting-lau](https://github.com/tingting-lau)
+
+  [Updated] - Updated the subheading text in Card
+
+### Patch Changes
+
+- [Changed] - updated snapshots after icons update ([#3335](https://github.com/justeattakeaway/pie/pull/3335)) by [@pie-design-system-app](https://github.com/apps/pie-design-system-app)
+
+- Updated dependencies [[`18d05e6`](https://github.com/justeattakeaway/pie/commit/18d05e6f87f8cde6ef8522266b5d1f98c38961f2)]:
+  - @justeattakeaway/pie-icons@5.34.0
+  - @justeattakeaway/pie-icons-webc@1.31.0
+  - @justeattakeaway/pie-webc@1.0.8
+
 ## 5.22.2
 
 ### Patch Changes

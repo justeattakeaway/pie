@@ -1,16 +1,38 @@
 import { test, expect } from '@justeattakeaway/pie-webc-testing/src/playwright/playwright-fixtures.ts';
-import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
+import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
+import { backgroundColors, variants } from '../../src/defs.ts';
 
 test.describe('PieSkeleton - Accessibility tests', () => {
-    test('a11y - should test the PieSkeleton component WCAG compliance', async ({ page, makeAxeBuilder }) => {
-        // Arrange
-        const basePage = new BasePage(page, 'skeleton--default');
+    variants.forEach((variant) => {
+        backgroundColors.forEach((backgroundColor) => {
+            test(`a11y - should pass for the ${variant} variant with a ${backgroundColor} background`, async ({ page, makeAxeBuilder }) => {
+                // Arrange
+                const skeletonPage = new PieSkeletonDefaultPage(page);
 
-        await basePage.load();
+                await skeletonPage.load({
+                    variant, backgroundColor, width: '200px', height: '48px',
+                });
+
+                // Act
+                const results = await makeAxeBuilder().analyze();
+
+                // Assert
+                expect(results.violations).toEqual([]);
+            });
+        });
+    });
+
+    test('a11y - should test the accessible loading region example WCAG compliance', async ({ page, makeAxeBuilder }) => {
+        // Arrange
+        const loadingRegionPage = new PieSkeletonAccessibleLoadingRegionPage(page);
+
+        await loadingRegionPage.load();
 
         // Act
         const results = await makeAxeBuilder().analyze();
 
+        // Assert
         expect(results.violations).toEqual([]);
     });
 });

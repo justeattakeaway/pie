@@ -13,6 +13,10 @@ const avatarStoryMeta: AvatarStoryMeta = {
     title: 'Avatar',
     component: 'pie-avatar',
     argTypes: {
+        aria: {
+            description: 'ARIA attributes for the avatar.',
+            control: 'object',
+        },
         label: {
             description: 'The name to display in the Avatar as initials. Should be a username, first and last name or company name.',
             control: 'text',
@@ -26,32 +30,57 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'Used to load an image to display inside the Avatar',
             control: 'text',
         },
+        isIcon: {
+            description: 'Sets the default icon when true, even if `label` and `src` are provided.',
+            control: 'boolean',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
-const Template: TemplateFunction<AvatarProps> = ({ label, tag, src }: AvatarProps) => html`
+const Template: TemplateFunction<AvatarProps> = ({
+    label, tag, src, aria, isIcon,
+}: AvatarProps) => html`
     <pie-avatar
+    ?isIcon="${isIcon}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
-    src="${ifDefined(src)}">
+    src="${ifDefined(src)}"
+    .aria="${aria}">
     </pie-avatar>
 `;
 
 export const Default = createStory<OptionalAvatarProps>(Template, {})();
 
-export const LabelProvided = createStory<OptionalAvatarProps>(Template, {
+export const StaticLabelProvided = createStory<OptionalAvatarProps>(Template, {
     tag: 'div',
     label: 'Alice Johnson',
 })();
 
-export const WithImage = createStory<OptionalAvatarProps>(Template, {
+export const WithStaticImage = createStory<OptionalAvatarProps>(Template, {
     tag: 'div',
     src: './static/images/pie-avatar--static-image.jpg',
 })();
 
-export const WithImageError = createStory<OptionalAvatarProps>(Template, {
+export const WithStaticImageError = createStory<OptionalAvatarProps>(Template, {
     tag: 'div',
     src: './static/images/does-not-exist.jpg',
+})();
+
+export const WithButtonAsImage = createStory<OptionalAvatarProps>(Template, {
+    tag: 'button',
+    src: './static/images/pie-avatar--static-image.jpg',
+})();
+
+export const WithButtonAsIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'button',
+    aria: { label: 'Accessible button' },
+})();
+
+export const WithIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    label: 'Alice Johnson',
+    src: './static/images/pie-avatar--static-image.jpg',
+    isIcon: true,
 })();

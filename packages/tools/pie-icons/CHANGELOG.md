@@ -1,5 +1,81 @@
 # Changelog
 
+## 5.35.0
+
+### Minor Changes
+
+- [Added] - Icons ([#3356](https://github.com/justeattakeaway/pie/pull/3356)) by [@pie-design-system-app](https://github.com/apps/pie-design-system-app)
+
+  ## Functionality
+
+  - pin-filled-large
+  - pin-filled
+  - pin-large
+  - pin
+
+  ## Gestures
+
+  - swipe-filled-large
+  - swipe-filled
+  - swipe-large
+  - swipe
+
+  [Updated] - Icons
+
+  ## Functionality
+
+  - drag-large
+  - drag
+
+## 5.34.0
+
+### Minor Changes
+
+- [Added] - Icons ([#3335](https://github.com/justeattakeaway/pie/pull/3335)) by [@pie-design-system-app](https://github.com/apps/pie-design-system-app)
+
+  ## Busy
+
+  - busy-high-large
+  - busy-high
+  - busy-low-large
+  - busy-low
+  - busy-medium-large
+  - busy-medium
+
+  ## Elements
+
+  - clear-night-large
+  - clear-night
+  - cloudy-large
+  - cloudy
+  - extreme-weather-large
+  - extreme-weather
+  - foggy-large
+  - foggy
+  - heavy-rain-large
+  - heavy-rain
+  - partly-cloudy-day-large
+  - partly-cloudy-day
+  - partly-cloudy-night-large
+  - partly-cloudy-night
+  - rain-large
+  - rain
+  - sleet-hail-large
+  - sleet-hail
+  - snow-large
+  - snow
+  - storm-large
+  - storm
+  - windy-large
+  - windy
+
+  [Updated] - Icons
+
+  ## Elements
+
+  - moon-large
+  - moon
+
 ## 5.33.1
 
 ### Patch Changes

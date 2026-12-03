@@ -1,5 +1,43 @@
 # @justeattakeaway/pie-avatar
 
+## 0.9.0
+
+### Minor Changes
+
+- [Added] - `isIcon` prop ([#3364](https://github.com/justeattakeaway/pie/pull/3364)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+## 0.8.0
+
+### Minor Changes
+
+- [Added] - `aria` prop to `pie-avatar` ([#3354](https://github.com/justeattakeaway/pie/pull/3354)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+### Patch Changes
+
+- Updated dependencies [[`400f709`](https://github.com/justeattakeaway/pie/commit/400f7098cadc6632c0584ede5bfd0d27e025a854)]:
+  - @justeattakeaway/pie-icons-webc@1.32.0
+
+## 0.7.0
+
+### Minor Changes
+
+- [Added] - Made the `button` variant interactive, with hover, active and focus-visible states, focus delegation and a tint over image avatars ([#3343](https://github.com/justeattakeaway/pie/pull/3343)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+## 0.6.2
+
+### Patch Changes
+
+- Updated dependencies [[`7dff68c`](https://github.com/justeattakeaway/pie/commit/7dff68ca731b7ad07387aa2da23ac51a8d030fb7)]:
+  - @justeattakeaway/pie-webc-core@22.1.0
+  - @justeattakeaway/pie-icons-webc@1.31.1
+
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [[`18d05e6`](https://github.com/justeattakeaway/pie/commit/18d05e6f87f8cde6ef8522266b5d1f98c38961f2)]:
+  - @justeattakeaway/pie-icons-webc@1.31.0
+
 ## 0.6.0
 
 ### Minor Changes

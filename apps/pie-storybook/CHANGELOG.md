@@ -1,5 +1,57 @@
 # Changelog
 
+## 1.90.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.5
+
+## 1.90.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.4
+
+## 1.90.6
+
+### Patch Changes
+
+- Updated dependencies [[`400f709`](https://github.com/justeattakeaway/pie/commit/400f7098cadc6632c0584ede5bfd0d27e025a854)]:
+  - @justeattakeaway/pie-icons-webc@1.32.0
+  - @justeattakeaway/pie-webc@1.1.3
+
+## 1.90.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.2
+
+## 1.90.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.1
+
+## 1.90.3
+
+### Patch Changes
+
+- Updated dependencies [[`7dff68c`](https://github.com/justeattakeaway/pie/commit/7dff68ca731b7ad07387aa2da23ac51a8d030fb7)]:
+  - @justeattakeaway/pie-webc@1.1.0
+  - @justeattakeaway/pie-icons-webc@1.31.1
+
+## 1.90.2
+
+### Patch Changes
+
+- Updated dependencies [[`18d05e6`](https://github.com/justeattakeaway/pie/commit/18d05e6f87f8cde6ef8522266b5d1f98c38961f2)]:
+  - @justeattakeaway/pie-icons-webc@1.31.0
+  - @justeattakeaway/pie-webc@1.0.8
+
 ## 1.90.1
 
 ### Patch Changes

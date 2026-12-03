@@ -2,10 +2,13 @@ import {
     html, type PropertyValues, type TemplateResult, unsafeCSS,
 } from 'lit';
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
-import { RtlMixin, safeCustomElement, validPropertyValues } from '@justeattakeaway/pie-webc-core';
+import {
+    DelegatesFocusMixin, RtlMixin, safeCustomElement, validPropertyValues,
+} from '@justeattakeaway/pie-webc-core';
 import '@justeattakeaway/pie-icons-webc/dist/IconUser.js';
 
 import { property, query, state } from 'lit/decorators.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import styles from './avatar.scss?inline';
 import {
     type AvatarProps, defaultProps, tags, type Initials,
@@ -21,7 +24,10 @@ const componentSelector = 'pie-avatar';
  */
 
 @safeCustomElement('pie-avatar')
-export class PieAvatar extends RtlMixin(PieElement) implements AvatarProps {
+export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) implements AvatarProps {
+    @property({ type: Object })
+    public aria: AvatarProps['aria'];
+
     @property({ type: String })
     @validPropertyValues(componentSelector, tags, defaultProps.tag)
     public tag = defaultProps.tag;
@@ -31,6 +37,9 @@ export class PieAvatar extends RtlMixin(PieElement) implements AvatarProps {
 
     @property({ type: String })
     public src: AvatarProps['src'];
+
+    @property({ type: Boolean })
+    public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -147,6 +156,10 @@ export class PieAvatar extends RtlMixin(PieElement) implements AvatarProps {
      * @private
      */
     private get avatarContent (): TemplateResult {
+        if (this.isIcon) {
+            return this.renderIcon();
+        }
+
         if (this.src) {
             if (this._hasImageError) {
                 return this.renderIcon();
@@ -171,10 +184,10 @@ export class PieAvatar extends RtlMixin(PieElement) implements AvatarProps {
      * @private
      */
     private renderAvatarWrapper (content: TemplateResult): TemplateResult {
-        const { tag } = this;
+        const { tag, aria } = this;
 
         if (tag === 'button') {
-            return html`<button data-test-id="pie-avatar-button" class="c-avatar c-avatar--button">${content}</button>`;
+            return html`<button data-test-id="pie-avatar-button" class="c-avatar c-avatar--button" aria-label="${ifDefined(aria?.label)}">${content}</button>`;
         }
 
         if (tag === 'a') {
