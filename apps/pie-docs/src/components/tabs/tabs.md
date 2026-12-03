@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Tabs'
     parent: Components
-    order: 49
+    order: 51
     url: /components/tabs/
 permalink: false
 ---

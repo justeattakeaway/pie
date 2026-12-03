@@ -3,7 +3,7 @@ eleventyNavigation:
     key: 'Textarea'
     parent: Components
     url: /components/textarea/
-    order: 54
+    order: 56
 permalink: false
 ---
 

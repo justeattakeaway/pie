@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Carousel Indicator'
     parent: Components
-    order: 12
+    order: 10
     url: /components/carousel-indicator/
 permalink: false
 ---
