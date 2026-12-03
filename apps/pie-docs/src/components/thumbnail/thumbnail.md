@@ -3,7 +3,7 @@ eleventyNavigation:
     key: 'Thumbnail'
     parent: Components
     url: /components/thumbnail/
-    order: 56
+    order: 57
 permalink: false
 ---
 

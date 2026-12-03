@@ -14,7 +14,7 @@ shouldShowContents: true
         items: [
             "Reserve the top of the vertical axis for primary navigation controls, such as Back or Close.",
             "Follow native iOS placement of the app bar and scrolling behaviours.",
-            "Always use iOS headers relevant to the device you’re designing for.",
+            "Always use iOS app bar component relevant to the device you’re designing for.",
             "Keep controls in consistent relative positions across device poses, so users do not have to relearn where actions live."
         ]
     },
@@ -35,7 +35,7 @@ shouldShowContents: true
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical-app-bar/ios/anatomy.png",
     alt: "A vertical app bar with numbered annotations.",
-    width: "200"
+    width: "419px"
 } %}
 
 {% list {
@@ -71,7 +71,7 @@ Vertical controls are grouped in the same container.
 {% contentPageImage {
   src:"../../../assets/img/components/navigation-vertical-app-bar/ios/modifiers-type-bar.png",
   alt: "A vertical app bar showing the outer camera placement, status and grouped controls.",
-  width: "200"
+  width: "88px"
 } %}
 
 #### Button items
@@ -81,7 +81,7 @@ Vertical controls are displayed as individual items.
 {% contentPageImage {
   src:"../../../assets/img/components/navigation-vertical-app-bar/ios/modifiers-type-buttons.png",
   alt: "A vertical app bar showing the outer camera placement, status and item as individual controls.",
-  width: "200"
+  width: "88px"
 } %}
 
 ### Screen
@@ -94,8 +94,8 @@ App bar elements are displayed together with the outer camera.
 
 {% contentPageImage {
   src:"../../../assets/img/components/navigation-vertical-app-bar/ios/modifiers-screen-outer-portrait.png",
-  alt: "A vertical app bar showing the outer camera placement, status and item as individual controls.",
-  width: "200"
+  alt: "A vertical app bar showing the outer camera placement, status and item as individual controls in the outer screen pose.",
+  width: "88px"
 } %}
 
 #### Inner screen - landscape
@@ -105,7 +105,7 @@ App bar elements are displayed with top padding and no camera visuals.
 {% contentPageImage {
   src:"../../../assets/img/components/navigation-vertical-app-bar/ios/modifiers-screen-inner-landscape.png",
   alt: "A vertical app bar showing the status and item as individual controls.",
-  width: "200"
+  width: "88px"
 } %}
 
 ---
@@ -119,7 +119,7 @@ The vertical app bar appears in the following display configurations:
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical-app-bar/ios/placement-outer-portrait.png",
     alt: "A vertical app bar positioned on the top right side of a mobile screen in the outer display in portrait pose.",
-    width: "200"
+    width: "482px"
 } %}
 
 ### Inner display - landscape
@@ -132,7 +132,7 @@ The vertical app bar appears in the following display configurations:
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical-app-bar/ios/placement-inner-landscape.png",
     alt: "A vertical app bar positioned on the top right side of a mobile screen in the inner display landscape pose.",
-    width: "200"
+    width: "967px"
 } %}
 
 ---
@@ -146,7 +146,7 @@ Defines the touch targets of interactive elements across variants.
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical-app-bar/ios/interactions-touch-target.png",
     alt: "A vertical app bar showing the touch target areas for each tab.",
-    width: "200"
+    width: "167px"
 } %}
 
 {% list {
@@ -167,13 +167,13 @@ Here are some examples of the [iOS] Navigation - Vertical app bar in left-to-rig
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical-app-bar/ios/examples-ltr-1.png",
     alt: "An example of the iOS vertical app bar in a left-to-right layout.",
-    width: "200"
+    width: "482px"
 } %}
 
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical-app-bar/ios/examples-ltr-2.png",
-    alt: "An example of the iOS vertical app bar in a right-to-left layout.",
-    width: "200"
+    alt: "An example of the iOS vertical app bar in a left-to-right layout.",
+    width: "482px"
 } %}
 
 ### RTL examples

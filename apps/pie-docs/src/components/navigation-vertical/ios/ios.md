@@ -35,7 +35,7 @@ shouldShowContents: true
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/anatomy.png",
     alt: "A vertical navigation bar with numbered annotations.",
-    width: "200"
+    width: "182px"
 } %}
 
 {% list {
@@ -54,7 +54,7 @@ shouldShowContents: true
 
 ## Devices
 
-As of November 2026, the vertical app bar is only available for iPhone Duo.
+As of November 2026, the vertical navigation is only available for iPhone Duo.
 
 ---
 
@@ -69,7 +69,7 @@ The iOS 27 vertical navigation bar dynamically shifts between Bright and Dim whe
     {% contentPageImage {
         src:"../../../assets/img/components/navigation-vertical/ios/variants-bright.png",
         alt: "A vertical navigation bar with four tabs in the bright variant.",
-        width: "200"
+        width: "87px"
     } %}
   {% endcontentItem %}
   {% contentItem %}
@@ -79,7 +79,7 @@ The iOS 27 vertical navigation bar dynamically shifts between Bright and Dim whe
         src:"../../../assets/img/components/navigation-vertical/ios/variants-dim.png",
         alt: "A vertical navigation bar with four tabs in the dim variant.",
         variant: "inverse",
-        width: "200"
+        width: "84px"
     } %}
   {% endcontentItem %}
 {% endcontentLayout %}
@@ -103,7 +103,7 @@ In the vertical navigation bar, the prominent tab appears as a separate element 
     {% contentPageImage {
         src:"../../../assets/img/components/navigation-vertical/ios/modifiers-prominent-tab-bright.png",
         alt: "A vertical navigation bar with three tabs and a prominent tab in the bright variant.",
-        width: "200"
+        width: "87px"
     } %}
   {% endcontentItem %}
   {% contentItem %}
@@ -111,7 +111,7 @@ In the vertical navigation bar, the prominent tab appears as a separate element 
         src:"../../../assets/img/components/navigation-vertical/ios/modifiers-prominent-tab-dim.png",
         alt: "A vertical navigation bar with three tabs and a prominent tab in the dim variant.",
         variant: "inverse",
-        width: "200"
+        width: "84px"
     } %}
   {% endcontentItem %}
 {% endcontentLayout %}
@@ -134,7 +134,7 @@ Badges appear on top of the icon. They show the number of notifications in a spe
 {% contentPageImage {
   src:"../../../assets/img/components/navigation-vertical/ios/content-notification-position.png",
   alt: "A vertical navigation bar showing a notification badge on a tab and on a prominent tab.",
-  width: "200"
+  width: "87px"
 } %}
 
 </br>
@@ -152,7 +152,7 @@ Badges appear on top of the icon. They show the number of notifications in a spe
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/content-notification-character-count.png",
     alt: "A vertical navigation bar showing notification badges with the maximum character count of two digits and a plus sign.",
-    width: "200"
+    width: "87px"
 } %}
 
 ### Icon
@@ -162,7 +162,7 @@ Always use solid icons to ensure the best possible legibility when used with Liq
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/content-icon.png",
     alt: "A vertical navigation bar with legible icons in each tab.",
-    width: "200"
+    width: "87px"
 } %}
 
 ---
@@ -183,7 +183,7 @@ Bars return to horizontal at the top and bottom.
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/placement-outer-display-portrait.png",
     alt: "A floating vertical navigation bar positioned on the bottom right side of a mobile screen in the outer display portrait pose.",
-    width: "200"
+    width: "482px"
 } %}
 
 ### Outer display - landscape
@@ -198,7 +198,7 @@ Controls move to the right side of the display. This maximises vertical content 
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/placement-outer-display-landscape.png",
     alt: "A floating vertical navigation bar positioned on the bottom right side of a mobile screen in the outer display landscape pose.",
-    width: "200"
+    width: "694px"
 } %}
 
 ### Inner display - landscape
@@ -207,13 +207,13 @@ Bars remain vertical on the side edge.
 
 {% notification {
   type: "warning",
-  message: "**Inner display - portrait doesn’t use vertical controls.** Use the Navigation - App bar with the Navigation - Bottom navigation components. This is the only pose where horizontal components are displayed in foldable iOS devices because there is plenty of vertical space for app content."
+  message: "**Inner display - portrait doesn’t use vertical controls.** Use the [Navigation - App bar](/components/navigation-app-bar/) with the [Navigation - Bottom navigation](/components/navigation-bottom-navigation/) components. This is the only pose where horizontal components are displayed in foldable iOS devices because there is plenty of vertical space for app content."
 } %}
 
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/placement-inner-display-landscape.png",
     alt: "A floating vertical navigation bar positioned on the bottom right side of a mobile screen in the inner display landscape pose.",
-    width: "200"
+    width: "967px"
 } %}
 
 ### Split view
@@ -223,7 +223,7 @@ When iPhone Duo is open in landscape mode two apps can be opened at the same tim
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/placement-split-view.png",
     alt: "Split screen mode showing two apps in the inner screen landscape mode. The left side app shows the vertical navigation bar positioned on the bottom left side of a mobile screen and the right side app shows the vertical navigation bar positioned on the bottom right side of a mobile screen.",
-    width: "200"
+    width: "967px"
 } %}
 
 ---
@@ -237,7 +237,7 @@ Defines the touch targets of interactive elements across variants.
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/interactions-touch-target.png",
     alt: "A vertical navigation bar showing the touch target areas for each tab.",
-    width: "200"
+    width: "178px"
 } %}
 
 {% list {
@@ -254,7 +254,7 @@ The selection indicator lifts from the navigation bar and becomes Liquid Glass w
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/interactions-selection-indicator.png",
     alt: "A vertical navigation bar showing the selection indicator in a tab.",
-    width: "200"
+    width: "108px"
 } %}
 
 ---
@@ -277,7 +277,7 @@ The selection indicator lifts from the navigation bar and becomes Liquid Glass w
     {% contentPageImage {
         src:"../../../assets/img/components/navigation-vertical/ios/interactive-states-active.png",
         alt: "A vertical navigation bar showing a tab in the active state with Liquid Glass.",
-        width: "200"
+        width: "108px"
     } %}
   {% endcontentItem %}
   {% contentItem %}
@@ -286,7 +286,7 @@ The selection indicator lifts from the navigation bar and becomes Liquid Glass w
     {% contentPageImage {
         src:"../../../assets/img/components/navigation-vertical/ios/interactive-states-selected.png",
         alt: "A vertical navigation bar showing a tab in the selected state with a filled icon and coloured background.",
-        width: "200"
+        width: "48px"
     } %}
   {% endcontentItem %}
 {% endcontentLayout %}
@@ -301,14 +301,14 @@ Here are some examples of the [iOS] Navigation - Vertical in left-to-right conte
 
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/examples-ltr-1.png",
-    alt: "An example of the iOS vertical navigation in a left-to-right layout.",
-    width: "200"
+    alt: "An example of the iOS vertical navigation in a left-to-right layout in light mode.",
+    width: "482px"
 } %}
 
 {% contentPageImage {
     src:"../../../assets/img/components/navigation-vertical/ios/examples-ltr-2.png",
-    alt: "An example of the iOS vertical navigation in a right-to-left layout.",
-    width: "200"
+    alt: "An example of the iOS vertical navigation in a left-to-right layout in dark mode.",
+    width: "482px"
 } %}
 
 ### RTL examples

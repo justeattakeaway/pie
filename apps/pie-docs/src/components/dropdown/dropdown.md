@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Dropdown'
     parent: Components
-    order: 20
+    order: 18
     url: /components/dropdown/
 permalink: false
 ---

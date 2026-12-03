@@ -3,7 +3,7 @@ eleventyNavigation:
     key: 'Checkbox'
     parent: Components
     url: /components/checkbox/
-    order: 13
+    order: 11
 permalink: false
 ---
 

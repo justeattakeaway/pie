@@ -22,5 +22,5 @@ Vertical bars have a fixed width and flexible item height, which makes them bett
 ## Resources
 
 {% resourceTable {
-    componentName: 'Bottom Navigation'
+    componentName: 'Navigation - Vertical'
 } %}

@@ -22,5 +22,5 @@ Only items with an icon can appear in the vertical bar. Items presented vertical
 ## Resources
 
 {% resourceTable {
-    componentName: 'Bottom Navigation'
+    componentName: 'Navigation - Vertical app bar'
 } %}
