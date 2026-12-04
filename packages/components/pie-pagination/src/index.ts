@@ -50,8 +50,15 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
     @property({ type: Boolean })
     public disabled = defaultProps.disabled;
 
+    @property({ type: String })
+    public hrefTemplate: PaginationProps['hrefTemplate'];
+
     private _emitPageChange (currentPage: number) {
-        dispatchCustomEvent(this, ON_PAGE_CHANGE_EVENT, { currentPage });
+        return dispatchCustomEvent(this, ON_PAGE_CHANGE_EVENT, { currentPage }, { cancelable: true });
+    }
+
+    private _getHref (page: number): string | undefined {
+        return this.hrefTemplate ? this.hrefTemplate.replace('{page}', String(page)) : undefined;
     }
 
     private _getSafeTotalPages (): number {
@@ -71,18 +78,20 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
         return Math.min(Math.max(Math.floor(parsed), 1), Math.max(totalPages, 1));
     }
 
-    private _handlePreviousClick () {
+    private _handlePreviousClick (event: MouseEvent) {
         const currentPage = this._getSafeCurrentPage();
 
         if (this.disabled || currentPage <= 1) return;
 
         const requestedPage = currentPage - 1;
 
-        dispatchCustomEvent(this, ON_PREV_EVENT, { currentPage: requestedPage });
-        this._emitPageChange(requestedPage);
+        const prevEvent = dispatchCustomEvent(this, ON_PREV_EVENT, { currentPage: requestedPage }, { cancelable: true });
+        const pageChangeEvent = this._emitPageChange(requestedPage);
+
+        this._cancelNavigationIfPrevented(event, prevEvent, pageChangeEvent);
     }
 
-    private _handleNextClick () {
+    private _handleNextClick (event: MouseEvent) {
         const totalPages = this._getSafeTotalPages();
         const currentPage = this._getSafeCurrentPage();
 
@@ -90,13 +99,29 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
 
         const requestedPage = currentPage + 1;
 
-        dispatchCustomEvent(this, ON_NEXT_EVENT, { currentPage: requestedPage });
-        this._emitPageChange(requestedPage);
+        const nextEvent = dispatchCustomEvent(this, ON_NEXT_EVENT, { currentPage: requestedPage }, { cancelable: true });
+        const pageChangeEvent = this._emitPageChange(requestedPage);
+
+        this._cancelNavigationIfPrevented(event, nextEvent, pageChangeEvent);
     }
 
-    private _handlePageClick (page: number) {
+    private _handlePageClick (page: number, event: MouseEvent) {
         if (this.disabled || page === this._getSafeCurrentPage()) return;
-        this._emitPageChange(page);
+
+        const pageChangeEvent = this._emitPageChange(page);
+
+        this._cancelNavigationIfPrevented(event, pageChangeEvent);
+    }
+
+    /**
+     * In link mode the controls are real anchors, so a consumer cancelling any of the
+     * dispatched events must also cancel the browser's default navigation. In button
+     * mode this is a no-op.
+     */
+    private _cancelNavigationIfPrevented (event: MouseEvent, ...dispatchedEvents: CustomEvent[]) {
+        if (dispatchedEvents.some((dispatchedEvent) => dispatchedEvent.defaultPrevented)) {
+            event.preventDefault();
+        }
     }
 
     /**
@@ -147,14 +172,96 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
             : html`<icon-chevron-right></icon-chevron-right>`;
     }
 
+    private _renderNavLink (options: {
+        direction: 'previous' | 'next';
+        testId: string;
+        label?: string;
+        page: number;
+        isDisabled: boolean;
+        onClick: (event: MouseEvent) => void;
+    }) {
+        const {
+            direction, testId, label, page, isDisabled, onClick,
+        } = options;
+
+        const classes = {
+            'c-pagination-navControl': true,
+            'is-disabled': isDisabled,
+        };
+
+        return html`
+            <a
+                class="${classMap(classes)}"
+                data-test-id="${testId}"
+                href="${ifDefined(isDisabled ? undefined : this._getHref(page))}"
+                aria-label="${ifDefined(label)}"
+                aria-disabled="${ifDefined(isDisabled ? 'true' : undefined)}"
+                @click="${onClick}">
+                ${this._renderChevronIcon(direction)}
+            </a>`;
+    }
+
+    private _renderPreviousControl () {
+        const currentPage = this._getSafeCurrentPage();
+        const isDisabled = this.disabled || currentPage <= 1;
+
+        if (this.hrefTemplate) {
+            return this._renderNavLink({
+                direction: 'previous',
+                testId: 'pie-pagination-previous',
+                label: this.aria?.previousPage,
+                page: currentPage - 1,
+                isDisabled,
+                onClick: this._handlePreviousClick,
+            });
+        }
+
+        return html`
+            <pie-icon-button
+                data-test-id="pie-pagination-previous"
+                size="xsmall"
+                variant="ghost-secondary"
+                ?disabled="${isDisabled}"
+                .aria="${{ label: this.aria?.previousPage }}"
+                @click="${this._handlePreviousClick}">
+                ${this._renderChevronIcon('previous')}
+            </pie-icon-button>`;
+    }
+
+    private _renderNextControl () {
+        const totalPages = this._getSafeTotalPages();
+        const currentPage = this._getSafeCurrentPage();
+        const isDisabled = this.disabled || currentPage >= totalPages;
+
+        if (this.hrefTemplate) {
+            return this._renderNavLink({
+                direction: 'next',
+                testId: 'pie-pagination-next',
+                label: this.aria?.nextPage,
+                page: currentPage + 1,
+                isDisabled,
+                onClick: this._handleNextClick,
+            });
+        }
+
+        return html`
+            <pie-icon-button
+                data-test-id="pie-pagination-next"
+                size="xsmall"
+                variant="ghost-secondary"
+                ?disabled="${isDisabled}"
+                .aria="${{ label: this.aria?.nextPage }}"
+                @click="${this._handleNextClick}">
+                ${this._renderChevronIcon('next')}
+            </pie-icon-button>`;
+    }
+
     render () {
         const { aria, disabled } = this;
         const totalPages = this._getSafeTotalPages();
         const currentPage = this._getSafeCurrentPage();
 
         const visiblePages = this._getVisiblePages(currentPage, totalPages);
-        const isPreviousDisabled = disabled || currentPage <= 1;
-        const isNextDisabled = disabled || currentPage >= totalPages;
 
         const navClasses = {
             'c-pagination': true,
@@ -168,15 +275,7 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
                 data-test-id="pie-pagination">
                 <ol class="c-pagination-list" data-test-id="pie-pagination-list">
                     <li class="c-pagination-item">
-                        <pie-icon-button
-                            data-test-id="pie-pagination-previous"
-                            size="xsmall"
-                            variant="ghost-secondary"
-                            ?disabled="${isPreviousDisabled}"
-                            .aria="${{ label: aria?.previousPage }}"
-                            @click="${this._handlePreviousClick}">
-                            ${this._renderChevronIcon('previous')}
-                        </pie-icon-button>
+                        ${this._renderPreviousControl()}
                     </li>
 
                     ${visiblePages.map((pageItem) => {
@@ -198,6 +297,27 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
                 'c-pagination-control--current': isCurrent,
             };
 
+            if (this.hrefTemplate) {
+                const linkClasses = {
+                    ...classes,
+                    'is-disabled': disabled,
+                };
+
+                return html`
+                            <li class="c-pagination-item">
+                                <a
+                                    class="${classMap(linkClasses)}"
+                                    data-test-id="pie-pagination-page"
+                                    href="${ifDefined(isCurrent || disabled ? undefined : this._getHref(page))}"
+                                    aria-current="${ifDefined(isCurrent ? 'page' : undefined)}"
+                                    aria-label="${ifDefined(aria?.page?.replace('{page}', String(page)))}"
+                                    aria-disabled="${ifDefined(disabled ? 'true' : undefined)}"
+                                    @click="${(event: MouseEvent) => this._handlePageClick(page, event)}">
+                                    ${page}
+                                </a>
+                            </li>`;
+            }
+
             return html`
                             <li class="c-pagination-item">
                                 <button
@@ -207,22 +327,14 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
                                     ?disabled="${disabled}"
                                     aria-current="${ifDefined(isCurrent ? 'page' : undefined)}"
                                     aria-label="${ifDefined(aria?.page?.replace('{page}', String(page)))}"
-                                    @click="${() => this._handlePageClick(page)}">
+                                    @click="${(event: MouseEvent) => this._handlePageClick(page, event)}">
                                     ${page}
                                 </button>
                             </li>`;
         })}
 
                     <li class="c-pagination-item">
-                        <pie-icon-button
-                            data-test-id="pie-pagination-next"
-                            size="xsmall"
-                            variant="ghost-secondary"
-                            ?disabled="${isNextDisabled}"
-                            .aria="${{ label: aria?.nextPage }}"
-                            @click="${this._handleNextClick}">
-                            ${this._renderChevronIcon('next')}
-                        </pie-icon-button>
+                        ${this._renderNextControl()}
                     </li>
                 </ol>
             </nav>`;

@@ -75,6 +75,19 @@ export interface PaginationProps {
      * @default false
      */
     disabled?: boolean;
+
+    /**
+     * When provided, the pagination controls render as links (`<a>` elements) instead
+     * of buttons, using this template as the `href`. A `{page}` placeholder is
+     * replaced with the page number, e.g. `"/results?page={page}"`.
+     *
+     * The current page, and controls that are disabled or at the start/end of the
+     * range, render without an `href` so they cannot be activated.
+     *
+     * The pagination events stay cancelable in both modes, so client-side routers
+     * can call `preventDefault()` on the event to stop the browser navigation.
+     */
+    hrefTemplate?: string;
 }
 
 export type DefaultProps = ComponentDefaultProps<PaginationProps, 'currentPage' | 'totalPages' | 'disabled'>;
