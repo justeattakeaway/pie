@@ -17,6 +17,7 @@
     --avatar-size: 32px;
     --avatar-font-size: #{p.font-size(--dt-font-body-s-size)};
     --avatar-font-weight: var(--dt-font-body-s-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-body-s-line-height)};
     --icon-size-override: 20px;
 
     display: flex;
@@ -25,6 +26,7 @@
     font-family: var(--dt-font-body-s-family);
     font-size: var(--avatar-font-size);
     font-weight: var(--avatar-font-weight);
+    line-height: var(--avatar-line-height);
     background-color: var(--int-states-mixin-bg-color);
     color: var(--dt-color-content-interactive-primary); 
     width: var(--avatar-size);
@@ -72,6 +74,7 @@
     --avatar-size: 24px;
     --avatar-font-size: #{p.font-size(--dt-font-caption-size)};
     --avatar-font-weight: var(--dt-font-caption-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-caption-line-height)};
     --icon-size-override: 16px;
 }
 
@@ -79,6 +82,7 @@
     --avatar-size: 32px;
     --avatar-font-size: #{p.font-size(--dt-font-body-s-size)};
     --avatar-font-weight: var(--dt-font-body-s-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-body-s-line-height)};
     --icon-size-override: 20px;
 }
 
@@ -86,6 +90,7 @@
     --avatar-size: 40px;
     --avatar-font-size: #{p.font-size(--dt-font-body-l-size)};
     --avatar-font-weight: var(--dt-font-body-l-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-body-l-line-height)};
     --icon-size-override: 24px;
 }
 
@@ -93,6 +98,7 @@
     --avatar-size: 48px;
     --avatar-font-size: #{p.font-size(--dt-font-interactive-l-size)};
     --avatar-font-weight: var(--dt-font-interactive-l-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-interactive-l-line-height)};
     --icon-size-override: 32px;
 }
 
@@ -100,5 +106,6 @@
     --avatar-size: 56px;
     --avatar-font-size: #{p.font-size(--dt-font-interactive-l-size)};
     --avatar-font-weight: var(--dt-font-interactive-l-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-interactive-l-line-height)};
     --icon-size-override: 32px;
 }
