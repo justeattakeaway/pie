@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-webc
 
+## 1.1.7
+
+### Patch Changes
+
+- Updated dependencies [[`4c22768`](https://github.com/justeattakeaway/pie/commit/4c227686bffb2552dec251c5c055680891535153)]:
+  - @justeattakeaway/pie-avatar@0.10.0
+
 ## 1.1.6
 
 ### Patch Changes
