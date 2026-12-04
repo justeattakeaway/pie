@@ -9,10 +9,26 @@ export class MockComponent extends LitElement {
     @property({ type: String })
     public eventName = 'pie-mock-event';
 
+    @property({ type: Boolean })
+    public cancelable = false;
+
+    private _handleClick () {
+        const dispatchedEvent = dispatchCustomEvent(
+            this,
+            this.eventName,
+            undefined,
+            { cancelable: this.cancelable },
+        );
+
+        this.dispatchEvent(new CustomEvent('mock-event-dispatched', {
+            detail: { defaultPrevented: dispatchedEvent.defaultPrevented },
+        }));
+    }
+
     render () {
         return html`
             <button
-                @click="${() => dispatchCustomEvent(this, this.eventName)}"
+                @click="${this._handleClick}"
                 data-test-id="dispatch-custom-event-mock-button">
                 Component with the event to dispatch
             </button>`;
