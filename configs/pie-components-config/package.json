@@ -5,6 +5,11 @@
   "type": "module",
   "author": "Just Eat Takeaway.com - Design System Team",
   "description": "Shared configuration files for PIE components",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "configs/pie-components-config"
+  },
   "files": [
     "custom-elements-manifest.config.js",
     "vite.config.js",

@@ -1,6 +1,11 @@
 {
   "name": "@justeattakeaway/pie-tabs",
   "description": "PIE Design System Tabs built using Web Components",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/components/pie-tabs"
+  },
   "version": "0.1.39",
   "type": "module",
   "main": "dist/index.js",

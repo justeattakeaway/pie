@@ -38,6 +38,9 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     @property({ type: String })
     public src: AvatarProps['src'];
 
+    @property({ type: Boolean })
+    public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
+
     @query('img')
     private img!: HTMLImageElement;
 
@@ -153,6 +156,10 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private get avatarContent (): TemplateResult {
+        if (this.isIcon) {
+            return this.renderIcon();
+        }
+
         if (this.src) {
             if (this._hasImageError) {
                 return this.renderIcon();

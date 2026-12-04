@@ -35,6 +35,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'The `src` attribute for the underlying image tag. If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails.',
             control: 'text',
         },
+        isIcon: {
+            description: 'Sets default icon when true, even if `label` and `src` are provided. Can be used to represent an entity.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.isIcon,
+            },
+        },
     },
 
     args: defaultArgs,
@@ -49,9 +56,10 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria,
+    label, tag, src, aria, isIcon,
 }: AvatarProps) => html`
     <pie-avatar
+        ?isIcon="${isIcon}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"

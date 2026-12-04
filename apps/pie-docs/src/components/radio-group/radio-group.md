@@ -3,6 +3,6 @@ eleventyNavigation:
     key: 'Radio Group'
     parent: Components
     url: /components/radio-group/
-    order: 38
+    order: 40
 permalink: false
 ---

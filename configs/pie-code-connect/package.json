@@ -2,6 +2,11 @@
   "name": "@justeattakeaway/pie-code-connect",
   "version": "1.0.0",
   "description": "Figma Code Connect templates and configuration files for PIE web components",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "configs/pie-code-connect"
+  },
   "scripts": {
     "get-icons-file-names": "node scripts/get-icons-file-names.js",
     "build:web": "yarn get-icons-file-names && FRAMEWORK=web node scripts/build-figma-files.js",
@@ -30,6 +35,6 @@
   "license": "Apache-2.0",
   "type": "commonjs",
   "devDependencies": {
-    "@figma/code-connect": "2.1.0"
+    "@figma/code-connect": "2.1.1"
   }
 }

@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-avatar
 
+## 0.9.0
+
+### Minor Changes
+
+- [Added] - `isIcon` prop ([#3364](https://github.com/justeattakeaway/pie/pull/3364)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
 ## 0.8.0
 
 ### Minor Changes

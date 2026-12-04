@@ -79,9 +79,16 @@
                                                 <details {% if page.url and page.url.includes(subpage.key) %} open{% endif %}>
                                                     {{ summary(subpage.title, subpage.url, subpage.children[0].url, subpage.hasIndexPage) }}
                                                     <ul class="c-nav-list">
+                                                    {# Use the longest matching child url so only the most specific subpage is highlighted #}
+                                                    {% set activeChildUrl = '' %}
+                                                    {% for child in subpage.children %}
+                                                        {% if page.url and child.url and page.url.startsWith(child.url) and child.url.length > activeChildUrl.length %}
+                                                            {% set activeChildUrl = child.url %}
+                                                        {% endif %}
+                                                    {% endfor %}
                                                     {% for child in subpage.children %}
                                                         {% if child.url %}
-                                                            {{ listItem(child.title, child.url, page.url) }}
+                                                            {{ listItem(child.title, child.url, page.url, child.url == activeChildUrl) }}
                                                         {% endif %}
                                                     {% endfor %}
                                                     </ul>
