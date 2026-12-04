@@ -1,6 +1,11 @@
 {
   "name": "@justeattakeaway/pie-list",
   "description": "PIE Design System List built using Web Components",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/components/pie-list"
+  },
   "version": "1.1.0",
   "type": "module",
   "main": "dist/index.js",

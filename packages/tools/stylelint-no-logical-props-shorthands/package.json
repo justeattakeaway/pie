@@ -4,6 +4,11 @@
   "main": "index.js",
   "type": "module",
   "description": "Stylelint plugin for disallowing logical props shorthands.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/tools/stylelint-no-logical-props-shorthands"
+  },
   "license": "Apache-2.0",
   "keywords": [
     "PIE",
