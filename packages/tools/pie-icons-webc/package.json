@@ -20,7 +20,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git@github.com:justeattakeaway/pie.git"
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/tools/pie-icons-webc"
   },
   "bugs": {
     "url": "https://github.com/justeat/pie/issues"
