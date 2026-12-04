@@ -6,7 +6,7 @@
     "url": "https://github.com/justeattakeaway/pie",
     "directory": "packages/components/pie-avatar"
   },
-  "version": "0.9.1",
+  "version": "0.10.0",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
