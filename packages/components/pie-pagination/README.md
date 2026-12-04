@@ -37,6 +37,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `totalPages`  | `number`| The total number of pages to render.                                                                                                                                                                            | `1`     |
 | `disabled`    | `boolean`| When true, all pagination controls are disabled.                                                                                                                                                               | `false` |
 | `aria`        | `object`| The ARIA attributes for the pagination. Offers `label` (the `<nav>` landmark — no accessible name is set when omitted), `previousPage` and `nextPage` (both **required** — the icon buttons have no visible text), and `page` (the page-number buttons; a `{page}` placeholder is replaced with the page number, e.g. `"Page {page}"`).                                                                                      | - |
+| `hrefTemplate` | `string`| When provided, the pagination controls render as links (`<a>` elements) instead of buttons, using this template as the `href`. A `{page}` placeholder is replaced with the page number, e.g. `"/results?page={page}"`. The current page, and controls that are disabled or at the start/end of the range, render without an `href` so they cannot be activated. | `undefined` |
 
 ### Slots
 This component does not use any slots.
@@ -50,6 +51,8 @@ This component does not expose any CSS variables.
 | `pie-pagination-page-change`  | `CustomEvent` | Fired when the user interacts with any pagination control. The event detail contains `{ currentPage }`, the page the user wants to navigate to. |
 | `pie-pagination-prev`         | `CustomEvent` | Fired when the user clicks the "previous" control. The event detail contains `{ currentPage }`. This event fires **in addition to** `pie-pagination-page-change`. |
 | `pie-pagination-next`         | `CustomEvent` | Fired when the user clicks the "next" control. The event detail contains `{ currentPage }`. This event fires **in addition to** `pie-pagination-page-change`. |
+
+All three events are cancelable. In link mode this matters most: calling `preventDefault()` on the event stops the browser navigating to the link target, so client-side routers (Next.js, Nuxt, etc.) can handle the page change themselves.
 
 ### Page range and ellipsis
 
@@ -122,6 +125,31 @@ The `pie-pagination-prev` and `pie-pagination-next` events let you hook into the
   pagination.addEventListener('pie-pagination-next', (event) => {
     console.log('next clicked, requested page:', event.detail.currentPage);
     pagination.currentPage = event.detail.currentPage;
+  });
+</script>
+```
+
+**For HTML (link mode):**
+
+Provide `hrefTemplate` to render the controls as links instead of buttons. The `{page}` placeholder is replaced with the page number. Without a `preventDefault()` call the browser follows the link like a normal anchor; calling it stops the navigation so a client-side router can handle the page change instead.
+
+```html
+<pie-pagination currentPage="2" totalPages="10" hrefTemplate="/results?page={page}"></pie-pagination>
+
+<script>
+  const pagination = document.querySelector('pie-pagination');
+
+  // `aria.previousPage` and `aria.nextPage` are required
+  pagination.aria = {
+    label: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+  };
+
+  pagination.addEventListener('pie-pagination-page-change', (event) => {
+    // Cancel the browser navigation and route on the client instead
+    event.preventDefault();
+    router.push(`/results?page=${event.detail.currentPage}`);
   });
 </script>
 ```
