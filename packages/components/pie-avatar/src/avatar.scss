@@ -4,8 +4,6 @@
     // Note: For consistency sake, the recommended display should be either
     // "block" or "inline-block", otherwise it can be ommited for floating elements
     display: block;
-
-    --avatar-size: 32px;
 }
 
 .c-avatar-visuallyHidden {
@@ -15,11 +13,18 @@
 .c-avatar {
     --int-states-mixin-bg-color: var(--dt-color-container-inverse);
 
+    // Size defaults (xsmall). The size modifier classes below override these.
+    --avatar-size: 32px;
+    --avatar-font-size: #{p.font-size(--dt-font-body-s-size)};
+    --avatar-font-weight: var(--dt-font-body-s-weight);
+    --icon-size-override: 20px;
+
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: var(--dt-font-body-s-family);
-    @include p.font-size(--dt-font-body-s-size);
+    font-size: var(--avatar-font-size);
+    font-weight: var(--avatar-font-weight);
     background-color: var(--int-states-mixin-bg-color);
     color: var(--dt-color-content-interactive-primary); 
     width: var(--avatar-size);
@@ -61,4 +66,39 @@
     }
 
     @include p.interactive-states('--dt-color-transparent', 'transparent');
+}
+
+.c-avatar--xxsmall {
+    --avatar-size: 24px;
+    --avatar-font-size: #{p.font-size(--dt-font-caption-size)};
+    --avatar-font-weight: var(--dt-font-caption-weight);
+    --icon-size-override: 16px;
+}
+
+.c-avatar--xsmall {
+    --avatar-size: 32px;
+    --avatar-font-size: #{p.font-size(--dt-font-body-s-size)};
+    --avatar-font-weight: var(--dt-font-body-s-weight);
+    --icon-size-override: 20px;
+}
+
+.c-avatar--small {
+    --avatar-size: 40px;
+    --avatar-font-size: #{p.font-size(--dt-font-body-l-size)};
+    --avatar-font-weight: var(--dt-font-body-l-weight);
+    --icon-size-override: 24px;
+}
+
+.c-avatar--medium {
+    --avatar-size: 48px;
+    --avatar-font-size: #{p.font-size(--dt-font-interactive-l-size)};
+    --avatar-font-weight: var(--dt-font-interactive-l-weight);
+    --icon-size-override: 32px;
+}
+
+.c-avatar--large {
+    --avatar-size: 56px;
+    --avatar-font-size: #{p.font-size(--dt-font-interactive-l-size)};
+    --avatar-font-weight: var(--dt-font-interactive-l-weight);
+    --icon-size-override: 32px;
 }
