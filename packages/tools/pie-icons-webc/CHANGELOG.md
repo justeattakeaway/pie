@@ -1,5 +1,14 @@
 # @justeattakeaway/pie-icons-webc
 
+## 1.32.1
+
+### Patch Changes
+
+- [Changed] - Changed the `repository` URL in `package.json` to HTTPS and added the package's directory. ([#3370](https://github.com/justeattakeaway/pie/pull/3370)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+
 ## 1.32.0
 
 ### Minor Changes
