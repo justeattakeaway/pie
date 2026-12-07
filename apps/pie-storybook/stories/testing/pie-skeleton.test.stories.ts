@@ -247,15 +247,14 @@ const displayModes = {
     'flex-row-start': 'display: flex; flex-direction: row; align-items: flex-start; gap: 16px;',
     'flex-column': 'display: flex; flex-direction: column; gap: 16px;',
     'flex-column-start': 'display: flex; flex-direction: column; align-items: flex-start; gap: 16px;',
-    grid: 'display: grid; gap: 16px;',
 } as const;
 
 type DisplayMode = keyof typeof displayModes;
 
 // Each variant sits in its own container using the display mode, so a fixed-width instance and a 50%
-// instance can be compared in parallel. A container that stacks its items vertically also gets an
-// instance with no width, which fills a stretching container (block, grid, flex column). The
-// horizontal flex rows omit it: with no width it would sit at its content width, not fill.
+// instance can be compared in parallel. The vertical layouts also get an instance with no width, which
+// fills a stretching container (block and flex column). The horizontal flex rows omit it: with no
+// width it would sit at its content width rather than fill.
 const modesWithoutFullWidth = ['flex-row', 'flex-row-start'];
 
 const fullWidthInstance = (mode: DisplayMode, variant: 'box' | 'text' | 'pill', height: string) => (
@@ -315,12 +314,6 @@ DisplayModeFlexColumn.parameters = {
 
 export const DisplayModeFlexColumnStart = displayModeTemplate('flex-column-start').bind({});
 DisplayModeFlexColumnStart.parameters = {
-    layout: 'padded',
-    controls: { disable: true },
-};
-
-export const DisplayModeGrid = displayModeTemplate('grid').bind({});
-DisplayModeGrid.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };

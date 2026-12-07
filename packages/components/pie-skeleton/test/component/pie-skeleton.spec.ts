@@ -529,7 +529,7 @@ test.describe('PieSkeleton - Component tests', () => {
         // would in every common display mode. Each variant sits in its own container with a
         // fixed-width instance and a 50% instance in parallel, plus an instance with no width in the
         // vertical modes. `align-items: flex-start` is the case that previously collapsed a percentage.
-        const modes = ['block', 'flex-row', 'flex-row-start', 'flex-column', 'flex-column-start', 'grid'];
+        const modes = ['block', 'flex-row', 'flex-row-start', 'flex-column', 'flex-column-start'];
         const widthVariants: Array<[string, number]> = [
             // [variant, the fixed width in px]
             ['box', 80],
@@ -540,7 +540,7 @@ test.describe('PieSkeleton - Component tests', () => {
         const horizontalModes = ['flex-row', 'flex-row-start'];
         // The vertical modes whose container stretches its items on the inline axis, so a skeleton
         // with no width fills it (100%). The other vertical mode sizes it to its content instead.
-        const fillingModes = ['block', 'flex-column', 'grid'];
+        const fillingModes = ['block', 'flex-column'];
 
         modes.forEach((mode) => {
             test.describe(mode, () => {

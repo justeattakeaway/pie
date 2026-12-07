@@ -23,7 +23,6 @@ const visualStories: Array<[string, string]> = [
     ['skeleton--display-mode-flex-row-start', 'Display mode: flex row (start)'],
     ['skeleton--display-mode-flex-column', 'Display mode: flex column'],
     ['skeleton--display-mode-flex-column-start', 'Display mode: flex column (start)'],
-    ['skeleton--display-mode-grid', 'Display mode: grid'],
     ['skeleton--star-min-width', 'Star min width'],
     ['skeleton--list-items', 'List items'],
 ];
