@@ -42,12 +42,11 @@ A skeleton is a placeholder shape shown while content loads. It reserves the spa
 |------|---------|-------------|---------|
 | `variant` | `"box"`, `"circle"`, `"pill"`, `"text"`, `"star"` | The shape the skeleton draws. | `"box"` |
 | `backgroundColor` | `"default"`, `"strong"`, `"subtle"` | The background colour. `"strong"` is darker (for nested levels) and `"subtle"` is lighter (for nested levels or darker surfaces). | `"default"` |
-| `width` | An absolute value (e.g. `"120px"`) or a percentage of the container (e.g. `"50%"`) | The width of the skeleton. Ignored by the `circle` and `star` variants. | — |
-| `height` | Depends on the variant (see below) | The height of the skeleton. | — |
+| `height` | Depends on the variant (see below) | The height of the skeleton. The width is set on the host element instead (see [Sizing](#sizing)). | — |
 | `lines` | A number between 1 and 10 | The number of text lines to draw. Applies to the `text` variant only. Values outside the range are clamped, and non-numeric values fall back to `1`. | `1` |
 | `stars` | A number between 1 and 10 | The number of stars to draw. Applies to the `star` variant only. Values outside the range are clamped, and non-numeric values fall back to `1`. | `1` |
 | `borderRadius` | `"radius-rounded-none"`, `"radius-rounded-a"` to `"radius-rounded-g"` | The corner radius of the `box` variant, as a radius token identifier. Ignored by the other variants. | `"radius-rounded-b"` |
-| `aspectRatio` | `"1by1"`, `"4by3"`, `"16by9"`, `"3by4"`, `"9by16"` | The aspect ratio of the `box` variant. Ignored when both `width` and `height` are set. | `"1by1"` |
+| `aspectRatio` | `"1by1"`, `"4by3"`, `"16by9"`, `"3by4"`, `"9by16"` | The aspect ratio of the `box` variant. Ignored when `height` is set. | `"1by1"` |
 | `isResponsive` | `true`, `false` | When true, a `pill` with a `button-*` height switches to the wide button height above the `md` breakpoint, like `pie-button`. Ignored otherwise by other skeleton variants. | `false` |
 
 #### `height`
@@ -70,11 +69,27 @@ When `height` is missing, or is a value the variant doesn't accept, the variant 
 
 | `variant` | Default height |
 |-----------|----------------|
-| `box` | `width: 100%` with a 1:1 ratio |
-| `circle` | `width: 100%` with a 1:1 ratio |
+| `box` | Fills the container width with a 1:1 ratio |
+| `circle` | Fills the container width with a 1:1 ratio |
 | `pill` | `"button-medium"` |
 | `star` | `"spacing-e"` (24px) |
 | `text` | `"font-body-l"` |
+
+#### Sizing
+
+The **height** is a prop. The **width** is not: set it on the host element (a `style` or a class), so it lives on the element that is the flex or grid item. This makes the skeleton size the same way a plain `<div>` would in the same container, whatever the parent's `display` mode.
+
+```html
+<!-- A fixed width -->
+<pie-skeleton variant="box" height="40px" style="width: 120px;"></pie-skeleton>
+
+<!-- A percentage of the container -->
+<pie-skeleton variant="text" height="font-body-l" style="width: 50%;"></pie-skeleton>
+```
+
+The `circle` width follows its height (it stays 1:1) and the `star` width follows its stars, so neither needs a width. A row of stars never shrinks below the width its stars occupy, so a smaller width can't clip them.
+
+Because the host is a normal block element, it fills its container by default (like a `<div>`). Inside a flex or grid container it sizes to its content unless you set a width, so set the width on the host when the container does not stretch its items (for example, a flex container with `align-items: flex-start`).
 
 ### Slots
 
@@ -99,7 +114,7 @@ import '@justeattakeaway/pie-webc/components/skeleton.js'
 
 ```html
 <!-- pass js file into <script> tag -->
-<pie-skeleton variant="box" height="200px"></pie-skeleton>
+<pie-skeleton variant="box" height="200px" style="width: 200px;"></pie-skeleton>
 <pie-skeleton variant="text" height="font-body-l" lines="3"></pie-skeleton>
 <pie-skeleton variant="star" stars="5"></pie-skeleton>
 <pie-skeleton variant="pill" height="button-medium"></pie-skeleton>

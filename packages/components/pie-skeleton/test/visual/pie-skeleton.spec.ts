@@ -19,6 +19,9 @@ const visualStories: Array<[string, string]> = [
     ['skeleton--clamped-lines', 'Clamped lines'],
     ['skeleton--clamped-stars', 'Clamped stars'],
     ['skeleton--flex-sizing', 'Flex sizing'],
+    ['skeleton--flex-row', 'Flex row'],
+    ['skeleton--display-modes', 'Display modes'],
+    ['skeleton--star-min-width', 'Star min width'],
     ['skeleton--list-items', 'List items'],
 ];
 

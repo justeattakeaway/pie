@@ -4,6 +4,9 @@ import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/p
 import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
 import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-skeleton-button-height-parity.page.ts';
 import { PieSkeletonFlexSizingPage } from '../helpers/page-object/pie-skeleton-flex-sizing.page.ts';
+import { PieSkeletonFlexRowPage } from '../helpers/page-object/pie-skeleton-flex-row.page.ts';
+import { PieSkeletonDisplayModesPage } from '../helpers/page-object/pie-skeleton-display-modes.page.ts';
+import { PieSkeletonStarMinWidthPage } from '../helpers/page-object/pie-skeleton-star-min-width.page.ts';
 import {
     aspectRatios,
     backgroundColorClassNames,
@@ -64,22 +67,28 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('width', () => {
-        test('should set an absolute width on the box variant', async ({ page }) => {
+    test.describe('width on the host', () => {
+        // Width is not a prop: it is set on the host element, so it lives on the element that is the
+        // flex/grid item. The inner shape fills the host.
+        test('should size the box to the host width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, { variant: 'box', width: '120px' });
 
             // Assert
+            const host = await skeleton.hostLocator.boundingBox();
             const box = await skeleton.containerLocator.boundingBox();
+            expect(host?.width).toBe(120);
             expect(box?.width).toBe(120);
         });
 
-        test('should set an absolute width on the pill variant', async ({ page }) => {
+        test('should size the pill to the host width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, { variant: 'pill', width: '120px', height: 'button-medium' });
 
             // Assert
+            const host = await skeleton.hostLocator.boundingBox();
             const box = await skeleton.containerLocator.boundingBox();
+            expect(host?.width).toBe(120);
             expect(box?.width).toBe(120);
         });
     });
@@ -572,6 +581,108 @@ test.describe('PieSkeleton - Component tests', () => {
             // Assert - 3 stars of spacing-e (24px) is 72px, not the 500px container
             expect(host?.width).toBe(72);
             expect(host?.width).toBeLessThan(containerWidth);
+        });
+    });
+
+    test.describe('flex row sizing', () => {
+        // A flex row with a gap. The box host previously filled the row, reserving all the space
+        // and pushing the text bar to the right. Each skeleton must now take its own width, matching
+        // the equivalent row of plain divs.
+        test('should size each skeleton to its own width, not the row', async ({ page }) => {
+            // Arrange
+            const flexRowPage = new PieSkeletonFlexRowPage(page);
+            await flexRowPage.load();
+
+            // Act
+            const boxHost = await flexRowPage.hostIn('box').boundingBox();
+            const textHost = await flexRowPage.hostIn('text').boundingBox();
+
+            // Assert
+            expect(boxHost?.width).toBe(32);
+            expect(textHost?.width).toBe(210);
+        });
+
+        test('should match the widths of the equivalent row of plain divs', async ({ page }) => {
+            // Arrange
+            const flexRowPage = new PieSkeletonFlexRowPage(page);
+            await flexRowPage.load();
+
+            // Act
+            const boxWidth = (await flexRowPage.hostIn('box').boundingBox())?.width;
+            const textWidth = (await flexRowPage.hostIn('text').boundingBox())?.width;
+            const divWidths = await flexRowPage.divRowLocator
+                .locator('div')
+                .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+
+            // Assert
+            expect(boxWidth).toBe(divWidths[0]);
+            expect(textWidth).toBe(divWidths[1]);
+        });
+
+        test('should keep the gap between the skeletons', async ({ page }) => {
+            // Arrange
+            const flexRowPage = new PieSkeletonFlexRowPage(page);
+            await flexRowPage.load();
+
+            // Act
+            const box = await flexRowPage.hostIn('box').boundingBox();
+            const text = await flexRowPage.hostIn('text').boundingBox();
+            const gap = (text?.x ?? 0) - ((box?.x ?? 0) + (box?.width ?? 0));
+
+            // Assert
+            expect(gap).toBe(24);
+        });
+    });
+
+    test.describe('display modes', () => {
+        // A box skeleton with an absolute width must take that width in every common display mode,
+        // rather than filling its container. `align-items: flex-start` is the mode that previously
+        // collapsed a percentage width.
+        const modes = ['block', 'flex-row', 'flex-row-start', 'flex-column', 'flex-column-start', 'grid'];
+
+        modes.forEach((mode) => {
+            test(`should size the box to its host width in a ${mode} container`, async ({ page }) => {
+                // Arrange
+                const displayModesPage = new PieSkeletonDisplayModesPage(page);
+                await displayModesPage.load();
+
+                // Act
+                const host = await displayModesPage.hostIn(mode, 'box').boundingBox();
+                const containerWidth = (await displayModesPage.containerFor(mode).boundingBox())?.width ?? 0;
+
+                // Assert
+                expect(host?.width).toBe(80);
+                expect(host?.width).toBeLessThan(containerWidth);
+            });
+
+            test(`should keep the star row at its shape width in a ${mode} container`, async ({ page }) => {
+                // Arrange
+                const displayModesPage = new PieSkeletonDisplayModesPage(page);
+                await displayModesPage.load();
+
+                // Act
+                const starRow = await displayModesPage.innerIn(mode, 'star').boundingBox();
+
+                // Assert - 3 stars of spacing-e (24px) = 72px
+                expect(starRow?.width).toBe(72);
+            });
+        });
+    });
+
+    test.describe('star width guard', () => {
+        test('should not shrink a star row below the width its stars occupy', async ({ page }) => {
+            // Arrange - the host asks for 20px, less than the 72px the stars need
+            const starPage = new PieSkeletonStarMinWidthPage(page);
+            await starPage.load();
+
+            // Act
+            const host = await starPage.hostLocator.boundingBox();
+            const starRow = await starPage.starRowLocator.boundingBox();
+
+            // Assert - `min-inline-size` keeps the host at the star-row width, so nothing is clipped
+            expect(host?.width).toBe(72);
+            expect(starRow?.width).toBe(72);
+            await expect(starPage.starLocator).toHaveCount(3);
         });
     });
 

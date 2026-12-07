@@ -74,13 +74,10 @@ export interface SkeletonProps {
     backgroundColor?: typeof backgroundColors[number];
 
     /**
-     * The width of the skeleton. Accepts an absolute value (e.g. `120px`) or a percentage of the container (e.g. `50%`).
-     * Ignored by the `circle` and `star` variants.
-     */
-    width?: string;
-
-    /**
      * The height of the skeleton. The accepted formats depend on the variant. See the component documentation for the full list.
+     *
+     * The width is not a prop: set it on the host element (e.g. `style="width: 120px"` or a class), so it lives on
+     * the element that is the flex/grid item. See the component documentation for details.
      */
     height?: string;
 
@@ -112,7 +109,7 @@ export interface SkeletonProps {
     isResponsive?: boolean;
 }
 
-export type DefaultProps = ComponentDefaultProps<SkeletonProps, keyof Omit<SkeletonProps, 'width' | 'height'>>;
+export type DefaultProps = ComponentDefaultProps<SkeletonProps, keyof Omit<SkeletonProps, 'height'>>;
 
 export const defaultProps: DefaultProps = {
     variant: 'box',

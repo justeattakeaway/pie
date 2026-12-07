@@ -18,9 +18,16 @@ import { createStory, type TemplateFunction } from '../utilities';
 import { skeletonLoadingRegionTemplate } from './pie-skeleton-shared';
 import { typographyIdentifiers } from '../utilities/typographyIdentifiers';
 
-type SkeletonStoryMeta = Meta<SkeletonProps>;
+/**
+ * The story args add a `width` on top of the component props. Width is not a prop: the template
+ * applies it to the host element, so it lives on the element that is the flex/grid item. This lets
+ * the story (and the browser tests) set a width in the same way a consumer would.
+ */
+type SkeletonStoryArgs = SkeletonProps & { width?: string };
 
-const defaultArgs: SkeletonProps = {
+type SkeletonStoryMeta = Meta<SkeletonStoryArgs>;
+
+const defaultArgs: SkeletonStoryArgs = {
     ...defaultProps,
 };
 
@@ -45,7 +52,7 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
             },
         },
         width: {
-            description: 'Set the width as an absolute value (e.g. `120px`) or a percentage of the container (e.g. `50%`). Ignored by the circle and star variants.',
+            description: 'Set the width on the host element (not a component prop), as an absolute value (e.g. `120px`) or a percentage (e.g. `50%`). The `circle` width follows its height, and the `star` width follows its stars.',
             control: 'text',
         },
         height: {
@@ -101,7 +108,7 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
 
 export default skeletonStoryMeta;
 
-const Template: TemplateFunction<SkeletonProps> = ({
+const Template: TemplateFunction<SkeletonStoryArgs> = ({
     variant,
     backgroundColor,
     width,
@@ -114,9 +121,9 @@ const Template: TemplateFunction<SkeletonProps> = ({
 }) => html`
     <div style="width: 300px;">
         <pie-skeleton
+            style="${ifDefined(width ? `width: ${width};` : undefined)}"
             variant="${ifDefined(variant)}"
             backgroundColor="${ifDefined(backgroundColor)}"
-            width="${ifDefined(width)}"
             height="${ifDefined(height)}"
             lines="${ifDefined(lines)}"
             stars="${ifDefined(stars)}"
@@ -126,7 +133,7 @@ const Template: TemplateFunction<SkeletonProps> = ({
         </pie-skeleton>
     </div>`;
 
-const createSkeletonStory = createStory<SkeletonProps>(Template, defaultArgs);
+const createSkeletonStory = createStory<SkeletonStoryArgs>(Template, defaultArgs);
 
 // Builds the per-story argTypes for a story that fixes a single variant:
 // - the variant control is disabled and its displayed default is set to that variant
@@ -223,13 +230,13 @@ const listRow = () => html`
               <pie-skeleton variant="star" stars="5"></pie-skeleton>
             </div>
         </div>
-        <pie-skeleton variant="text" height="font-body-l" lines="1" width="64px"></pie-skeleton>
+        <pie-skeleton variant="text" height="font-body-l" lines="1" style="width: 64px;"></pie-skeleton>
     </div>`;
 
 // A composed list of skeleton rows, showing how the variants combine to stand in for a real list.
-const ListTemplate: TemplateFunction<SkeletonProps> = () => html`
+const ListTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
     <div style="width: 360px; padding: 16px; background-color: var(--dt-color-container-default); border-radius: 12px;">
-        <pie-skeleton variant="box" width="100%" height="56px"></pie-skeleton>
+        <pie-skeleton variant="box" height="56px" style="width: 100%;"></pie-skeleton>
         <div style="margin-block-start: 8px;">
             ${Array.from({ length: 24 }, () => listRow())}
         </div>
