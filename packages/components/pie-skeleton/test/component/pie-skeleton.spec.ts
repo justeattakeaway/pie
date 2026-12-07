@@ -527,8 +527,8 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('display modes', () => {
         // A skeleton's width is set on the host, so it must resolve the same way a plain element
         // would in every common display mode. Each variant sits in its own container with a
-        // fixed-width instance, a 50% instance and an instance with no width, in parallel.
-        // `align-items: flex-start` is the case that previously collapsed a percentage width.
+        // fixed-width instance and a 50% instance in parallel, plus an instance with no width in the
+        // vertical modes. `align-items: flex-start` is the case that previously collapsed a percentage.
         const modes = ['block', 'flex-row', 'flex-row-start', 'flex-column', 'flex-column-start', 'grid'];
         const widthVariants: Array<[string, number]> = [
             // [variant, the fixed width in px]
@@ -536,14 +536,16 @@ test.describe('PieSkeleton - Component tests', () => {
             ['text', 120],
             ['pill', 160],
         ];
-        // The modes whose container stretches its items on the inline axis, so a skeleton with no
-        // width fills it (100%). In the other flex modes the host sizes to its content instead.
+        // The horizontal flex rows have no instance with no width (it would size to content, not fill).
+        const horizontalModes = ['flex-row', 'flex-row-start'];
+        // The vertical modes whose container stretches its items on the inline axis, so a skeleton
+        // with no width fills it (100%). The other vertical mode sizes it to its content instead.
         const fillingModes = ['block', 'flex-column', 'grid'];
 
         modes.forEach((mode) => {
             test.describe(mode, () => {
                 widthVariants.forEach(([variant, fixedWidth]) => {
-                    test(`should resolve fixed, percentage and default ${variant} widths against the container`, async ({ page }) => {
+                    test(`should resolve the ${variant} widths against the container`, async ({ page }) => {
                         // Arrange
                         const modePage = new PieSkeletonDisplayModePage(page, mode);
                         await modePage.load();
@@ -552,17 +554,23 @@ test.describe('PieSkeleton - Component tests', () => {
                         // Act
                         const fixed = await modePage.hostFor(variant, 'fixed').boundingBox();
                         const percent = await modePage.hostFor(variant, 'percent').boundingBox();
-                        const full = await modePage.hostFor(variant, 'full').boundingBox();
 
                         // Assert
                         expect(fixed?.width).toBe(fixedWidth);
                         expect(percent?.width).toBeCloseTo(containerWidth * 0.5, 0);
-                        if (fillingModes.includes(mode)) {
-                            // No width, so the host fills the container
-                            expect(full?.width).toBeCloseTo(containerWidth, 0);
+
+                        if (horizontalModes.includes(mode)) {
+                            // The horizontal rows have no no-width instance
+                            await expect(modePage.hostFor(variant, 'full')).toHaveCount(0);
                         } else {
-                            // No width and the container does not stretch, so the host sizes to content
-                            expect(full?.width ?? 0).toBeLessThan(containerWidth);
+                            const full = await modePage.hostFor(variant, 'full').boundingBox();
+                            if (fillingModes.includes(mode)) {
+                                // No width, so the host fills the container
+                                expect(full?.width).toBeCloseTo(containerWidth, 0);
+                            } else {
+                                // No width and the container does not stretch, so the host sizes to content
+                                expect(full?.width ?? 0).toBeLessThan(containerWidth);
+                            }
                         }
                     });
                 });
