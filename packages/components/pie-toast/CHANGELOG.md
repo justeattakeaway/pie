@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-toast
 
+## 1.2.12
+
+### Patch Changes
+
+- Updated dependencies [[`31ebe71`](https://github.com/justeattakeaway/pie/commit/31ebe715f3e5971b13cbf7cffb7aa7c2d42364c1)]:
+  - @justeattakeaway/pie-button@1.16.3
+
 ## 1.2.11
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-switch
 
+## 2.7.13
+
+### Patch Changes
+
+- [Changed] - Dependency updates: element-internals-polyfill 1.3.11 → 1.3.13 ([#3359](https://github.com/justeattakeaway/pie/pull/3359)) by [@dependabot](https://github.com/apps/dependabot)
+
 ## 2.7.12
 
 ### Patch Changes

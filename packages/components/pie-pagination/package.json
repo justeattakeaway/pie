@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-pagination",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "PIE design system pagination built using web components",
   "repository": {
     "type": "git",
@@ -51,7 +51,7 @@
     "dist/*.js"
   ],
   "dependencies": {
-    "@justeattakeaway/pie-button": "1.16.2",
+    "@justeattakeaway/pie-button": "1.16.3",
     "@justeattakeaway/pie-icon-button": "2.8.6",
     "@justeattakeaway/pie-icons-webc": "1.32.1",
     "@justeattakeaway/pie-webc-core": "22.1.1"

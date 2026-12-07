@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-avatar
 
+## 0.10.0
+
+### Minor Changes
+
+- [Added] - New `size` prop on `pie-avatar`. ([#3372](https://github.com/justeattakeaway/pie/pull/3372)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
 ## 0.9.1
 
 ### Patch Changes
