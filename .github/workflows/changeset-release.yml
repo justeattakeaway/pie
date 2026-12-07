@@ -29,6 +29,7 @@ jobs:
       published: ${{ steps.changesets-main.outputs.published }}
       publishedPackages: ${{ steps.changesets-main.outputs.publishedPackages }}
     runs-on: ${{ inputs.os }}
+    environment: npm-publish
     permissions:
       contents: read
       id-token: write
