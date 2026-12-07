@@ -13,12 +13,12 @@
 .c-avatar {
     --int-states-mixin-bg-color: var(--dt-color-container-inverse);
 
-    // Size defaults (xsmall). The size modifier classes below override these.
-    --avatar-size: 32px;
-    --avatar-font-size: #{p.font-size(--dt-font-body-s-size)};
-    --avatar-font-weight: var(--dt-font-body-s-weight);
-    --avatar-line-height: #{p.line-height(--dt-font-body-s-line-height)};
-    --icon-size-override: 20px;
+    // Size defaults (small). The size modifier classes below override these.
+    --avatar-size: 40px;
+    --avatar-font-size: #{p.font-size(--dt-font-body-l-size)};
+    --avatar-font-weight: var(--dt-font-body-l-weight);
+    --avatar-line-height: #{p.line-height(--dt-font-body-l-line-height)};
+    --icon-size-override: 24px;
 
     display: flex;
     justify-content: center;
@@ -41,13 +41,14 @@
     object-fit: cover;
 }
 
-.c-avatar--button {
+.c-avatar--button,
+.c-avatar--anchor {
     position: relative;
     padding: 0;
     border: none;
-    font-family: inherit;
     cursor: pointer;
     outline: none;
+    text-decoration: none;
 
     &:focus-visible {
         @include p.focus;
@@ -56,8 +57,8 @@
     @include p.interactive-states('--dt-color-container-inverse', 'inverse', '02');
 }
 
-
-.c-avatar--button:has(> .c-avatar--image) {
+.c-avatar--button:has(> .c-avatar--image),
+.c-avatar--anchor:has(> .c-avatar--image) {
     --int-states-mixin-bg-color: var(--dt-color-transparent);
 
     &:after {
