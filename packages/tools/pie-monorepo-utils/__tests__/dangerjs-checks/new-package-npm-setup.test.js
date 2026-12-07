@@ -75,7 +75,7 @@ describe('new-package-npm-setup check', () => {
         // Assert
         expect(fail).toHaveBeenCalledOnce();
         expect(fail.mock.calls[0][0]).toContain('- `@justeattakeaway/pie-new`');
-        expect(fail.mock.calls[0][0]).toContain('do step 1 of the [npm setup](https://webc.pie.design/?path=/docs/contribution-overview--docs#npm-setup)');
+        expect(fail.mock.calls[0][0]).toContain('do step 1 of the [npm setup](https://webc.pie.design/?path=/docs/contribution-overview--docs#npm-setup): publish the first version from your machine');
     });
 
     it('asks for the check to run again when npm cannot be reached', async () => {

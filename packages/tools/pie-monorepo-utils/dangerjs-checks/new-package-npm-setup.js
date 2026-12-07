@@ -31,6 +31,6 @@ export default async function newPackageNpmSetup ({ danger, fail, flags }) {
     if (notReady.length === 0) return;
 
     fail(`📦 These new packages are not set up for npm trusted publishing yet:\n${toMarkdownList(notReady)}\n\n` +
-        `Before you merge, do step 1 of the [npm setup](${NPM_SETUP_DOCS_URL}): publish the first version, add the snapshot trusted publisher, then comment \`/snapit\`. ` +
+        `Before you merge, do step 1 of the [npm setup](${NPM_SETUP_DOCS_URL}): publish the first version from your machine, add the snapshot trusted publisher, then comment \`/snapit\`. ` +
         'When npm has a snapshot of each package, edit the PR description to run this check again.');
 }
