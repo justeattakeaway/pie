@@ -252,21 +252,26 @@ const displayModes = {
 
 type DisplayMode = keyof typeof displayModes;
 
-// Each variant sits in its own container using the display mode, so a fixed-width instance and a
-// 50% instance can be compared in parallel without two 50% instances competing for the same row.
+// Each variant sits in its own container using the display mode, so a fixed-width instance, a 50%
+// instance and an instance with no width can be compared in parallel without two 50% instances
+// competing for the same row. With no width the host fills a container that stretches its items
+// (block, grid, flex column) and sizes to its content in a container that does not.
 const displayModeTemplate = (mode: DisplayMode): TemplateFunction<SkeletonStoryArgs> => () => html`
-    <div style="display: grid; gap: 24px; inline-size: 400px;">
+    <div style="display: grid; gap: 24px; inline-size: 600px;">
         <div data-mode-container="box" style="${displayModes[mode]}">
             <pie-skeleton data-mode-shape="box-fixed" variant="box" height="24px" style="width: 80px;"></pie-skeleton>
             <pie-skeleton data-mode-shape="box-percent" variant="box" height="24px" style="width: 50%;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="box-full" variant="box" height="24px"></pie-skeleton>
         </div>
         <div data-mode-container="text" style="${displayModes[mode]}">
             <pie-skeleton data-mode-shape="text-fixed" variant="text" height="font-body-l" style="width: 120px;"></pie-skeleton>
             <pie-skeleton data-mode-shape="text-percent" variant="text" height="font-body-l" style="width: 50%;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="text-full" variant="text" height="font-body-l"></pie-skeleton>
         </div>
         <div data-mode-container="pill" style="${displayModes[mode]}">
             <pie-skeleton data-mode-shape="pill-fixed" variant="pill" height="button-medium" style="width: 160px;"></pie-skeleton>
             <pie-skeleton data-mode-shape="pill-percent" variant="pill" height="button-medium" style="width: 50%;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="pill-full" variant="pill" height="button-medium"></pie-skeleton>
         </div>
         <div data-mode-container="circle" style="${displayModes[mode]}">
             <pie-skeleton data-mode-shape="circle" variant="circle" height="24px"></pie-skeleton>
