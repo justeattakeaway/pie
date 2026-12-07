@@ -77,7 +77,9 @@ When `height` is missing, or is a value the variant doesn't accept, the variant 
 
 #### Sizing
 
-The **height** is a prop. The **width** is not: set it on the host element (a `style` or a class), so it lives on the element that is the flex or grid item. This makes the skeleton size the same way a plain `<div>` would in the same container, whatever the parent's `display` mode.
+The **height** is a prop. The **width** is not: set it on the host element (a `style` or a class). 
+
+This makes the skeleton size the same way a plain `<div>` would in the same container, regardless of the parent's `display` mode.
 
 ```html
 <!-- A fixed width -->
