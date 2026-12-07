@@ -92,4 +92,4 @@ jobs:
         with:
           issue-number: ${{ github.event.issue.number }}
           token: ${{ steps.get-token.outputs.token }}
-          body: The snapshot release could not start, please see the [logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) or take a look at the [Workflow Tooling wiki page](https://github.com/justeattakeaway/pie/wiki/Workflow-Tooling#snapshot-releases) to make sure your PR meets the requirements.
+          body: The snapshot release could not start, please see the [logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) or take a look at the [CI Tooling docs](https://webc.pie.design/?path=/docs/contribution-ci-tooling--docs#snapshot-releases) to make sure your PR meets the requirements.

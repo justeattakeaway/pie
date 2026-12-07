@@ -1,5 +1,7 @@
 /* eslint-disable camelcase */
 
+const CI_TOOLING_DOCS_URL = 'https://webc.pie.design/?path=/docs/contribution-ci-tooling--docs';
+
 const NO_CHANGES_MESSAGE = 'No changed packages found! Please make sure you have added a changeset entry for the packages you would like to snapshot.';
 
 /**
@@ -23,31 +25,23 @@ const createSnapshotComment = (actor, newTags) => {
 };
 
 /**
- * Creates a note that lists the packages a snapshot left out because they are not on npm yet
- * @param {Array<string>} skippedPackages - The names of the packages that were not published
- * @returns {string} The note, or an empty string if no packages were left out
- */
-const createSkippedPackagesNote = (skippedPackages) => {
-    if (skippedPackages.length === 0) {
-        return '';
-    }
-
-    const packageList = skippedPackages.map((name) => `> - \`${name}\``).join('\n');
-
-    return `> [!WARNING]\n> These packages are not on npm yet, so the snapshot does not include them:\n${packageList}\n>\n> Ask a member of the PIE team to publish the first version of each package, then request the snapshot again.`;
-};
-
-/**
- * Creates the pull request comment that reports a snapshot release
- * @param {string} actor - The GitHub user who requested the snapshot
- * @param {Array<string>} newTags - The published snapshots, as `name@version`
- * @param {Array<string>} skippedPackages - The names of the packages that were not published
+ * Creates the comment for a snapshot release that failed
+ * @param {string} logsUrl - The URL of the workflow run
  * @returns {string} The comment body
  */
-const createReportComment = (actor, newTags, skippedPackages) => [
-    newTags.length > 0 ? createSnapshotComment(actor, newTags) : NO_CHANGES_MESSAGE,
-    createSkippedPackagesNote(skippedPackages),
-].filter(Boolean).join('\n\n');
+const createFailureComment = (logsUrl) => `The build failed, please see the [logs](${logsUrl}) or take a look at the [CI Tooling docs](${CI_TOOLING_DOCS_URL}#snapshot-releases) to make sure your PR meets the requirements.`;
+
+/**
+ * Creates the comment for a snapshot release that stopped because some packages are not on npm yet
+ * @param {Array<string>} missingPackages - The names of the packages that are not on npm
+ * @returns {string} The comment body
+ */
+const createMissingPackagesComment = (missingPackages) => {
+    const packageList = missingPackages.map((name) => `- \`${name}\``).join('\n');
+    const subject = missingPackages.length > 1 ? 'these packages are' : 'this package is';
+
+    return `The snapshot was not published, because ${subject} not on npm yet:\n${packageList}\n\nSee [A package is not on npm yet](${CI_TOOLING_DOCS_URL}#a-package-is-not-on-npm-yet) for why this happens and what to do.`;
+};
 
 /**
  * Handles an error by creating a comment on the pull request
@@ -69,6 +63,8 @@ const handleError = async (github, context, issueNumber, message, error) => {
 
 module.exports = {
     NO_CHANGES_MESSAGE,
-    createReportComment,
+    createFailureComment,
+    createMissingPackagesComment,
+    createSnapshotComment,
     handleError,
 };

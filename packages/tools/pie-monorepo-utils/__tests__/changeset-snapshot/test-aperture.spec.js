@@ -57,9 +57,6 @@ describe('test-aperture workflow', () => {
         });
 
         test('should be identical to the comment /snapit posts for the same published packages', async () => {
-            // Arrange
-            snapshot.skippedPackages = ['@justeattakeaway/pie-new-component'];
-
             // Act: report the same snapshot with both commands
             await workflow({ github, context }, snapshot);
             const [apertureBody] = commentBodies();
@@ -133,19 +130,6 @@ describe('test-aperture workflow', () => {
             // Assert
             await expect(run).rejects.toThrow('No changed packages found');
             expect(commentBodies()).toEqual([expect.stringContaining('No changed packages found')]);
-            expect(github.rest.repos.createDispatchEvent).not.toHaveBeenCalled();
-        });
-
-        test('should list the packages that are not on npm yet, then fail the run, when nothing was published', async () => {
-            // Arrange
-            snapshot.skippedPackages = ['@justeattakeaway/pie-new-component'];
-
-            // Act
-            const run = workflow({ github, context }, snapshot);
-
-            // Assert
-            await expect(run).rejects.toThrow('No changed packages found');
-            expect(commentBodies()).toEqual([expect.stringContaining('`@justeattakeaway/pie-new-component`')]);
             expect(github.rest.repos.createDispatchEvent).not.toHaveBeenCalled();
         });
 

@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-const { createReportComment } = require('./utils');
+const { NO_CHANGES_MESSAGE, createSnapshotComment } = require('./utils');
 
 /**
  * Reports a `/snapit` snapshot release on its pull request
@@ -8,15 +8,12 @@ const { createReportComment } = require('./utils');
  * @param {number} snapshot.prNumber - The pull request number
  * @param {string} snapshot.actor - The GitHub user who requested the snapshot
  * @param {Array<string>} snapshot.newTags - The published snapshots, as `name@version`
- * @param {Array<string>} [snapshot.skippedPackages] - The packages left out because they are not on npm yet
  */
-module.exports = async ({ github, context }, {
-    prNumber, actor, newTags, skippedPackages = [],
-}) => {
+module.exports = async ({ github, context }, { prNumber, actor, newTags }) => {
     await github.rest.issues.createComment({
         issue_number: prNumber,
         owner: context.repo.owner,
         repo: context.repo.repo,
-        body: createReportComment(actor, newTags, skippedPackages),
+        body: newTags.length > 0 ? createSnapshotComment(actor, newTags) : NO_CHANGES_MESSAGE,
     });
 };

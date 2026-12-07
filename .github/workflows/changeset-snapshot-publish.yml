@@ -65,7 +65,7 @@ jobs:
       pull-requests: read
     outputs:
       count: ${{ steps.pack.outputs.count }}
-      skipped: ${{ steps.pack.outputs.skipped }}
+      missing: ${{ steps.snapshot.outputs.missing }}
       head_ref: ${{ steps.request.outputs.head_ref }}
     steps:
       - name: Check the request
@@ -146,12 +146,11 @@ jobs:
       - name: Version the snapshot
         run: yarn changeset:snapshot
 
-      - name: Pack the snapshot packages
-        id: pack
+      - name: Find the snapshot packages
+        id: snapshot
         run: |
-          mkdir -p "$RUNNER_TEMP/npm"
-          count=0
-          skipped='[]'
+          missing='[]'
+          : > "$RUNNER_TEMP/snapshot-packages.txt"
 
           while IFS= read -r location; do
             name=$(jq -r .name "$location/package.json")
@@ -159,21 +158,38 @@ jobs:
             [[ "$version" == *-snapshot-release-* ]] || continue
 
             if ! view=$(npm view "$name" name 2>&1); then
-              if grep -q E404 <<< "$view"; then
-                echo "::warning::$name is not on npm yet, so the snapshot does not include it."
-                skipped=$(jq -c --arg name "$name" '. + [$name]' <<< "$skipped")
-                continue
+              if ! grep -q E404 <<< "$view"; then
+                echo "$view"
+                exit 1
               fi
-              echo "$view"
-              exit 1
+              missing=$(jq -c --arg name "$name" '. + [$name]' <<< "$missing")
             fi
 
-            (cd "$location" && npm run --if-present prepublishOnly && npm pack --pack-destination "$RUNNER_TEMP/npm")
-            count=$((count + 1))
+            echo "$location" >> "$RUNNER_TEMP/snapshot-packages.txt"
           done < <(yarn workspaces list --no-private --json | jq -r .location)
 
+          echo "missing=$missing" >> "$GITHUB_OUTPUT"
+
+      - name: Stop if a package is not on npm
+        if: steps.snapshot.outputs.missing != '[]'
+        env:
+          MISSING: ${{ steps.snapshot.outputs.missing }}
+        run: |
+          jq -r '.[] | "::error::\(.) is not on npm yet, so the snapshot cannot be published."' <<< "$MISSING"
+          exit 1
+
+      - name: Pack the snapshot packages
+        id: pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm"
+          count=0
+
+          while IFS= read -r location; do
+            (cd "$location" && npm run --if-present prepublishOnly && npm pack --pack-destination "$RUNNER_TEMP/npm")
+            count=$((count + 1))
+          done < "$RUNNER_TEMP/snapshot-packages.txt"
+
           echo "count=$count" >> "$GITHUB_OUTPUT"
-          echo "skipped=$skipped" >> "$GITHUB_OUTPUT"
 
       - name: Upload the packed packages
         if: steps.pack.outputs.count != '0'
@@ -254,20 +270,23 @@ jobs:
           TRIGGERED_BY: ${{ inputs.triggered_by }}
           BRANCH: ${{ needs.build.outputs.head_ref }}
           PUBLISHED: ${{ needs.publish.outputs.packages }}
-          SKIPPED: ${{ needs.build.outputs.skipped }}
+          MISSING: ${{ needs.build.outputs.missing }}
         with:
           github-token: ${{ steps.get-token.outputs.token }}
           script: |
+            const scriptsPath = './packages/tools/pie-monorepo-utils/changeset-snapshot';
+            const { createFailureComment, createMissingPackagesComment } = require(`${scriptsPath}/utils.js`);
             const prNumber = Number(process.env.PR_NUMBER);
 
             if (process.env.BUILD_RESULT !== 'success' || !['success', 'skipped'].includes(process.env.PUBLISH_RESULT)) {
               const logs = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+              const missingPackages = JSON.parse(process.env.MISSING || '[]');
 
               await github.rest.issues.createComment({
                 issue_number: prNumber,
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                body: `The build failed, please see the [logs](${logs}) or take a look at the [Workflow Tooling wiki page](https://github.com/justeattakeaway/pie/wiki/Workflow-Tooling#snapshot-releases) to make sure your PR meets the requirements.`,
+                body: missingPackages.length > 0 ? createMissingPackagesComment(missingPackages) : createFailureComment(logs),
               });
 
               core.setFailed('The snapshot release failed.');
@@ -275,8 +294,8 @@ jobs:
             }
 
             const scripts = {
-              snapit: './packages/tools/pie-monorepo-utils/changeset-snapshot/snapit.js',
-              'test-aperture': './packages/tools/pie-monorepo-utils/changeset-snapshot/test-aperture.js',
+              snapit: `${scriptsPath}/snapit.js`,
+              'test-aperture': `${scriptsPath}/test-aperture.js`,
             };
             const report = require(scripts[process.env.COMMAND]);
 
@@ -285,5 +304,4 @@ jobs:
               actor: process.env.TRIGGERED_BY,
               branch: process.env.BRANCH,
               newTags: JSON.parse(process.env.PUBLISHED || '[]'),
-              skippedPackages: JSON.parse(process.env.SKIPPED || '[]'),
             });

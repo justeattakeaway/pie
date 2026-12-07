@@ -1,5 +1,5 @@
 /* eslint-disable camelcase */
-const { NO_CHANGES_MESSAGE, createReportComment, handleError } = require('./utils');
+const { NO_CHANGES_MESSAGE, createSnapshotComment, handleError } = require('./utils');
 
 /**
  * Reports a `/test-aperture` snapshot release on its pull request, then starts the PIE Aperture tests
@@ -9,21 +9,22 @@ const { NO_CHANGES_MESSAGE, createReportComment, handleError } = require('./util
  * @param {string} snapshot.actor - The GitHub user who requested the snapshot
  * @param {string} snapshot.branch - The pull request branch
  * @param {Array<string>} snapshot.newTags - The published snapshots, as `name@version`
- * @param {Array<string>} [snapshot.skippedPackages] - The packages left out because they are not on npm yet
  */
 module.exports = async ({ github, context }, {
-    prNumber, actor, branch, newTags, skippedPackages = [],
+    prNumber, actor, branch, newTags,
 }) => {
+    if (newTags.length === 0) {
+        const error = new Error(NO_CHANGES_MESSAGE);
+        await handleError(github, context, prNumber, 'An unexpected error occurred during the snapshot release process', error);
+        throw error;
+    }
+
     await github.rest.issues.createComment({
         issue_number: prNumber,
         owner: context.repo.owner,
         repo: context.repo.repo,
-        body: createReportComment(actor, newTags, skippedPackages),
+        body: createSnapshotComment(actor, newTags),
     });
-
-    if (newTags.length === 0) {
-        throw new Error(NO_CHANGES_MESSAGE);
-    }
 
     const [snapshotVersion] = newTags[0].match(/\d{14}$/);
     // Strip the version suffix rather than rebuilding the name, so the

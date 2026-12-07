@@ -114,32 +114,4 @@ describe('snapit workflow', () => {
             expect(commentBody()).toMatchSnapshot();
         });
     });
-
-    describe('if a package is not on npm yet', () => {
-        test('should list it after the published snapshots', async () => {
-            // Arrange
-            snapshot.newTags = ['@justeattakeaway/pie-button@0.0.0-snapshot-release-20231220110000'];
-            snapshot.skippedPackages = ['@justeattakeaway/pie-new-component'];
-
-            // Act
-            await workflow({ context, github }, snapshot);
-
-            // Assert
-            const [published, note] = commentBody().split('\n\n> [!WARNING]\n');
-            expect(published).toContain('yarn up @justeattakeaway/pie-button@0.0.0-snapshot-release-20231220110000');
-            expect(note).toContain('> These packages are not on npm yet, so the snapshot does not include them:\n> - `@justeattakeaway/pie-new-component`');
-            expect(note).toContain('Ask a member of the PIE team to publish the first version of each package');
-        });
-
-        test('should list it after the "No changed packages found!" message if nothing was published', async () => {
-            // Arrange
-            snapshot.skippedPackages = ['@justeattakeaway/pie-new-component'];
-
-            // Act
-            await workflow({ context, github }, snapshot);
-
-            // Assert
-            expect(commentBody()).toMatch(/^No changed packages found![\s\S]*> \[!WARNING\][\s\S]*`@justeattakeaway\/pie-new-component`/);
-        });
-    });
 });
