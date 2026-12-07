@@ -1,5 +1,21 @@
 # @justeattakeaway/pie-webc
 
+## 1.1.7
+
+### Patch Changes
+
+- Updated dependencies [[`31ebe71`](https://github.com/justeattakeaway/pie/commit/31ebe715f3e5971b13cbf7cffb7aa7c2d42364c1), [`4c22768`](https://github.com/justeattakeaway/pie/commit/4c227686bffb2552dec251c5c055680891535153)]:
+  - @justeattakeaway/pie-button@1.16.3
+  - @justeattakeaway/pie-dropdown@0.1.4
+  - @justeattakeaway/pie-switch@2.7.13
+  - @justeattakeaway/pie-text-input@0.31.4
+  - @justeattakeaway/pie-avatar@0.10.0
+  - @justeattakeaway/pie-cookie-banner@1.12.6
+  - @justeattakeaway/pie-modal@1.27.21
+  - @justeattakeaway/pie-pagination@0.3.1
+  - @justeattakeaway/pie-toast@1.2.12
+  - @justeattakeaway/pie-toast-provider@1.3.9
+
 ## 1.1.6
 
 ### Patch Changes
