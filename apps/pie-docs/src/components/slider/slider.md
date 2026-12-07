@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Slider'
     parent: Components
-    order: 45
+    order: 47
     url: /components/slider/
 permalink: false
 ---

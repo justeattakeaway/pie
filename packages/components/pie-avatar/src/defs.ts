@@ -1,6 +1,7 @@
 import { type ComponentDefaultProps } from '@justeattakeaway/pie-webc-core';
 
 export const tags = ['a', 'button', 'div'] as const;
+export const sizes = ['xxsmall', 'xsmall', 'small', 'medium', 'large'] as const;
 
 type AriaProps = {
     /**
@@ -29,11 +30,22 @@ export interface AvatarProps {
      */
     src?: string;
 
+    /**
+     * When true, always renders the user icon, even if label and src are provided.
+     */
+    isIcon?: boolean;
+
+    /**
+    * The size of the component.
+    */
+    size?: typeof sizes[number];
 }
 
 export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria'>>;
 export const defaultProps: DefaultProps = {
     tag: 'div',
+    isIcon: false,
+    size: 'xsmall',
 };
 
 export type Initials = {

@@ -1,7 +1,12 @@
 {
   "name": "@justeattakeaway/pie-tooltip",
   "description": "PIE Design System Tooltip built using Web Components",
-  "version": "0.8.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/components/pie-tooltip"
+  },
+  "version": "0.8.4",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -35,14 +40,14 @@
   "author": "Just Eat Takeaway.com - Design System Team",
   "license": "Apache-2.0",
   "devDependencies": {
-    "@justeattakeaway/pie-components-config": "0.21.6",
+    "@justeattakeaway/pie-components-config": "0.21.7",
     "@justeattakeaway/pie-css": "1.9.3",
     "@justeattakeaway/pie-monorepo-utils": "0.9.14"
   },
   "dependencies": {
-    "@justeattakeaway/pie-icon-button": "2.8.5",
-    "@justeattakeaway/pie-icons-webc": "1.32.0",
-    "@justeattakeaway/pie-webc-core": "22.1.0"
+    "@justeattakeaway/pie-icon-button": "2.8.6",
+    "@justeattakeaway/pie-icons-webc": "1.32.1",
+    "@justeattakeaway/pie-webc-core": "22.1.1"
   },
   "customElements": "custom-elements.json",
   "sideEffects": [

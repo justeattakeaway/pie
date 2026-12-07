@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { sizes } from '../../src/defs.ts';
 
 declare global {
     interface Window {
@@ -155,6 +156,47 @@ test.describe('PieAvatar - Component tests', () => {
             await expect(avatarComponentIcon).toBeVisible();
             await expect(avatarComponentImg).toHaveCount(0);
         });
+    });
+});
+
+test.describe('PieAvatar - isIcon', () => {
+    test('should render the user icon when isIcon is true, even when a label is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ isIcon: true });
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+
+        // Act
+        await page.evaluate(async () => {
+            const avatar = document.querySelector('pie-avatar');
+            avatar?.setAttribute('label', 'Alice Johnson');
+            await avatar?.updateComplete;
+        });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
+    });
+
+    test('should render the user icon when isIcon is true, even when src is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-static-image');
+        await avatarPage.load({ isIcon: true });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-image')).toHaveCount(0);
+    });
+
+    test('should render the user icon when both label and src are provided and isIcon is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-icon');
+        await avatarPage.load();
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-image')).toHaveCount(0);
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
     });
 });
 
@@ -331,6 +373,46 @@ test.describe('PieAvatar - aria label', () => {
 
         // Assert
         await expect(page.getByTestId('pie-avatar-button')).not.toHaveAttribute('aria-label');
+    });
+});
+
+test.describe('PieAvatar - Size', () => {
+    sizes.forEach((size) => {
+        test(`should apply the ${size} size class when size is ${size}`, async ({ page }) => {
+            // Arrange
+            const avatarPage = new BasePage(page, 'avatar--default');
+            await avatarPage.load({ size });
+
+            // Act
+            const avatarComponent = page.getByTestId('pie-avatar-div');
+
+            // Assert
+            await expect(avatarComponent).toHaveClass(new RegExp(`c-avatar--${size}`));
+        });
+    });
+
+    test('should apply the default xsmall size class when no size is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--xsmall/);
+    });
+
+    test('should fall back to the default size when an invalid size is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ size: 'invalid' });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--xsmall/);
     });
 });
 

@@ -9,9 +9,10 @@ import '@justeattakeaway/pie-icons-webc/dist/IconUser.js';
 
 import { property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { classMap } from 'lit/directives/class-map.js';
 import styles from './avatar.scss?inline';
 import {
-    type AvatarProps, defaultProps, tags, type Initials,
+    type AvatarProps, defaultProps, tags, sizes, type Initials,
 } from './defs';
 
 // Valid values available to consumers
@@ -33,10 +34,17 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     public tag = defaultProps.tag;
 
     @property({ type: String })
+    @validPropertyValues(componentSelector, sizes, defaultProps.size)
+    public size = defaultProps.size;
+
+    @property({ type: String })
     public label: AvatarProps['label'];
 
     @property({ type: String })
     public src: AvatarProps['src'];
+
+    @property({ type: Boolean })
+    public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -93,7 +101,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private renderIcon (): TemplateResult {
-        return html`<icon-user size="s" aria-hidden="true" data-test-id="pie-avatar-icon"></icon-user>`;
+        return html`<icon-user aria-hidden="true" data-test-id="pie-avatar-icon"></icon-user>`;
     }
 
     /**
@@ -153,6 +161,10 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private get avatarContent (): TemplateResult {
+        if (this.isIcon) {
+            return this.renderIcon();
+        }
+
         if (this.src) {
             if (this._hasImageError) {
                 return this.renderIcon();
@@ -178,16 +190,22 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      */
     private renderAvatarWrapper (content: TemplateResult): TemplateResult {
         const { tag, aria } = this;
+        const classes = {
+            'c-avatar': true,
+            [`c-avatar--${this.size}`]: true,
+            'c-avatar--button': tag === 'button',
+            'c-avatar--anchor': tag === 'a',
+        };
 
         if (tag === 'button') {
-            return html`<button data-test-id="pie-avatar-button" class="c-avatar c-avatar--button" aria-label="${ifDefined(aria?.label)}">${content}</button>`;
+            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}">${content}</button>`;
         }
 
         if (tag === 'a') {
-            return html`<a data-test-id="pie-avatar-anchor" class="c-avatar">${content}</a>`;
+            return html`<a data-test-id="pie-avatar-anchor" class="${classMap(classes)}">${content}</a>`;
         }
 
-        return html`<div class="c-avatar" data-test-id="pie-avatar-div" ?aria-hidden="${this.src}">${content}</div>`;
+        return html`<div class="${classMap(classes)}" data-test-id="pie-avatar-div" ?aria-hidden="${this.src}">${content}</div>`;
     }
 
     render () {

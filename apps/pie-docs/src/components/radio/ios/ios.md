@@ -69,6 +69,16 @@ alt: "Label modifier of the radio button component.",
 width: "30px"
 } %}
 
+### Secondary text
+
+Use when additional information is needed to clarify information for the user.
+
+{% contentPageImage {
+src:"../../../assets/img/components/radio/ios/modifiers-secondary-text.svg",
+alt: "A radio button with secondary text.",
+width: "150px"
+} %}
+
 ---
 
 ## Alignment
@@ -96,8 +106,9 @@ If there is a Radio Button grouping, they can be laid out vertically or horizont
 
 ## Content
 
-### Radio Button labels
+### Label
 
+- Use sentense case.
 - Always use clear and concise labels for Radio Buttons.
 - Be explicit about the results that will follow if the Radio Button is selected.
 
@@ -105,12 +116,12 @@ If there is a Radio Button grouping, they can be laid out vertically or horizont
 
 ## Overflow
 
-- If you are tight on space, consider rewording the label.
-- Long labels may wrap to a second line, and this is preferable to truncation. Text should wrap beneath the Radio Button so the control and label are top aligned.
+- If you are tight on space, consider rewording the label and secondary text.
+- Long label and secondary text may wrap to a second line, and this is preferable to truncation. Text should wrap beneath the Radio Button so the control and label are top aligned.
 
 {% contentPageImage {
 src:"../../../assets/img/components/radio/ios/overflow.svg",
-alt: "Radio button component with overflowing label text.",
+alt: "Radio button component with overflowing label and secondary text.",
 width: "300px"
 } %}
 

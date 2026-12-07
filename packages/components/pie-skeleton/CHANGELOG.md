@@ -1,5 +1,28 @@
 # @justeattakeaway/pie-skeleton
 
+## 0.3.3
+
+### Patch Changes
+
+- [Added] - Added the `repository` field to `package.json`, so npm links to the source code. ([#3370](https://github.com/justeattakeaway/pie/pull/3370)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+
+## 0.3.2
+
+### Patch Changes
+
+- [Fixed] - Apply the `width` declaratively on the inner element and make the host fill via CSS. This fixes the flash where a skeleton rendered at full width before snapping to its `width` when mounted. ([#3368](https://github.com/justeattakeaway/pie/pull/3368)) by [@fernandofranca](https://github.com/fernandofranca)
+
+  [Changed] - Reflect the `variant` prop to the host so `circle` and `star` can be sized to their shape in CSS
+
+## 0.3.1
+
+### Patch Changes
+
+- [Fixed] - Apply the `width` to the host element, so a percentage width always resolves against the skeleton's container, including flex containers that doesn't stretch its items (e.g. `align-items: flex-start`) ([#3361](https://github.com/justeattakeaway/pie/pull/3361)) by [@fernandofranca](https://github.com/fernandofranca)
+
 ## 0.3.0
 
 ### Minor Changes

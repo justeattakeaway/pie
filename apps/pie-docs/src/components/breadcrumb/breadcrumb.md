@@ -3,7 +3,7 @@ eleventyNavigation:
     key: 'Breadcrumb'
     parent: Components
     url: /components/breadcrumb/
-    order: 9
+    order: 7
 permalink: false
 ---
 

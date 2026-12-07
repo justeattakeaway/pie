@@ -1,5 +1,53 @@
 # Changelog
 
+## 5.27.0
+
+### Minor Changes
+
+- [Added] - New 'Navigation - Vertical' and 'Navigation - Vertical app bar' component pages with iOS guidance for iPhone Duo. ([#3331](https://github.com/justeattakeaway/pie/pull/3331)) by [@talitha-ferreira-01](https://github.com/talitha-ferreira-01)
+
+  [Added] - New iOS regular tab on the Navigation - App bar page for the regular-width app bar used on iPhone Duo.
+  [Changed] - Grouped the App bar, Bottom navigation, Vertical app bar and Vertical navigation pages under a new 'Navigation' dropdown, and changed their URLs to /components/navigation/app-bar/, /components/navigation/bottom-navigation/, /components/navigation/vertical-app-bar/ and /components/navigation/vertical-navigation/ so all navigation components are found more easily.
+  [Changed] - Updated the 'Navigation - Bottom Navigation' iOS page with new variants for iOS 27, including new section for sizing and scroll behaviour.
+  [Changed] - Grouped all navigation docs into the new 'navigation' dropdown. Reordered the doc pages alphabetically in the navigation as the name of the pages has changed.
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-webc@1.1.6
+
+## 5.26.0
+
+### Minor Changes
+
+- [Added] - Secondary text content in Radio and Checkbox pages ([#3360](https://github.com/justeattakeaway/pie/pull/3360)) by [@tingting-lau](https://github.com/tingting-lau)
+
+### Patch Changes
+
+- [Added] - New Dropdown Search component section with Overview and Web pages ([#3350](https://github.com/justeattakeaway/pie/pull/3350)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - `start` option to the `list` shortcode for ordered lists
+  [Changed] - Migrated Dropdown Web page content and imagery to the updated design documentation
+
+- [Fixed] - Resolve llms.txt navigation labels for two-page component structures (e.g. Dropdown / Dropdown Search) ([#3350](https://github.com/justeattakeaway/pie/pull/3350)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.5
+
+## 5.25.0
+
+### Minor Changes
+
+- [Added] - New tooltip icon page ([#3351](https://github.com/justeattakeaway/pie/pull/3351)) by [@tingting-lau](https://github.com/tingting-lau)
+
+  [Added] - New tooltip and tooltip - icon content on web and motion
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.4
+
 ## 5.24.1
 
 ### Patch Changes

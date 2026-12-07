@@ -1,7 +1,12 @@
 {
   "name": "@justeattakeaway/pie-webc-testing",
-  "version": "0.13.6",
+  "version": "0.13.7",
   "description": "PIE design system helpers and utilities for testing our web components",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/components/pie-webc-testing"
+  },
   "type": "module",
   "main": "index.ts",
   "files": [

@@ -2,9 +2,9 @@ import { html } from 'lit';
 import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/avatar';
-import { type AvatarProps, tags } from '@justeattakeaway/pie-webc/components/avatar';
+import { type AvatarProps, tags, sizes } from '@justeattakeaway/pie-webc/components/avatar';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { createStory, type TemplateFunction } from '../../utilities';
+import { createStory, createVariantStory, type TemplateFunction } from '../../utilities';
 
 type AvatarStoryMeta = Meta<AvatarProps>;
 type OptionalAvatarProps = Partial<AvatarProps>; // giving us a type that can have any of the props in the AvatarProps but can miss any of them (allows us to get {})
@@ -30,18 +30,29 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'Used to load an image to display inside the Avatar',
             control: 'text',
         },
+        size: {
+            description: 'The size of the avatar.',
+            control: 'select',
+            options: sizes,
+        },
+        isIcon: {
+            description: 'Sets the default icon when true, even if `label` and `src` are provided.',
+            control: 'boolean',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria,
+    label, tag, src, aria, isIcon, size,
 }: AvatarProps) => html`
     <pie-avatar
+    ?isIcon="${isIcon}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
+    size="${ifDefined(size)}"
     .aria="${aria}">
     </pie-avatar>
 `;
@@ -72,3 +83,19 @@ export const WithButtonAsIcon = createStory<OptionalAvatarProps>(Template, {
     tag: 'button',
     aria: { label: 'Accessible button' },
 })();
+
+export const WithIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    label: 'Alice Johnson',
+    src: './static/images/pie-avatar--static-image.jpg',
+    isIcon: true,
+})();
+
+const sizePropOptions = {
+    size: [...sizes],
+};
+
+export const SizeVariations = createVariantStory<AvatarProps>(
+    ({ size }) => html`<pie-avatar size="${ifDefined(size)}" label="Alice Johnson"></pie-avatar>`,
+    sizePropOptions,
+);

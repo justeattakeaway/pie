@@ -14,7 +14,16 @@ import { createStory, type TemplateFunction } from '../utilities';
 
 type PaginationStoryMeta = Meta<PaginationProps>;
 
-const defaultArgs: PaginationProps = { ...defaultProps, totalPages: 10 };
+const defaultArgs: PaginationProps = {
+    ...defaultProps,
+    totalPages: 10,
+    aria: {
+        label: 'Pagination',
+        previousPage: 'Previous page',
+        nextPage: 'Next page',
+        page: 'Page {page}',
+    },
+};
 
 const paginationStoryMeta: PaginationStoryMeta = {
     title: 'Components/Pagination',
@@ -42,7 +51,7 @@ const paginationStoryMeta: PaginationStoryMeta = {
             },
         },
         aria: {
-            description: 'The ARIA attributes for the pagination landmark. Offers a `label` used for the `aria-label` of the wrapping `<nav>` element.',
+            description: 'The ARIA attributes for the pagination. Offers `label` for the wrapping `<nav>` landmark, `previousPage` and `nextPage` for the icon buttons (both required, as the buttons have no visible text), and `page` for the page-number buttons (supports a `{page}` placeholder).',
             control: 'object',
         },
     },

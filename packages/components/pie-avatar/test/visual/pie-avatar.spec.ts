@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import percySnapshot from '@percy/playwright';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { percyWidths } from '@justeattakeaway/pie-webc-testing/src/percy/breakpoints.ts';
 import { avatar } from '../helpers/selectors';
 
 test.describe('PieAvatar - Visual tests`', () => {
@@ -54,6 +55,26 @@ test.describe('PieAvatar - Visual tests`', () => {
         await expect.soft(avatarComponent).toBeVisible();
         await expect.soft(avatarButton).toBeVisible();
         await percySnapshot(page, 'PieAvatar - Button With Image Test');
+    });
+
+    test('should display the PieAvatar user icon when isIcon is true', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-icon');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarIcon = page.getByTestId(avatar.selectors.icon.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarIcon).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - isIcon Test');
+    });
+
+    test('should render all size variations', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--size-variations');
+        await avatarPage.load();
+
+        // Assert
+        await percySnapshot(page, 'PieAvatar - Size variations', percyWidths);
     });
 });
 

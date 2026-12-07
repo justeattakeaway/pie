@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.2
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-spinner@1.5.13
+
 ## 1.16.1
 
 ### Patch Changes
