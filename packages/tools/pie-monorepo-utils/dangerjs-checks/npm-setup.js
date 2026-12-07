@@ -4,7 +4,7 @@ import findMonorepoRoot from '../utils/find-monorepo-root.js';
 
 /**
  * npm setup: the manual steps that let CI publish a new package with npm trusted publishing.
- * Step 1 happens before the PR that adds the package is merged, step 2 before its first release.
+ * Step 1 happens before the PR that adds the package is merged, step 2 before the first Version Packages PR that includes it is merged.
  */
 export const NPM_SETUP_DOCS_URL = 'https://webc.pie.design/?path=/docs/contribution-overview--docs#npm-setup';
 

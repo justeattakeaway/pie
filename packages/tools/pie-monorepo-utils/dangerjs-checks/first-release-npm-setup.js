@@ -85,7 +85,7 @@ export default async function firstReleaseNpmSetup ({ danger, fail, pr }) {
     const labelledAt = await findLabelledAt(api, repository, pr);
 
     if (labelledAt === undefined) {
-        fail(`📦 This release is the first release of:\n${packageList}\n\n` +
+        fail(`📦 This is the first Version Packages PR for:\n${packageList}\n\n` +
             `Before you merge, do step 2 of the [npm setup](${NPM_SETUP_DOCS_URL}): add the \`ci.yml\` trusted publisher, then add the \`${TRUSTED_PUBLISHER_LABEL}\` label. ` +
             'Merge in the next 2 days, because npm removes a new trusted publisher that no publish uses in 2 days.');
         return;

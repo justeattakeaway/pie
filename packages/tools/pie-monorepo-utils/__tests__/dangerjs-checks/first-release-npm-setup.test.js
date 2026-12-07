@@ -122,6 +122,7 @@ describe('first-release-npm-setup check', () => {
         // Assert
         expect(fail).toHaveBeenCalledOnce();
         const [[message]] = fail.mock.calls;
+        expect(message).toContain('This is the first Version Packages PR for:');
         expect(message).toContain('- `@justeattakeaway/pie-new` (added by `component-author`)');
         expect(message).not.toContain('pie-button');
         expect(message).toContain('do step 2 of the [npm setup](https://webc.pie.design/?path=/docs/contribution-overview--docs#npm-setup)');
