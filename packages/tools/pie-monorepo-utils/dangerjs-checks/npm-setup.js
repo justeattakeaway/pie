@@ -39,7 +39,7 @@ export function readPublicPackages (files) {
  * @returns {Promise<Array<string>>} The versions, or an empty array if the package is not on npm
  */
 export async function fetchPublishedVersions (packageName) {
-    const response = await fetch(`https://registry.npmjs.org/${packageName.replace('/', '%2F')}`, {
+    const response = await fetch(`https://registry.npmjs.org/${packageName.replaceAll('/', '%2F')}`, {
         headers: { Accept: 'application/vnd.npm.install-v1+json' },
     });
 
