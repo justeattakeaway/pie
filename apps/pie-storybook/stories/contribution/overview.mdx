@@ -94,6 +94,38 @@ for example `PERCY_TOKEN_PIE_LINK`. This should be added for both **Actions** _a
 
 9. Add this token locally using the same naming format. Where you add your environment variables will differ depending on your machine. On Mac, it could be in `~/.zshrc`, for example.
 
+### npm setup
+
+CI publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers), so it can only publish a package that is already on npm. For each new package, do these steps with the fozzie-bot npm account. To get access, see the npm publishing runbook in Confluence. Danger checks both steps.
+
+npm removes a new trusted publisher if no publish uses it in 2 days, so do each step just before the publish that follows it.
+
+**1. Before you merge the PR that adds the package**
+
+On your branch, up to date with `main`:
+
+```bash
+yarn build
+npm login
+yarn changeset:publish
+npm trust github @justeattakeaway/pie-<name> --repo justeattakeaway/pie --file changeset-snapshot-publish.yml --env npm-publish --allow-publish --yes
+npm logout
+```
+
+Then comment `/snapit` on the PR in the next 2 days.
+
+**2. Before you merge the Version Packages PR that first releases the package**
+
+Danger assigns you to the Version Packages PR.
+
+```bash
+npm login
+npm trust github @justeattakeaway/pie-<name> --repo justeattakeaway/pie --file ci.yml --env npm-publish --allow-publish --yes
+npm logout
+```
+
+Add the `npm-trusted-publisher-added` label to the Version Packages PR, then merge it in the next 2 days.
+
 ## 5. Develop the component
 
 ### Start storybook
