@@ -238,69 +238,76 @@ ButtonHeightParity.parameters = {
     controls: { disable: true },
 };
 
-// A column flex container that does not stretch its items (`align-items: flex-start`). A percentage
-// width set on the host must still resolve against the container, while `circle` and `star` (which
-// are sized by their shape) must keep sizing to it rather than filling the container.
-// Used by the browser tests to check the sizing behaviour inside flex containers.
-const FlexSizingTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
-    <div style="display: flex; flex-direction: column; align-items: flex-start; inline-size: 500px;" data-flex-container>
-        <pie-skeleton data-flex-case="box-full" variant="box" height="20px" style="width: 100%;"></pie-skeleton>
-        <pie-skeleton data-flex-case="box-half" variant="box" height="20px" style="width: 50%;"></pie-skeleton>
-        <pie-skeleton data-flex-case="text-half" variant="text" style="width: 50%;"></pie-skeleton>
-        <pie-skeleton data-flex-case="pill-half" variant="pill" style="width: 50%;"></pie-skeleton>
-        <pie-skeleton data-flex-case="circle" variant="circle" height="40px"></pie-skeleton>
-        <pie-skeleton data-flex-case="star" variant="star" height="spacing-e" stars="3"></pie-skeleton>
+// The display modes a skeleton can sit in. Each is its own story (below) so a regression in one
+// mode is isolated. `align-items: flex-start` is the case that previously collapsed a percentage
+// width, because the flex item shrink-wrapped instead of resolving against the container.
+const displayModes = {
+    block: 'display: block;',
+    'flex-row': 'display: flex; flex-direction: row; gap: 16px;',
+    'flex-row-start': 'display: flex; flex-direction: row; align-items: flex-start; gap: 16px;',
+    'flex-column': 'display: flex; flex-direction: column; gap: 16px;',
+    'flex-column-start': 'display: flex; flex-direction: column; align-items: flex-start; gap: 16px;',
+    grid: 'display: grid; gap: 16px;',
+} as const;
+
+type DisplayMode = keyof typeof displayModes;
+
+// Each variant sits in its own container using the display mode, so a fixed-width instance and a
+// 50% instance can be compared in parallel without two 50% instances competing for the same row.
+const displayModeTemplate = (mode: DisplayMode): TemplateFunction<SkeletonStoryArgs> => () => html`
+    <div style="display: grid; gap: 24px; inline-size: 400px;">
+        <div data-mode-container="box" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="box-fixed" variant="box" height="24px" style="width: 80px;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="box-percent" variant="box" height="24px" style="width: 50%;"></pie-skeleton>
+        </div>
+        <div data-mode-container="text" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="text-fixed" variant="text" height="font-body-l" style="width: 120px;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="text-percent" variant="text" height="font-body-l" style="width: 50%;"></pie-skeleton>
+        </div>
+        <div data-mode-container="pill" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="pill-fixed" variant="pill" height="button-medium" style="width: 160px;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="pill-percent" variant="pill" height="button-medium" style="width: 50%;"></pie-skeleton>
+        </div>
+        <div data-mode-container="circle" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="circle" variant="circle" height="24px"></pie-skeleton>
+        </div>
+        <div data-mode-container="star" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="star" variant="star" height="spacing-e" stars="3"></pie-skeleton>
+        </div>
     </div>`;
 
-export const FlexSizing = FlexSizingTemplate.bind({});
-FlexSizing.parameters = {
+export const DisplayModeBlock = displayModeTemplate('block').bind({});
+DisplayModeBlock.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
 
-// A flex row with a gap: a narrow box and a wider text bar sitting next to each other, with a row
-// of plain divs above for comparison. This is the layout that previously collapsed - the box host
-// filled the row (reserving all the space) instead of taking its own width. The browser tests
-// assert the two skeletons keep the same widths as the divs and the 24px gap between them.
-const FlexRowTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
-    <div style="display: grid; gap: 16px; inline-size: 500px;">
-        <div style="display: flex; gap: 24px;" data-flex-row="skeleton">
-            <pie-skeleton data-flex-row-case="box" variant="box" height="24px" style="width: 32px;"></pie-skeleton>
-            <pie-skeleton data-flex-row-case="text" variant="text" height="font-heading-m" style="width: 210px;"></pie-skeleton>
-        </div>
-        <div style="display: flex; gap: 24px;" data-flex-row="div">
-            <div style="inline-size: 32px; block-size: 24px; background-color: #ff8000;"></div>
-            <div style="inline-size: 210px; block-size: 24px; background-color: #ff8000;"></div>
-        </div>
-    </div>`;
-
-export const FlexRow = FlexRowTemplate.bind({});
-FlexRow.parameters = {
+export const DisplayModeFlexRow = displayModeTemplate('flex-row').bind({});
+DisplayModeFlexRow.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
 
-// Every variant laid out in each common display mode, so a sizing regression in any of them is
-// visible in one snapshot. The width is set on the host, which is the element the layout sizes.
-const displayModeShapes = (mode: string) => html`
-    <pie-skeleton data-display-mode-shape="${mode}-box" variant="box" height="24px" style="width: 80px;"></pie-skeleton>
-    <pie-skeleton data-display-mode-shape="${mode}-text" variant="text" height="font-body-l" style="width: 120px;"></pie-skeleton>
-    <pie-skeleton data-display-mode-shape="${mode}-pill" variant="pill" height="button-medium" style="width: 160px;"></pie-skeleton>
-    <pie-skeleton data-display-mode-shape="${mode}-circle" variant="circle" height="24px"></pie-skeleton>
-    <pie-skeleton data-display-mode-shape="${mode}-star" variant="star" height="spacing-e" stars="3"></pie-skeleton>`;
+export const DisplayModeFlexRowStart = displayModeTemplate('flex-row-start').bind({});
+DisplayModeFlexRowStart.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
 
-const DisplayModesTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
-    <div style="display: grid; gap: 24px;">
-        <div data-display-mode="block" style="display: block; inline-size: 600px;">${displayModeShapes('block')}</div>
-        <div data-display-mode="flex-row" style="display: flex; gap: 16px; inline-size: 600px;">${displayModeShapes('flex-row')}</div>
-        <div data-display-mode="flex-row-start" style="display: flex; gap: 16px; align-items: flex-start; inline-size: 600px;">${displayModeShapes('flex-row-start')}</div>
-        <div data-display-mode="flex-column" style="display: flex; flex-direction: column; gap: 16px; inline-size: 600px;">${displayModeShapes('flex-column')}</div>
-        <div data-display-mode="flex-column-start" style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; inline-size: 600px;">${displayModeShapes('flex-column-start')}</div>
-        <div data-display-mode="grid" style="display: grid; gap: 16px; inline-size: 600px;">${displayModeShapes('grid')}</div>
-    </div>`;
+export const DisplayModeFlexColumn = displayModeTemplate('flex-column').bind({});
+DisplayModeFlexColumn.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
 
-export const DisplayModes = DisplayModesTemplate.bind({});
-DisplayModes.parameters = {
+export const DisplayModeFlexColumnStart = displayModeTemplate('flex-column-start').bind({});
+DisplayModeFlexColumnStart.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+export const DisplayModeGrid = displayModeTemplate('grid').bind({});
+DisplayModeGrid.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
