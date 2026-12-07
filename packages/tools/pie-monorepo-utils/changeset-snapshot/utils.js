@@ -1,15 +1,17 @@
 /* eslint-disable camelcase */
 
+const NO_CHANGES_MESSAGE = 'No changed packages found! Please make sure you have added a changeset entry for the packages you would like to snapshot.';
+
 /**
  * Creates a comment for a snapshot release
- * @param {Object} context - The context object
- * @param {Array<string>} newTags - The new tags
+ * @param {string} actor - The GitHub user who requested the snapshot
+ * @param {Array<string>} newTags - The published snapshots, as `name@version`
  * @returns {string} The comment body
  */
-const createSnapshotComment = (context, newTags) => {
+const createSnapshotComment = (actor, newTags) => {
     const multiple = newTags.length > 1;
 
-    let body = `@${context.actor} Your snapshot${multiple ? 's have' : ' has'} been published to npm!\n\nTest the snapshot${multiple ? 's' : ''} by updating your \`package.json\` with the newly-published version${multiple ? 's' : ''}:\n`;
+    let body = `@${actor} Your snapshot${multiple ? 's have' : ' has'} been published to npm!\n\nTest the snapshot${multiple ? 's' : ''} by updating your \`package.json\` with the newly-published version${multiple ? 's' : ''}:\n`;
 
     if (multiple) {
         body += `> [!NOTE]\n> If you have more than one of these packages installed, we suggest using the new snapshots for all of them to help avoid version conflicts.\n\n${newTags.map((tag) => `\`\`\`sh\nyarn up ${tag} --mode=update-lockfile\n\`\`\``).join('\n')}\nThen finally:\n\`\`\`sh\nyarn install\n\`\`\``;
@@ -21,44 +23,52 @@ const createSnapshotComment = (context, newTags) => {
 };
 
 /**
- * Handles an error by creating a comment on the issue
+ * Creates a note that lists the packages a snapshot left out because they are not on npm yet
+ * @param {Array<string>} skippedPackages - The names of the packages that were not published
+ * @returns {string} The note, or an empty string if no packages were left out
+ */
+const createSkippedPackagesNote = (skippedPackages) => {
+    if (skippedPackages.length === 0) {
+        return '';
+    }
+
+    const packageList = skippedPackages.map((name) => `> - \`${name}\``).join('\n');
+
+    return `> [!WARNING]\n> These packages are not on npm yet, so the snapshot does not include them:\n${packageList}\n>\n> Ask a member of the PIE team to publish the first version of each package, then request the snapshot again.`;
+};
+
+/**
+ * Creates the pull request comment that reports a snapshot release
+ * @param {string} actor - The GitHub user who requested the snapshot
+ * @param {Array<string>} newTags - The published snapshots, as `name@version`
+ * @param {Array<string>} skippedPackages - The names of the packages that were not published
+ * @returns {string} The comment body
+ */
+const createReportComment = (actor, newTags, skippedPackages) => [
+    newTags.length > 0 ? createSnapshotComment(actor, newTags) : NO_CHANGES_MESSAGE,
+    createSkippedPackagesNote(skippedPackages),
+].filter(Boolean).join('\n\n');
+
+/**
+ * Handles an error by creating a comment on the pull request
  * @param {Object} github - The GitHub client
  * @param {Object} context - The context object from actions/github-script
+ * @param {number} issueNumber - The pull request number
  * @param {string} message - The error message to be displayed in the comment
  * @param {Error} error - The error object
  */
-const handleError = async (github, context, message, error) => {
+const handleError = async (github, context, issueNumber, message, error) => {
     console.error(`${message}:`, error);
     await github.rest.issues.createComment({
-        issue_number: context.issue.number,
+        issue_number: issueNumber,
         owner: context.repo.owner,
         repo: context.repo.repo,
         body: `${message}:\n\`\`\`\n${error.message || error}\n\`\`\``,
     });
 };
 
-/**
- * Publishes a changeset snapshot for affected packages
- * @param {Object} execa - The execa instance
- * @returns {Array<string>} The tags of the newly published snapshots
- */
-const publishSnapshot = async (execa) => {
-    await execa.execaCommand('yarn changeset:snapshot', { stdio: 'inherit' });
-
-    const releaseProcess = execa.execaCommand('yarn changeset:publish --no-git-tag --tag snapshot-release');
-    releaseProcess.stdout.pipe(process.stdout);
-
-    const { stdout } = await releaseProcess;
-
-    const newTags = [...new Set(Array
-            .from(stdout.matchAll(/@justeat(?:takeaway)?\/[\w-]+@\d+\.\d+\.\d+-snapshot-release-\d+/g))
-            .map(([tag]) => tag))].filter((tag) => !/pie-(monorepo|docs|storybook)/.test(tag));
-
-    return newTags;
-};
-
 module.exports = {
-    createSnapshotComment,
+    NO_CHANGES_MESSAGE,
+    createReportComment,
     handleError,
-    publishSnapshot,
 };

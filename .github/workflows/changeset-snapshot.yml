@@ -7,14 +7,13 @@ on:
 
 jobs:
   snapshot:
-    name: Snapshot Release
+    name: Start snapshot release
     if: |
       github.event.issue.pull_request &&
       (startsWith(github.event.comment.body, '/snapit'))
-    concurrency:
-      group: snapit-${{ github.event.issue.number }}
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: read
       pull-requests: read
       issues: write
@@ -30,10 +29,6 @@ jobs:
         with:
           app-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          owner: justeattakeaway
-          repositories: |
-            pie
-            pie-aperture
 
       - name: Add initial reaction
         uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
@@ -43,117 +38,53 @@ jobs:
           reactions: eyes
 
       - name: Validate pull request
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b #v7.1.0
-        id: pr_data
-        env:
-          GITHUB_TOKEN: ${{ steps.get-token.outputs.token }}
-        with:
-          github-token: ${{ steps.get-token.outputs.token }}
-          script: |
-            try {
-              const pullRequest = await github.rest.pulls.get({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: context.issue.number,
-              });
-
-              // Pull request from fork
-              if (context.payload.repository.full_name !== pullRequest.data.head.repo.full_name) {
-                const errorMessage = '`/snapit` is not supported on pull requests from forked repositories.';
-
-                await github.rest.issues.createComment({
-                  issue_number: context.issue.number,
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  body: errorMessage,
-                });
-
-                core.setFailed(errorMessage);
-              }
-            } catch (err) {
-              core.setFailed(`Request failed with error ${err}`);
-            }
-
-      - name: Add link to build
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
-        id: build-link
-        env:
-          GITHUB_TOKEN: ${{ steps.get-token.outputs.token }}
+        id: pr_data
         with:
           github-token: ${{ steps.get-token.outputs.token }}
           script: |
-            try {
-              const buildLink = '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}';
+            const { data: pullRequest } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+            });
 
-              const body = `Starting a new snapshot build. You can view the logs [here](${buildLink}).`;
+            if (context.payload.repository.full_name !== pullRequest.head.repo?.full_name) {
+              const errorMessage = '`/snapit` is not supported on pull requests from forked repositories.';
 
               await github.rest.issues.createComment({
                 issue_number: context.issue.number,
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                body,
+                body: errorMessage,
               });
-            } catch (err) {
-              core.setFailed(`Request failed with error ${err}`);
+
+              core.setFailed(errorMessage);
+              return;
             }
 
-       # issue_comment event doesn't provide access to head_ref env var.
-       # This action provides us with the env vars we need to do a git diff.
-       # https://github.com/actions/checkout/issues/331#issuecomment-1242708547
-      - uses: xt0rted/pull-request-comment-branch@d97294d304604fa98a2600a6e2f916a84b596dc7 # v2.0.0
-        id: comment-branch
+            core.setOutput('head_sha', pullRequest.head.sha);
 
-      - name: Checkout pull request branch
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        with:
-          ref: ${{ steps.comment-branch.outputs.head_sha }}
-          fetch-depth: 0
-
-      - name: Setup Repo
-        uses: ./.github/actions/setup-repo
-        with:
-          os: ubuntu-latest
-
-      - name: Create an .npmrc
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          cat << EOF > "$HOME/.npmrc"
-            //registry.npmjs.org/:_authToken=$NPM_TOKEN
-          EOF
-
-      - name: Build Packages
-        uses: ./.github/actions/run-script
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-        with:
-          script-name: "build"
-          concurrency: 6
-
-      - name: Get Markdown Changeset Files Difference
-        id: diff_changeset_files
-        run: |
-            git fetch origin ${{ steps.comment-branch.outputs.base_ref }}
-            git diff --name-only origin/${{ steps.comment-branch.outputs.base_ref }}...HEAD .changeset/*.md > changeset_diff.txt
-
-      - name: Delete Unrelated Markdown Files in Changeset
-        run: |
-            for file in .changeset/*.md; do
-              if [[ -f "$file" ]] && ! grep -q "$(basename "$file")" "changeset_diff.txt"; then
-                rm "$file"
-              fi
-            done
-
-      - name: Create and publish snapshot release
+      - name: Start the snapshot publish
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         env:
-          GITHUB_TOKEN: ${{ steps.get-token.outputs.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          HEAD_SHA: ${{ steps.pr_data.outputs.head_sha }}
+          TRIGGERED_BY: ${{ github.event.comment.user.login }}
         with:
-          github-token: ${{ steps.get-token.outputs.token }}
           script: |
-            const execa = require('execa');
-            const script = require('./packages/tools/pie-monorepo-utils/changeset-snapshot/create-and-publish.js')
-            await script({ github, context }, execa);
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'changeset-snapshot-publish.yml',
+              ref: context.payload.repository.default_branch,
+              inputs: {
+                command: 'snapit',
+                pr: process.env.PR_NUMBER,
+                sha: process.env.HEAD_SHA,
+                triggered_by: process.env.TRIGGERED_BY,
+              },
+            });
 
       - name: Add failure comment
         if: failure()
@@ -161,4 +92,4 @@ jobs:
         with:
           issue-number: ${{ github.event.issue.number }}
           token: ${{ steps.get-token.outputs.token }}
-          body: The build failed, please see the [logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) or take a look at the [Workflow Tooling wiki page](https://github.com/justeattakeaway/pie/wiki/Workflow-Tooling#snapshot-releases) to make sure your PR meets the requirements.
+          body: The snapshot release could not start, please see the [logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) or take a look at the [Workflow Tooling wiki page](https://github.com/justeattakeaway/pie/wiki/Workflow-Tooling#snapshot-releases) to make sure your PR meets the requirements.
