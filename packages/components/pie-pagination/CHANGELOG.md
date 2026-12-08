@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-pagination
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [[`31ebe71`](https://github.com/justeattakeaway/pie/commit/31ebe715f3e5971b13cbf7cffb7aa7c2d42364c1)]:
+  - @justeattakeaway/pie-button@1.16.3
+
 ## 0.3.0
 
 ### Minor Changes
