@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { sizes } from '../../src/defs.ts';
 
 declare global {
     interface Window {
@@ -372,6 +373,46 @@ test.describe('PieAvatar - aria label', () => {
 
         // Assert
         await expect(page.getByTestId('pie-avatar-button')).not.toHaveAttribute('aria-label');
+    });
+});
+
+test.describe('PieAvatar - Size', () => {
+    sizes.forEach((size) => {
+        test(`should apply the ${size} size class when size is ${size}`, async ({ page }) => {
+            // Arrange
+            const avatarPage = new BasePage(page, 'avatar--default');
+            await avatarPage.load({ size });
+
+            // Act
+            const avatarComponent = page.getByTestId('pie-avatar-div');
+
+            // Assert
+            await expect(avatarComponent).toHaveClass(new RegExp(`c-avatar--${size}`));
+        });
+    });
+
+    test('should apply the default xsmall size class when no size is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--xsmall/);
+    });
+
+    test('should fall back to the default size when an invalid size is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ size: 'invalid' });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--xsmall/);
     });
 });
 

@@ -2,7 +2,9 @@ import { html } from 'lit';
 import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/avatar';
-import { type AvatarProps, defaultProps, tags } from '@justeattakeaway/pie-webc/components/avatar';
+import {
+    type AvatarProps, defaultProps, tags, sizes,
+} from '@justeattakeaway/pie-webc/components/avatar';
 
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { createStory } from '../utilities';
@@ -22,6 +24,14 @@ const avatarStoryMeta: AvatarStoryMeta = {
         label: {
             description: 'User or company name rendered as initials. If `src` is provided, the image is shown instead; if the image fails to load, the user icon is shown.',
             control: 'text',
+        },
+        size: {
+            description: 'The size of the avatar, scaling the container, font and icon together.',
+            control: 'select',
+            options: sizes,
+            defaultValue: {
+                summary: defaultProps.size,
+            },
         },
         tag: {
             description: 'Set the element tag of the avatar.',
@@ -56,19 +66,22 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria, isIcon,
+    label, tag, src, aria, isIcon, size,
 }: AvatarProps) => html`
     <pie-avatar
         ?isIcon="${isIcon}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"
+        size="${ifDefined(size)}"
         .aria="${aria}">
     </pie-avatar>
 `;
 
 const createAvatarStory = createStory<AvatarProps>(Template, defaultArgs);
 
-export const Default = createAvatarStory();
+export const WithLabel = createAvatarStory();
 
 export const WithImage = createAvatarStory({ src: './static/images/pie-avatar--static-image.jpg' });
+
+export const WithIcon = createAvatarStory({ isIcon: true });
