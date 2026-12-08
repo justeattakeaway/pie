@@ -18,7 +18,12 @@ const visualStories: Array<[string, string]> = [
     ['skeleton--aspect-ratios', 'Aspect ratios'],
     ['skeleton--clamped-lines', 'Clamped lines'],
     ['skeleton--clamped-stars', 'Clamped stars'],
-    ['skeleton--flex-sizing', 'Flex sizing'],
+    ['skeleton--display-mode-block', 'Display mode: block'],
+    ['skeleton--display-mode-flex-row', 'Display mode: flex row'],
+    ['skeleton--display-mode-flex-row-start', 'Display mode: flex row (start)'],
+    ['skeleton--display-mode-flex-column', 'Display mode: flex column'],
+    ['skeleton--display-mode-flex-column-start', 'Display mode: flex column (start)'],
+    ['skeleton--star-min-width', 'Star min width'],
     ['skeleton--list-items', 'List items'],
 ];
 

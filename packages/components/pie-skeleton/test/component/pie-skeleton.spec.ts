@@ -3,7 +3,8 @@ import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-defa
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
 import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
 import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-skeleton-button-height-parity.page.ts';
-import { PieSkeletonFlexSizingPage } from '../helpers/page-object/pie-skeleton-flex-sizing.page.ts';
+import { PieSkeletonDisplayModePage } from '../helpers/page-object/pie-skeleton-display-mode.page.ts';
+import { PieSkeletonStarMinWidthPage } from '../helpers/page-object/pie-skeleton-star-min-width.page.ts';
 import {
     aspectRatios,
     backgroundColorClassNames,
@@ -64,22 +65,28 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('width', () => {
-        test('should set an absolute width on the box variant', async ({ page }) => {
+    test.describe('width on the host', () => {
+        // Width is not a prop: it is set on the host element, so it lives on the element that is the
+        // flex/grid item. The inner shape fills the host.
+        test('should size the box to the host width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, { variant: 'box', width: '120px' });
 
             // Assert
+            const host = await skeleton.hostLocator.boundingBox();
             const box = await skeleton.containerLocator.boundingBox();
+            expect(host?.width).toBe(120);
             expect(box?.width).toBe(120);
         });
 
-        test('should set an absolute width on the pill variant', async ({ page }) => {
+        test('should size the pill to the host width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, { variant: 'pill', width: '120px', height: 'button-medium' });
 
             // Assert
+            const host = await skeleton.hostLocator.boundingBox();
             const box = await skeleton.containerLocator.boundingBox();
+            expect(host?.width).toBe(120);
             expect(box?.width).toBe(120);
         });
     });
@@ -517,61 +524,112 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('width inside a non-stretch flex container', () => {
-        // A percentage width must resolve against the container, not a shrink-wrapped host, even
-        // when the flex container does not stretch its items (align-items: flex-start).
-        const cases: Array<[string, number]> = [
-            // [case, the width as a fraction of the container]
-            ['box-full', 1],
-            ['box-half', 0.5],
-            ['text-half', 0.5],
-            ['pill-half', 0.5],
+    test.describe('display modes', () => {
+        // A skeleton's width is set on the host, so it must resolve the same way a plain element
+        // would in every common display mode. Each variant sits in its own container with a
+        // fixed-width instance and a 50% instance in parallel, plus an instance with no width in the
+        // vertical modes. `align-items: flex-start` is the case that previously collapsed a percentage.
+        const modes = ['block', 'flex-row', 'flex-row-start', 'flex-column', 'flex-column-start'];
+        const widthVariants: Array<[string, number]> = [
+            // [variant, the fixed width in px]
+            ['box', 80],
+            ['text', 120],
+            ['pill', 160],
         ];
+        // The horizontal flex rows have no instance with no width (it would size to content, not fill).
+        const horizontalModes = ['flex-row', 'flex-row-start'];
+        // The vertical modes whose container stretches its items on the inline axis, so a skeleton
+        // with no width fills it (100%). The other vertical mode sizes it to its content instead.
+        const fillingModes = ['block', 'flex-column'];
 
-        cases.forEach(([caseName, fraction]) => {
-            test(`should resolve the ${caseName} width against the flex container`, async ({ page }) => {
+        modes.forEach((mode) => {
+            test.describe(mode, () => {
+                widthVariants.forEach(([variant, fixedWidth]) => {
+                    test(`should resolve the ${variant} widths against the container`, async ({ page }) => {
+                        // Arrange
+                        const modePage = new PieSkeletonDisplayModePage(page, mode);
+                        await modePage.load();
+                        const containerWidth = (await modePage.containerFor(variant).boundingBox())?.width ?? 0;
+
+                        // Act
+                        const fixed = await modePage.hostFor(variant, 'fixed').boundingBox();
+                        const percent = await modePage.hostFor(variant, 'percent').boundingBox();
+
+                        // Assert
+                        expect(fixed?.width).toBe(fixedWidth);
+                        expect(percent?.width).toBeCloseTo(containerWidth * 0.5, 0);
+
+                        if (horizontalModes.includes(mode)) {
+                            // The horizontal rows have no no-width instance
+                            await expect(modePage.hostFor(variant, 'full')).toHaveCount(0);
+                        } else {
+                            const full = await modePage.hostFor(variant, 'full').boundingBox();
+                            if (fillingModes.includes(mode)) {
+                                // No width, so the host fills the container
+                                expect(full?.width).toBeCloseTo(containerWidth, 0);
+                            } else {
+                                // No width and the container does not stretch, so the host sizes to content
+                                expect(full?.width ?? 0).toBeLessThan(containerWidth);
+                            }
+                        }
+                    });
+                });
+
+                test('should size the circle to its shape', async ({ page }) => {
+                    // Arrange
+                    const modePage = new PieSkeletonDisplayModePage(page, mode);
+                    await modePage.load();
+
+                    // Assert - the circle is 24px (its height), not the container width
+                    const shape = await modePage.innerFor('circle').boundingBox();
+                    expect(shape?.width).toBe(24);
+                });
+
+                test('should size the star row to its shape', async ({ page }) => {
+                    // Arrange
+                    const modePage = new PieSkeletonDisplayModePage(page, mode);
+                    await modePage.load();
+
+                    // Assert - 3 stars of spacing-e (24px) = 72px
+                    const shape = await modePage.innerFor('star').boundingBox();
+                    expect(shape?.width).toBe(72);
+                });
+            });
+        });
+
+        // In a flex container that does not stretch its items, a shape's host must size to the
+        // shape rather than filling the container.
+        const nonStretchModes = ['flex-row', 'flex-row-start', 'flex-column-start'];
+
+        nonStretchModes.forEach((mode) => {
+            test(`should size the shape hosts to their shape in a ${mode} container`, async ({ page }) => {
                 // Arrange
-                const flexPage = new PieSkeletonFlexSizingPage(page);
-                await flexPage.load();
-                const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
-
-                // Act
-                const skeletonWidth = (await flexPage.skeletonIn(caseName).boundingBox())?.width ?? 0;
+                const modePage = new PieSkeletonDisplayModePage(page, mode);
+                await modePage.load();
 
                 // Assert
-                expect(skeletonWidth).toBeCloseTo(containerWidth * fraction, 0);
+                const circleHost = await modePage.hostFor('circle').boundingBox();
+                const starHost = await modePage.hostFor('star').boundingBox();
+                expect(circleHost?.width).toBe(24);
+                expect(starHost?.width).toBe(72);
             });
         });
     });
 
-    test.describe('shapes do not fill a flex container', () => {
-        // `circle` and `star` ignore width, so their host must size to the shape, not the container.
-        test('should size a circle to its shape', async ({ page }) => {
-            // Arrange
-            const flexPage = new PieSkeletonFlexSizingPage(page);
-            await flexPage.load();
-            const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
+    test.describe('star width guard', () => {
+        test('should not shrink a star row below the width its stars occupy', async ({ page }) => {
+            // Arrange - the host asks for 20px, less than the 72px the stars need
+            const starPage = new PieSkeletonStarMinWidthPage(page);
+            await starPage.load();
 
             // Act
-            const host = await flexPage.hostIn('circle').boundingBox();
+            const host = await starPage.hostLocator.boundingBox();
+            const starRow = await starPage.starRowLocator.boundingBox();
 
-            // Assert - the circle is 40px wide (its height), not the 500px container
-            expect(host?.width).toBe(40);
-            expect(host?.width).toBeLessThan(containerWidth);
-        });
-
-        test('should size a star row to its shape', async ({ page }) => {
-            // Arrange
-            const flexPage = new PieSkeletonFlexSizingPage(page);
-            await flexPage.load();
-            const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
-
-            // Act
-            const host = await flexPage.hostIn('star').boundingBox();
-
-            // Assert - 3 stars of spacing-e (24px) is 72px, not the 500px container
+            // Assert - `min-inline-size` keeps the host at the star-row width, so nothing is clipped
             expect(host?.width).toBe(72);
-            expect(host?.width).toBeLessThan(containerWidth);
+            expect(starRow?.width).toBe(72);
+            await expect(starPage.starLocator).toHaveCount(3);
         });
     });
 

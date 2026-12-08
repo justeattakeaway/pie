@@ -35,8 +35,8 @@ const LENGTH_REGEX = /^\d*\.?\d+(px|rem|em|%|vh|vw)$/;
  */
 @safeCustomElement('pie-skeleton')
 export class PieSkeleton extends PieElement implements SkeletonProps {
-    // Reflected so the host can be targeted by `:host([variant="..."])` in CSS (e.g. to size
-    // `circle` and `star` to their shape rather than filling the container).
+    // Reflected so the host can be targeted by `:host([variant="..."])` in CSS (e.g. to stop a
+    // `star` row from being sized below the width its stars occupy).
     @property({ type: String, reflect: true })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
@@ -44,9 +44,6 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
     @property({ type: String })
     @validPropertyValues(componentSelector, backgroundColors, defaultProps.backgroundColor)
     public backgroundColor = defaultProps.backgroundColor;
-
-    @property({ type: String })
-    public width: SkeletonProps['width'];
 
     @property({ type: String })
     public height: SkeletonProps['height'];
@@ -179,13 +176,8 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
      * @private
      */
     private get _rootStyles (): string {
-        const { variant, width } = this;
+        const { variant } = this;
         const styles: string[] = [];
-
-        // `width` is ignored by the circle and star variants.
-        if (width && variant !== 'circle' && variant !== 'star') {
-            styles.push(`width: ${width}`);
-        }
 
         if (variant === 'circle') {
             // A circle is sized by its height; width follows so it stays 1:1.
