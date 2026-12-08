@@ -1,5 +1,30 @@
 # @justeattakeaway/pie-pagination
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [[`31ebe71`](https://github.com/justeattakeaway/pie/commit/31ebe715f3e5971b13cbf7cffb7aa7c2d42364c1)]:
+  - @justeattakeaway/pie-button@1.16.3
+
+## 0.3.0
+
+### Minor Changes
+
+- [Added] - `aria.previousPage`, `aria.nextPage` and `aria.page` props so the pagination control labels can be localised ([#3367](https://github.com/justeattakeaway/pie/pull/3367)) by [@nindyahapsari](https://github.com/nindyahapsari)
+
+  [Changed] - The previous, next and page-number controls no longer use hardcoded English aria labels; provide the labels via the `aria` props
+  [Changed] - `aria`, `aria.previousPage` and `aria.nextPage` are now required props, as the icon buttons have no visible text
+  [Changed] - Removed the hardcoded "Pagination" default for `aria.label`; the `<nav>` landmark has no accessible name unless provided
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-button@1.16.2
+  - @justeattakeaway/pie-icon-button@2.8.6
+
 ## 0.2.1
 
 ### Patch Changes

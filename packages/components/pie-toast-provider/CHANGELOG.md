@@ -1,5 +1,20 @@
 # @justeattakeaway/pie-toast-provider
 
+## 1.3.9
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-toast@1.2.12
+
+## 1.3.8
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-toast@1.2.11
+
 ## 1.3.7
 
 ### Patch Changes

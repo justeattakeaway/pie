@@ -1,5 +1,16 @@
 # @justeattakeaway/pie-accordion
 
+## 1.0.6
+
+### Patch Changes
+
+- [Added] - Added the `repository` field to `package.json`, so npm links to the source code. ([#3370](https://github.com/justeattakeaway/pie/pull/3370)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-divider@1.5.40
+
 ## 1.0.5
 
 ### Patch Changes

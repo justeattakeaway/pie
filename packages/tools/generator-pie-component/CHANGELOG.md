@@ -1,5 +1,11 @@
 # @justeattakeaway/generator-pie-component
 
+## 0.35.3
+
+### Patch Changes
+
+- [Fixed] - Generated components now include a `repository` field in their `package.json`. ([#3370](https://github.com/justeattakeaway/pie/pull/3370)) by [@siggerzz](https://github.com/siggerzz)
+
 ## 0.35.2
 
 ### Patch Changes

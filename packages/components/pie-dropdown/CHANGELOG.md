@@ -1,5 +1,26 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.1.4
+
+### Patch Changes
+
+- [Changed] - Dependency updates: element-internals-polyfill 1.3.11 → 1.3.13 ([#3359](https://github.com/justeattakeaway/pie/pull/3359)) by [@dependabot](https://github.com/apps/dependabot)
+
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-list@1.1.1
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-assistive-text@1.0.21
+  - @justeattakeaway/pie-checkbox@1.4.15
+  - @justeattakeaway/pie-checkbox-group@1.2.17
+  - @justeattakeaway/pie-chip@1.0.22
+  - @justeattakeaway/pie-form-label@1.0.3
+  - @justeattakeaway/pie-spinner@1.5.13
+
 ## 0.1.2
 
 ### Patch Changes

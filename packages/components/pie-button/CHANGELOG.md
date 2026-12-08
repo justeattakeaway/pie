@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.16.3
+
+### Patch Changes
+
+- [Changed] - Dependency updates: element-internals-polyfill 1.3.11 → 1.3.13 ([#3359](https://github.com/justeattakeaway/pie/pull/3359)) by [@dependabot](https://github.com/apps/dependabot)
+
+## 1.16.2
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-spinner@1.5.13
+
 ## 1.16.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-divider
 
+## 1.5.40
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+
 ## 1.5.39
 
 ### Patch Changes

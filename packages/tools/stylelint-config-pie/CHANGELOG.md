@@ -1,5 +1,12 @@
 # Changelog
 
+## 12.0.1
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/stylelint-no-logical-props-shorthands@0.3.2
+
 ## 12.0.0
 
 ### Patch Changes

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.90.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.7
+
+## 1.90.9
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-webc@1.1.6
+
 ## 1.90.8
 
 ### Patch Changes
