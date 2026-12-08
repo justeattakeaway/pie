@@ -57,6 +57,17 @@ test.describe('PieAvatar - Visual tests`', () => {
         await percySnapshot(page, 'PieAvatar - Button With Image Test');
     });
 
+    test('should display the PieAvatar as a link when tag is a', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarAnchor = page.getByTestId(avatar.selectors.anchor.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarAnchor).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - Link With Image Test');
+    });
+
     test('should display the PieAvatar user icon when isIcon is true', async ({ page }) => {
         const avatarPage = new BasePage(page, 'avatar--with-icon');
         const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
