@@ -100,5 +100,3 @@ export const WithLabel = createAvatarStory();
 export const WithImage = createAvatarStory({ src: './static/images/pie-avatar--static-image.jpg' });
 
 export const WithIcon = createAvatarStory({ isIcon: true });
-
-export const WithLink = createAvatarStory({ tag: 'a', href: 'https://pie.design' });
