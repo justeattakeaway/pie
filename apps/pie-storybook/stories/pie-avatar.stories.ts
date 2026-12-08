@@ -18,7 +18,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
     component: 'pie-avatar',
     argTypes: {
         aria: {
-            description: 'ARIA attributes for the avatar. Offers `label` — use it when no visible text is associated with the avatar. Not applied when `tag` is `div`. Note: setting `aria-label` directly on `pie-avatar` has no effect, as it cannot cross the shadow DOM boundary to the inner element; set the `aria` property with a `label` key instead (e.g. `{ label: "..." }`).',
+            description: 'ARIA attributes for the avatar. Offers `label` — use it when no visible text is associated with the avatar. Not applied when `tag` is `div`. The label variant already exposes the initials — set `aria.label` only to override (e.g. to announce the full name). `aria-label` on `pie-avatar` has no effect due to shadow DOM constraints — use the `aria` property instead (e.g. `aria={{ label: \'Example\' }}`).',
             control: 'object',
         },
         label: {

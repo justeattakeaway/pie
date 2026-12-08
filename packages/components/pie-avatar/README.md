@@ -33,11 +33,14 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 
 | Prop | Options | Description | Default |
 |------|---------|-------------|---------|
-| `aria` | — | The ARIA attributes for the avatar. Offers `label`, which is rendered as an `aria-label` on the `button` and `link` variants. It is not rendered when `tag` is `div` (no role). | `{}` |
-| `src` | — | The `src` attribute for the underlying image tag.  If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails. | `""` |
+| `aria` | — | The ARIA attributes for the avatar. Offers `label` — use it when no visible text is associated with the avatar. Not applied when `tag` is `div`. The label variant already exposes the initials — set `aria.label` only to override (e.g. to announce the full name). `aria-label` on `pie-avatar` has no effect due to shadow DOM constraints — use the `aria` property instead (e.g. `aria={{ label: 'Example' }}`). | `{}` |
+| `src` | — | The `src` attribute for the underlying image tag.  If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails. The image is decorative (`alt=""`), so an interactive avatar (`tag` of `a` or `button`) showing an image needs an accessible name via the `aria` prop. | `""` |
 | `tag` | "button",  "a",  "div" | Which HTML element to use when rendering the avatar.| `div` |
+| `href` | — | The URL the avatar links to. Only applied when `tag` is `a`. | `""` |
+| `target` | — | Where to display the linked URL, such as `_self`, `_blank`, `_parent` or `_top`. Only applied when `tag` is `a`. | `""` |
+| `rel` | — | The relationship of the linked URL. Only applied when `tag` is `a`. | `""` |
 | `label` | - | User or company name that is rendered as initials inside the avatar. Note that if both `label` and `src` are provided, the image is rendered; if the image fails to load, the user icon is rendered instead.  | `""` |
-| `size` | "xxsmall", "xsmall", "small", "medium", "large" | The size of the avatar. Scales the container, font size and icon size together. | `xsmall` |
+| `size` | "xxsmall", "xsmall", "small", "medium", "large" | The size of the avatar. Scales the container, font size and icon size together. | `small` |
 | `isIcon` | — | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
 
 ### Slots
