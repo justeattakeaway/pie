@@ -87,5 +87,14 @@ test.describe('PieAvatar - Visual tests`', () => {
         // Assert
         await percySnapshot(page, 'PieAvatar - Size variations', percyWidths);
     });
+
+    test('should render all variant and subtle variations', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--variant-variations');
+        await avatarPage.load();
+
+        // Assert
+        await percySnapshot(page, 'PieAvatar - Variant variations', percyWidths);
+    });
 });
 

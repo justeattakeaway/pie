@@ -42,6 +42,8 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `label` | - | User or company name that is rendered as initials inside the avatar. Note that if both `label` and `src` are provided, the image is rendered; if the image fails to load, the user icon is rendered instead.  | `""` |
 | `size` | "xxsmall", "xsmall", "small", "medium", "large" | The size of the avatar. Scales the container, font size and icon size together. | `small` |
 | `isIcon` | — | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
+| `variant` | "neutral", "brand-01", "brand-03", "brand-04", "brand-05", "brand-06", "brand-08" | The colour variant of the avatar. | `neutral` |
+| `isSubtle` | — | When `true`, applies the subtle colour treatment. | `false` |
 
 ### Slots
 | Slot     | Description                                                                                                                                                                                                                                                                         |
