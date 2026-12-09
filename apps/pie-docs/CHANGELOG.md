@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.27.4
+
+### Patch Changes
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-webc@1.2.1
+  - @justeattakeaway/browserslist-config-pie@0.2.2
+  - @justeattakeaway/pie-css@1.9.4
+  - @justeat/pie-design-tokens@7.16.1
+  - @justeattakeaway/pie-icons@5.35.1
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
 ## 5.27.3
 
 ### Patch Changes
