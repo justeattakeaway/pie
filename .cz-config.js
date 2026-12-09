@@ -68,5 +68,5 @@ module.exports = {
   allowTicketNumber: true,
   fallbackTicketNumber: getCurrentTicketNumberFromBranch(),
   isTicketNumberRequired: true,
-  ticketNumberRegExp: '[A-Z]{2,6}-(?!0+$)\\d{1,7}',
+  ticketNumberRegExp: '[A-Z0-9]{2,6}-(?!0+$)\\d{1,7}',
 };

@@ -1,5 +1,6 @@
 [tools]
 node = { version = "24.22.1", postinstall = "corepack enable" }
+yarn = "4.15.0"
 
 [settings]
 node.corepack = true
