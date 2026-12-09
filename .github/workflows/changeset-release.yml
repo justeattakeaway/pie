@@ -21,7 +21,6 @@ concurrency:
 
 env:
   HUSKY: 0
-  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
 
 jobs:
@@ -30,6 +29,7 @@ jobs:
       published: ${{ steps.changesets-main.outputs.published }}
       publishedPackages: ${{ steps.changesets-main.outputs.publishedPackages }}
     runs-on: ${{ inputs.os }}
+    environment: npm-publish
     permissions:
       contents: read
       id-token: write
@@ -61,11 +61,6 @@ jobs:
       with:
         app-id: ${{ vars.GH_APP_ID }}
         private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-    - name: Append NPM token to .npmrc
-      run: |
-        cat << EOF > "$HOME/.npmrc"
-          //registry.npmjs.org/:_authToken=$NPM_TOKEN
-        EOF
     # Build Packages
     - name: Build
       uses: ./.github/actions/run-script
