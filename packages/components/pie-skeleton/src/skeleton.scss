@@ -74,7 +74,7 @@ $button-sizes: ('xsmall', 'small-productive', 'small-expressive', 'medium', 'lar
 // A row of stars has an intrinsic width (stars x star size). `min-inline-size` stops a
 // consumer-supplied width from shrinking the host below that, which would clip the stars
 // (`overflow: hidden`).
-:host([variant='star']) {
+:host([shape='star']) {
     min-inline-size: min-content;
 }
 
@@ -103,18 +103,18 @@ $button-sizes: ('xsmall', 'small-productive', 'small-expressive', 'medium', 'lar
     --skeleton-shimmer-direction: reverse;
 }
 
-// Background colours
-.c-skeleton--backgroundDefault {
+// Skeleton colours
+.c-skeleton--variantDefault {
     --skeleton-bg: var(--dt-color-skeleton-01);
     --skeleton-shimmer: var(--dt-color-skeleton-shimmer-01);
 }
 
-.c-skeleton--backgroundStrong {
+.c-skeleton--variantStrong {
     --skeleton-bg: var(--dt-color-skeleton-02);
     --skeleton-shimmer: var(--dt-color-skeleton-shimmer-02);
 }
 
-.c-skeleton--backgroundSubtle {
+.c-skeleton--variantSubtle {
     --skeleton-bg: var(--dt-color-skeleton-03);
     --skeleton-shimmer: var(--dt-color-skeleton-shimmer-03);
 }

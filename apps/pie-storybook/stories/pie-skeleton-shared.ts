@@ -5,10 +5,10 @@ const restaurantNames = ['The Golden Fork', 'Pizza Piazza', 'Sushi Central'];
 
 const skeletonRow = () => html`
     <div class="c-demoRow">
-        <pie-skeleton variant="circle" height="40px"></pie-skeleton>
+        <pie-skeleton shape="circle" height="40px"></pie-skeleton>
         <div class="c-demoRowText">
-            <pie-skeleton variant="text" height="font-body-l" lines="1"></pie-skeleton>
-            <pie-skeleton variant="text" height="font-body-s" lines="1"></pie-skeleton>
+            <pie-skeleton shape="text" height="font-body-l" lines="1"></pie-skeleton>
+            <pie-skeleton shape="text" height="font-body-s" lines="1"></pie-skeleton>
         </div>
     </div>`;
 
