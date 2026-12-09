@@ -63,21 +63,19 @@ $button-sizes: ('xsmall', 'small-productive', 'small-expressive', 'medium', 'lar
 }
 
 :host {
+    // A plain block: fills its parent in normal flow, and shrink-wraps to its content when it is a
+    // non-stretched flex item. The width is set by the consumer on the host (a class or a style),
+    // so it lives on the element that is actually the flex/grid item. See the README's "Sizing".
     display: block;
-
-    // The host fills its container so a percentage `width` on the inner element resolves against
-    // the container (like a plain block element), even inside a flex container that does not
-    // stretch its items. `circle` and `star` size to their shape instead (see below).
-    inline-size: 100%;
 
     pointer-events: none;
 }
 
-// `circle` and `star` ignore `width`, so their host must size to the shape (and stretch in a
-// block/grid container) rather than always filling like the other variants.
-:host([variant='circle']),
-:host([variant='star']) {
-    inline-size: auto;
+// A row of stars has an intrinsic width (stars x star size). `min-inline-size` stops a
+// consumer-supplied width from shrinking the host below that, which would clip the stars
+// (`overflow: hidden`).
+:host([shape='star']) {
+    min-inline-size: min-content;
 }
 
 .c-skeleton {
@@ -105,18 +103,18 @@ $button-sizes: ('xsmall', 'small-productive', 'small-expressive', 'medium', 'lar
     --skeleton-shimmer-direction: reverse;
 }
 
-// Background colours
-.c-skeleton--backgroundDefault {
+// Skeleton colours
+.c-skeleton--variantDefault {
     --skeleton-bg: var(--dt-color-skeleton-01);
     --skeleton-shimmer: var(--dt-color-skeleton-shimmer-01);
 }
 
-.c-skeleton--backgroundStrong {
+.c-skeleton--variantStrong {
     --skeleton-bg: var(--dt-color-skeleton-02);
     --skeleton-shimmer: var(--dt-color-skeleton-shimmer-02);
 }
 
-.c-skeleton--backgroundSubtle {
+.c-skeleton--variantSubtle {
     --skeleton-bg: var(--dt-color-skeleton-03);
     --skeleton-shimmer: var(--dt-color-skeleton-shimmer-03);
 }

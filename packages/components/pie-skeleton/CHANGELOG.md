@@ -1,5 +1,30 @@
 # @justeattakeaway/pie-skeleton
 
+## 0.5.1
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-webc-core@22.1.2
+
+## 0.5.0
+
+### Minor Changes
+
+- [Changed] - Renamed the `variant` prop to `shape` and the `backgroundColor` prop to `variant` ([#3385](https://github.com/justeattakeaway/pie/pull/3385)) by [@fernandofranca](https://github.com/fernandofranca)
+
+## 0.4.0
+
+### Minor Changes
+
+- [Removed] - The `width` prop. Set the width on the host element (a `style` or a class) instead, so it lives on the element that is the flex or grid item and resolves like a plain `<div>` in any parent `display` mode ([#3382](https://github.com/justeattakeaway/pie/pull/3382)) by [@fernandofranca](https://github.com/fernandofranca)
+
+  [Changed] - The host is now a normal block element: it fills its container by default and sizes to its content as a flex or grid item, instead of always filling
+
+  [Fixed] - A `star` row now keeps at least the width its stars occupy, so a smaller host width no longer clips them
+
 ## 0.3.3
 
 ### Patch Changes

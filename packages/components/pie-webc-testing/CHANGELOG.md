@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.8
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
 ## 0.13.7
 
 ### Patch Changes

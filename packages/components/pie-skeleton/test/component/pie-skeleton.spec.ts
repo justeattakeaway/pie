@@ -3,13 +3,14 @@ import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-defa
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
 import { PieSkeletonPercentageSizingPage } from '../helpers/page-object/pie-skeleton-percentage-sizing.page.ts';
 import { PieSkeletonButtonHeightParityPage } from '../helpers/page-object/pie-skeleton-button-height-parity.page.ts';
-import { PieSkeletonFlexSizingPage } from '../helpers/page-object/pie-skeleton-flex-sizing.page.ts';
+import { PieSkeletonDisplayModePage } from '../helpers/page-object/pie-skeleton-display-mode.page.ts';
+import { PieSkeletonStarMinWidthPage } from '../helpers/page-object/pie-skeleton-star-min-width.page.ts';
 import {
     aspectRatios,
-    backgroundColorClassNames,
+    variantClassNames,
     borderRadii,
     buttonSizes,
-    variants,
+    shapes,
 } from '../../src/defs.ts';
 
 /**
@@ -40,23 +41,23 @@ test.describe('PieSkeleton - Component tests', () => {
         await expect(skeleton.containerLocator).toBeVisible();
     });
 
-    test.describe('variants', () => {
-        variants.forEach((variant) => {
-            test(`should render the ${variant} variant`, async ({ page }) => {
+    test.describe('shapes', () => {
+        shapes.forEach((shape) => {
+            test(`should render the ${shape} shape`, async ({ page }) => {
                 // Arrange
-                const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const skeleton = await loadSkeleton(page, { shape, width: '200px', height: '48px' });
 
                 // Assert
-                await expect(skeleton.containerLocator).toHaveClass(new RegExp(`c-skeleton--${variant}`));
+                await expect(skeleton.containerLocator).toHaveClass(new RegExp(`c-skeleton--${shape}`));
             });
         });
     });
 
-    test.describe('background colours', () => {
-        Object.entries(backgroundColorClassNames).forEach(([value, className]) => {
-            test(`should apply the ${value} background colour`, async ({ page }) => {
+    test.describe('skeleton colours', () => {
+        Object.entries(variantClassNames).forEach(([value, className]) => {
+            test(`should apply the ${value} skeleton colour`, async ({ page }) => {
                 // Arrange
-                const skeleton = await loadSkeleton(page, { width: '200px', backgroundColor: value });
+                const skeleton = await loadSkeleton(page, { width: '200px', variant: value });
 
                 // Assert
                 await expect(skeleton.containerLocator).toHaveClass(new RegExp(className));
@@ -64,34 +65,40 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('width', () => {
-        test('should set an absolute width on the box variant', async ({ page }) => {
+    test.describe('width on the host', () => {
+        // Width is not a prop: it is set on the host element, so it lives on the element that is the
+        // flex/grid item. The inner shape fills the host.
+        test('should size the box to the host width', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '120px' });
+            const skeleton = await loadSkeleton(page, { shape: 'box', width: '120px' });
 
             // Assert
+            const host = await skeleton.hostLocator.boundingBox();
             const box = await skeleton.containerLocator.boundingBox();
+            expect(host?.width).toBe(120);
             expect(box?.width).toBe(120);
         });
 
-        test('should set an absolute width on the pill variant', async ({ page }) => {
+        test('should size the pill to the host width', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '120px', height: 'button-medium' });
+            const skeleton = await loadSkeleton(page, { shape: 'pill', width: '120px', height: 'button-medium' });
 
             // Assert
+            const host = await skeleton.hostLocator.boundingBox();
             const box = await skeleton.containerLocator.boundingBox();
+            expect(host?.width).toBe(120);
             expect(box?.width).toBe(120);
         });
     });
 
-    test.describe('text variant', () => {
+    test.describe('text shape', () => {
         const lineCounts = [1, 5, 10];
 
         lineCounts.forEach((lines) => {
             test(`should draw ${lines} line${lines === 1 ? '' : 's'}`, async ({ page }) => {
                 // Arrange
                 const skeleton = await loadSkeleton(page, {
-                    variant: 'text', width: '200px', height: 'font-body-l', lines,
+                    shape: 'text', width: '200px', height: 'font-body-l', lines,
                 });
 
                 // Assert
@@ -102,7 +109,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should render the last line at half width when there is more than one line', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 2,
+                shape: 'text', width: '200px', height: 'font-body-l', lines: 2,
             });
             const lineWidth = (await skeleton.containerLocator.boundingBox())?.width ?? 0;
 
@@ -119,7 +126,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should render a single line at full width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 1,
+                shape: 'text', width: '200px', height: 'font-body-l', lines: 1,
             });
             const lineWidth = (await skeleton.containerLocator.boundingBox())?.width ?? 0;
 
@@ -132,7 +139,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should clamp lines above the maximum to 10', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 12,
+                shape: 'text', width: '200px', height: 'font-body-l', lines: 12,
             });
 
             // Assert
@@ -142,7 +149,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should clamp lines below the minimum to 1', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 0,
+                shape: 'text', width: '200px', height: 'font-body-l', lines: 0,
             });
 
             // Assert
@@ -152,7 +159,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should fall back to 1 line when lines is not a number', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 'not-a-number',
+                shape: 'text', width: '200px', height: 'font-body-l', lines: 'not-a-number',
             });
 
             // Assert
@@ -173,7 +180,7 @@ test.describe('PieSkeleton - Component tests', () => {
             test(`should give the ${height} lines a ${lineHeight - barHeight}px gap`, async ({ page }) => {
                 // Arrange
                 const skeleton = await loadSkeleton(page, {
-                    variant: 'text', width: '200px', height, lines: 2,
+                    shape: 'text', width: '200px', height, lines: 2,
                 });
                 const firstLine = skeleton.lineLocator.first();
                 const secondLine = skeleton.lineLocator.nth(1);
@@ -205,7 +212,7 @@ test.describe('PieSkeleton - Component tests', () => {
                 // Arrange
                 await page.setViewportSize({ width: 375, height: 800 });
                 const skeleton = await loadSkeleton(page, {
-                    variant: 'text', width: '200px', height, lines: 1,
+                    shape: 'text', width: '200px', height, lines: 1,
                 });
 
                 // Assert
@@ -217,7 +224,7 @@ test.describe('PieSkeleton - Component tests', () => {
                 // Arrange
                 await page.setViewportSize({ width: 1280, height: 800 });
                 const skeleton = await loadSkeleton(page, {
-                    variant: 'text', width: '200px', height, lines: 1,
+                    shape: 'text', width: '200px', height, lines: 1,
                 });
 
                 // Assert
@@ -228,12 +235,12 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('default height fallback', () => {
-        // When `height` is missing or is a value the variant doesn't accept, the variant falls back
+        // When `height` is missing or is a value the shape doesn't accept, the shape falls back
         // to its default height (see the README's "Default height" table).
         test('should fall back to the default text line height', async ({ page }) => {
             // Arrange - the identifier matches no typography token, so the line keeps the default
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'not-a-height', lines: 1,
+                shape: 'text', width: '200px', height: 'not-a-height', lines: 1,
             });
 
             // Assert - the default text line height is font-body-l (24px)
@@ -243,7 +250,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should fall back to the default box height', async ({ page }) => {
             // Arrange - an invalid height leaves the box at its default 1:1 ratio
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: 'not-a-height' });
+            const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px', height: 'not-a-height' });
 
             // Assert - a 200px wide box is 200px tall at 1:1
             const box = await skeleton.containerLocator.boundingBox();
@@ -253,7 +260,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should fall back to the default circle height', async ({ page }) => {
             // Arrange - an invalid height leaves the circle at its default 1:1 ratio, filling its parent
-            const skeleton = await loadSkeleton(page, { variant: 'circle', width: '200px', height: 'not-a-height' });
+            const skeleton = await loadSkeleton(page, { shape: 'circle', width: '200px', height: 'not-a-height' });
 
             // Assert - the circle matches the parent width and stays 1:1
             const host = await skeleton.hostLocator.boundingBox();
@@ -264,7 +271,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should fall back to the default pill height', async ({ page }) => {
             // Arrange - an invalid height leaves the pill at its default button size
-            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height: 'not-a-height' });
+            const skeleton = await loadSkeleton(page, { shape: 'pill', width: '200px', height: 'not-a-height' });
 
             // Assert - the default pill height is button-medium (48px)
             const box = await skeleton.containerLocator.boundingBox();
@@ -273,7 +280,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should fall back to the default star height', async ({ page }) => {
             // Arrange - an invalid height leaves each star at its default size
-            const skeleton = await loadSkeleton(page, { variant: 'star', height: 'not-a-height', stars: 2 });
+            const skeleton = await loadSkeleton(page, { shape: 'star', height: 'not-a-height', stars: 2 });
 
             // Assert - the default star size is spacing-e (24px), so two stars span 48px
             const box = await skeleton.containerLocator.boundingBox();
@@ -282,13 +289,13 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('star variant', () => {
+    test.describe('star shape', () => {
         const starCounts = [1, 5, 10];
 
         starCounts.forEach((stars) => {
             test(`should draw ${stars} star${stars === 1 ? '' : 's'}`, async ({ page }) => {
                 // Arrange
-                const skeleton = await loadSkeleton(page, { variant: 'star', stars });
+                const skeleton = await loadSkeleton(page, { shape: 'star', stars });
 
                 // Assert
                 await expect(skeleton.starLocator).toHaveCount(stars);
@@ -297,7 +304,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should clamp stars above the maximum to 10', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 12 });
+            const skeleton = await loadSkeleton(page, { shape: 'star', stars: 12 });
 
             // Assert
             await expect(skeleton.starLocator).toHaveCount(10);
@@ -305,7 +312,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should clamp stars below the minimum to 1', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 0 });
+            const skeleton = await loadSkeleton(page, { shape: 'star', stars: 0 });
 
             // Assert
             await expect(skeleton.starLocator).toHaveCount(1);
@@ -313,7 +320,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should fall back to 1 star when stars is not a number', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 'not-a-number' });
+            const skeleton = await loadSkeleton(page, { shape: 'star', stars: 'not-a-number' });
 
             // Assert
             await expect(skeleton.starLocator).toHaveCount(1);
@@ -323,7 +330,7 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('height resolution', () => {
         test('should set an absolute height', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: '40px' });
+            const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px', height: '40px' });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
@@ -332,7 +339,7 @@ test.describe('PieSkeleton - Component tests', () => {
 
         test('should set a spacing identifier height', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: 'spacing-e' });
+            const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px', height: 'spacing-e' });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
@@ -343,9 +350,9 @@ test.describe('PieSkeleton - Component tests', () => {
         // hard-coded values here: the "pill button height parity" block below compares each pill
         // against a real pie-button of the same size, so any drift in the shared button size mixin
         // is caught.
-        test('should set a spacing identifier height on the circle variant', async ({ page }) => {
+        test('should set a spacing identifier height on the circle shape', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'circle', height: 'spacing-i' });
+            const skeleton = await loadSkeleton(page, { shape: 'circle', height: 'spacing-i' });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
@@ -353,18 +360,18 @@ test.describe('PieSkeleton - Component tests', () => {
             expect(box?.height).toBe(64);
         });
 
-        test('should set a spacing identifier height on the pill variant', async ({ page }) => {
+        test('should set a spacing identifier height on the pill shape', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'pill', width: '200px', height: 'spacing-e' });
+            const skeleton = await loadSkeleton(page, { shape: 'pill', width: '200px', height: 'spacing-e' });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
             expect(box?.height).toBe(24);
         });
 
-        test('should set a spacing identifier height on the star variant', async ({ page }) => {
+        test('should set a spacing identifier height on the star shape', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'star', height: 'spacing-e', stars: 2 });
+            const skeleton = await loadSkeleton(page, { shape: 'star', height: 'spacing-e', stars: 2 });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
@@ -372,10 +379,10 @@ test.describe('PieSkeleton - Component tests', () => {
             expect(box?.height).toBe(24);
         });
 
-        test('should set a typography identifier line height on the text variant', async ({ page }) => {
+        test('should set a typography identifier line height on the text shape', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-s-link', lines: 1,
+                shape: 'text', width: '200px', height: 'font-body-s-link', lines: 1,
             });
 
             // Assert - font-body-s-link has a 20px line height
@@ -435,17 +442,17 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('isResponsive has no effect elsewhere', () => {
-        const otherVariants = variants.filter((variant) => variant !== 'pill');
+        const otherShapes = shapes.filter((shape) => shape !== 'pill');
 
-        otherVariants.forEach((variant) => {
-            test(`should not change the ${variant} variant`, async ({ page }) => {
+        otherShapes.forEach((shape) => {
+            test(`should not change the ${shape} shape`, async ({ page }) => {
                 // Arrange - the height without isResponsive
-                const withoutResponsive = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const withoutResponsive = await loadSkeleton(page, { shape, width: '200px', height: '48px' });
                 const expected = (await withoutResponsive.containerLocator.boundingBox())?.height;
 
                 // Act - the height with isResponsive
                 const withResponsive = await loadSkeleton(page, {
-                    variant, width: '200px', height: '48px', isResponsive: true,
+                    shape, width: '200px', height: '48px', isResponsive: true,
                 });
                 const actual = (await withResponsive.containerLocator.boundingBox())?.height;
 
@@ -459,12 +466,12 @@ test.describe('PieSkeleton - Component tests', () => {
         nonButtonHeights.forEach((height) => {
             test(`should not change a pill with a ${height} height`, async ({ page }) => {
                 // Arrange - the height without isResponsive
-                const withoutResponsive = await loadSkeleton(page, { variant: 'pill', width: '200px', height });
+                const withoutResponsive = await loadSkeleton(page, { shape: 'pill', width: '200px', height });
                 const expected = (await withoutResponsive.containerLocator.boundingBox())?.height;
 
                 // Act - the height with isResponsive
                 const withResponsive = await loadSkeleton(page, {
-                    variant: 'pill', width: '200px', height, isResponsive: true,
+                    shape: 'pill', width: '200px', height, isResponsive: true,
                 });
                 const actual = (await withResponsive.containerLocator.boundingBox())?.height;
 
@@ -517,68 +524,119 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('width inside a non-stretch flex container', () => {
-        // A percentage width must resolve against the container, not a shrink-wrapped host, even
-        // when the flex container does not stretch its items (align-items: flex-start).
-        const cases: Array<[string, number]> = [
-            // [case, the width as a fraction of the container]
-            ['box-full', 1],
-            ['box-half', 0.5],
-            ['text-half', 0.5],
-            ['pill-half', 0.5],
+    test.describe('display modes', () => {
+        // A skeleton's width is set on the host, so it must resolve the same way a plain element
+        // would in every common display mode. Each shape sits in its own container with a
+        // fixed-width instance and a 50% instance in parallel, plus an instance with no width in the
+        // vertical modes. `align-items: flex-start` is the case that previously collapsed a percentage.
+        const modes = ['block', 'flex-row', 'flex-row-start', 'flex-column', 'flex-column-start'];
+        const widthShapes: Array<[string, number]> = [
+            // [shape, the fixed width in px]
+            ['box', 80],
+            ['text', 120],
+            ['pill', 160],
         ];
+        // The horizontal flex rows have no instance with no width (it would size to content, not fill).
+        const horizontalModes = ['flex-row', 'flex-row-start'];
+        // The vertical modes whose container stretches its items on the inline axis, so a skeleton
+        // with no width fills it (100%). The other vertical mode sizes it to its content instead.
+        const fillingModes = ['block', 'flex-column'];
 
-        cases.forEach(([caseName, fraction]) => {
-            test(`should resolve the ${caseName} width against the flex container`, async ({ page }) => {
+        modes.forEach((mode) => {
+            test.describe(mode, () => {
+                widthShapes.forEach(([shape, fixedWidth]) => {
+                    test(`should resolve the ${shape} widths against the container`, async ({ page }) => {
+                        // Arrange
+                        const modePage = new PieSkeletonDisplayModePage(page, mode);
+                        await modePage.load();
+                        const containerWidth = (await modePage.containerFor(shape).boundingBox())?.width ?? 0;
+
+                        // Act
+                        const fixed = await modePage.hostFor(shape, 'fixed').boundingBox();
+                        const percent = await modePage.hostFor(shape, 'percent').boundingBox();
+
+                        // Assert
+                        expect(fixed?.width).toBe(fixedWidth);
+                        expect(percent?.width).toBeCloseTo(containerWidth * 0.5, 0);
+
+                        if (horizontalModes.includes(mode)) {
+                            // The horizontal rows have no no-width instance
+                            await expect(modePage.hostFor(shape, 'full')).toHaveCount(0);
+                        } else {
+                            const full = await modePage.hostFor(shape, 'full').boundingBox();
+                            if (fillingModes.includes(mode)) {
+                                // No width, so the host fills the container
+                                expect(full?.width).toBeCloseTo(containerWidth, 0);
+                            } else {
+                                // No width and the container does not stretch, so the host sizes to content
+                                expect(full?.width ?? 0).toBeLessThan(containerWidth);
+                            }
+                        }
+                    });
+                });
+
+                test('should size the circle to its shape', async ({ page }) => {
+                    // Arrange
+                    const modePage = new PieSkeletonDisplayModePage(page, mode);
+                    await modePage.load();
+
+                    // Assert - the circle is 24px (its height), not the container width
+                    const shape = await modePage.innerFor('circle').boundingBox();
+                    expect(shape?.width).toBe(24);
+                });
+
+                test('should size the star row to its shape', async ({ page }) => {
+                    // Arrange
+                    const modePage = new PieSkeletonDisplayModePage(page, mode);
+                    await modePage.load();
+
+                    // Assert - 3 stars of spacing-e (24px) = 72px
+                    const shape = await modePage.innerFor('star').boundingBox();
+                    expect(shape?.width).toBe(72);
+                });
+            });
+        });
+
+        // In a flex container that does not stretch its items, a shape's host must size to the
+        // shape rather than filling the container.
+        const nonStretchModes = ['flex-row', 'flex-row-start', 'flex-column-start'];
+
+        nonStretchModes.forEach((mode) => {
+            test(`should size the shape hosts to their shape in a ${mode} container`, async ({ page }) => {
                 // Arrange
-                const flexPage = new PieSkeletonFlexSizingPage(page);
-                await flexPage.load();
-                const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
-
-                // Act
-                const skeletonWidth = (await flexPage.skeletonIn(caseName).boundingBox())?.width ?? 0;
+                const modePage = new PieSkeletonDisplayModePage(page, mode);
+                await modePage.load();
 
                 // Assert
-                expect(skeletonWidth).toBeCloseTo(containerWidth * fraction, 0);
+                const circleHost = await modePage.hostFor('circle').boundingBox();
+                const starHost = await modePage.hostFor('star').boundingBox();
+                expect(circleHost?.width).toBe(24);
+                expect(starHost?.width).toBe(72);
             });
         });
     });
 
-    test.describe('shapes do not fill a flex container', () => {
-        // `circle` and `star` ignore width, so their host must size to the shape, not the container.
-        test('should size a circle to its shape', async ({ page }) => {
-            // Arrange
-            const flexPage = new PieSkeletonFlexSizingPage(page);
-            await flexPage.load();
-            const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
+    test.describe('star width guard', () => {
+        test('should not shrink a star row below the width its stars occupy', async ({ page }) => {
+            // Arrange - the host asks for 20px, less than the 72px the stars need
+            const starPage = new PieSkeletonStarMinWidthPage(page);
+            await starPage.load();
 
             // Act
-            const host = await flexPage.hostIn('circle').boundingBox();
+            const host = await starPage.hostLocator.boundingBox();
+            const starRow = await starPage.starRowLocator.boundingBox();
 
-            // Assert - the circle is 40px wide (its height), not the 500px container
-            expect(host?.width).toBe(40);
-            expect(host?.width).toBeLessThan(containerWidth);
-        });
-
-        test('should size a star row to its shape', async ({ page }) => {
-            // Arrange
-            const flexPage = new PieSkeletonFlexSizingPage(page);
-            await flexPage.load();
-            const containerWidth = (await flexPage.containerLocator.boundingBox())?.width ?? 0;
-
-            // Act
-            const host = await flexPage.hostIn('star').boundingBox();
-
-            // Assert - 3 stars of spacing-e (24px) is 72px, not the 500px container
+            // Assert - `min-inline-size` keeps the host at the star-row width, so nothing is clipped
             expect(host?.width).toBe(72);
-            expect(host?.width).toBeLessThan(containerWidth);
+            expect(starRow?.width).toBe(72);
+            await expect(starPage.starLocator).toHaveCount(3);
         });
     });
 
-    test.describe('circle variant', () => {
+    test.describe('circle shape', () => {
         test('should size a circle by its height and ignore width', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'circle', width: '200px', height: '80px' });
+            const skeleton = await loadSkeleton(page, { shape: 'circle', width: '200px', height: '80px' });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
@@ -587,11 +645,11 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('star variant sizing', () => {
+    test.describe('star shape sizing', () => {
         test('should size the row from the star size and number of stars, ignoring width', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'star', width: '500px', height: '20px', stars: 2,
+                shape: 'star', width: '500px', height: '20px', stars: 2,
             });
 
             // Assert - 2 stars of 20px, so the row is 40px wide regardless of the width prop
@@ -601,10 +659,10 @@ test.describe('PieSkeleton - Component tests', () => {
         });
     });
 
-    test.describe('box variant', () => {
+    test.describe('box shape', () => {
         test('should apply the default 1by1 aspect ratio', async ({ page }) => {
             // Arrange
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px' });
+            const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px' });
 
             // Assert
             const box = await skeleton.containerLocator.boundingBox();
@@ -614,7 +672,7 @@ test.describe('PieSkeleton - Component tests', () => {
         aspectRatios.forEach((aspectRatio) => {
             test(`should apply the ${aspectRatio} aspect ratio`, async ({ page }) => {
                 // Arrange
-                const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', aspectRatio });
+                const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px', aspectRatio });
 
                 // Assert - the height is the width divided by the ratio (e.g. `4by3` is 4 / 3)
                 const [widthPart, heightPart] = aspectRatio.split('by').map(Number);
@@ -626,7 +684,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should prioritise an explicit height over the aspect ratio', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'box', width: '200px', height: '100px', aspectRatio: '4by3',
+                shape: 'box', width: '200px', height: '100px', aspectRatio: '4by3',
             });
 
             // Assert
@@ -639,7 +697,7 @@ test.describe('PieSkeleton - Component tests', () => {
         borderRadii.forEach((borderRadius) => {
             test(`should apply the ${borderRadius} corner radius`, async ({ page }) => {
                 // Arrange
-                const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', borderRadius });
+                const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px', borderRadius });
 
                 // Assert
                 await expect(skeleton.containerLocator).toHaveClass(new RegExp(`c-skeleton--${borderRadius}`));
@@ -649,7 +707,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should fall back to radius-rounded-b for an unsupported value', async ({ page }) => {
             // Arrange
             const skeleton = await loadSkeleton(page, {
-                variant: 'box', width: '200px', borderRadius: 'radius-rounded-z',
+                shape: 'box', width: '200px', borderRadius: 'radius-rounded-z',
             });
 
             // Assert
@@ -658,22 +716,22 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('prop applicability', () => {
-        // `lines` and `stars` only apply to their own variant; `borderRadius` and `aspectRatio`
+        // `lines` and `stars` only apply to their own shape; `borderRadius` and `aspectRatio`
         // only apply to `box`; `width` is ignored by `circle` and `star` (covered by the circle and
         // star sizing tests above).
-        const nonTextVariants = variants.filter((variant) => variant !== 'text');
-        const nonStarVariants = variants.filter((variant) => variant !== 'star');
-        const nonBoxVariants = variants.filter((variant) => variant !== 'box');
+        const nonTextShapes = shapes.filter((shape) => shape !== 'text');
+        const nonStarShapes = shapes.filter((shape) => shape !== 'star');
+        const nonBoxShapes = shapes.filter((shape) => shape !== 'box');
 
-        // A height valid for the variant, so the ignored prop is the only variable.
-        const heightFor = (variant: string) => (variant === 'text' ? 'font-body-l' : '48px');
+        // A height valid for the shape, so the ignored prop is the only variable.
+        const heightFor = (shape: string) => (shape === 'text' ? 'font-body-l' : '48px');
 
         test.describe('lines', () => {
-            nonTextVariants.forEach((variant) => {
-                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+            nonTextShapes.forEach((shape) => {
+                test(`should be ignored by the ${shape} shape`, async ({ page }) => {
                     // Arrange
                     const skeleton = await loadSkeleton(page, {
-                        variant, width: '200px', height: heightFor(variant), lines: 5,
+                        shape, width: '200px', height: heightFor(shape), lines: 5,
                     });
 
                     // Assert - no text lines are rendered
@@ -683,11 +741,11 @@ test.describe('PieSkeleton - Component tests', () => {
         });
 
         test.describe('stars', () => {
-            nonStarVariants.forEach((variant) => {
-                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+            nonStarShapes.forEach((shape) => {
+                test(`should be ignored by the ${shape} shape`, async ({ page }) => {
                     // Arrange
                     const skeleton = await loadSkeleton(page, {
-                        variant, width: '200px', height: heightFor(variant), stars: 5,
+                        shape, width: '200px', height: heightFor(shape), stars: 5,
                     });
 
                     // Assert - no stars are rendered
@@ -697,11 +755,11 @@ test.describe('PieSkeleton - Component tests', () => {
         });
 
         test.describe('borderRadius', () => {
-            nonBoxVariants.forEach((variant) => {
-                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+            nonBoxShapes.forEach((shape) => {
+                test(`should be ignored by the ${shape} shape`, async ({ page }) => {
                     // Arrange
                     const skeleton = await loadSkeleton(page, {
-                        variant, width: '200px', height: heightFor(variant), borderRadius: 'radius-rounded-g',
+                        shape, width: '200px', height: heightFor(shape), borderRadius: 'radius-rounded-g',
                     });
 
                     // Assert - the radius class is not applied
@@ -711,11 +769,11 @@ test.describe('PieSkeleton - Component tests', () => {
         });
 
         test.describe('aspectRatio', () => {
-            nonBoxVariants.forEach((variant) => {
-                test(`should be ignored by the ${variant} variant`, async ({ page }) => {
+            nonBoxShapes.forEach((shape) => {
+                test(`should be ignored by the ${shape} shape`, async ({ page }) => {
                     // Arrange
                     const skeleton = await loadSkeleton(page, {
-                        variant, width: '200px', height: heightFor(variant), aspectRatio: '4by3',
+                        shape, width: '200px', height: heightFor(shape), aspectRatio: '4by3',
                     });
 
                     // Assert - the aspect ratio class is not applied
@@ -726,13 +784,13 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('inapplicable heights are ignored', () => {
-        // Each variant falls back to its default height when given a height it does not accept:
+        // Each shape falls back to its default height when given a height it does not accept:
         // - `text` only accepts typography identifiers
         // - `pill` only accepts button-* (and spacing or absolute) heights
         // - `star` ignores percentages
         // - `box` and `circle` accept neither typography identifiers nor button-* heights
         const cases: Array<[string, string[]]> = [
-            // [variant, heights the variant does not accept]
+            // [shape, heights the shape does not accept]
             ['box', ['font-body-l', 'button-medium']],
             ['circle', ['font-body-l', 'button-medium']],
             ['pill', ['font-body-l']],
@@ -740,25 +798,25 @@ test.describe('PieSkeleton - Component tests', () => {
             ['star', ['font-body-l', 'button-medium', '50%']],
         ];
 
-        cases.forEach(([variant, heights]) => {
+        cases.forEach(([shape, heights]) => {
             heights.forEach((height) => {
-                test(`should ignore the ${height} height on the ${variant} variant`, async ({ page }) => {
+                test(`should ignore the ${height} height on the ${shape} shape`, async ({ page }) => {
                     // Arrange
-                    const skeleton = await loadSkeleton(page, { variant, width: '200px', height });
+                    const skeleton = await loadSkeleton(page, { shape, width: '200px', height });
 
-                    // Assert - the variant keeps its default height
-                    if (variant === 'box') {
+                    // Assert - the shape keeps its default height
+                    if (shape === 'box') {
                         const box = await skeleton.containerLocator.boundingBox();
                         expect(box?.height).toBe(200);
-                    } else if (variant === 'circle') {
+                    } else if (shape === 'circle') {
                         const host = await skeleton.hostLocator.boundingBox();
                         const box = await skeleton.containerLocator.boundingBox();
                         expect(box?.width).toBeCloseTo(host?.width ?? 0, 0);
                         expect(box?.height).toBeCloseTo(box?.width ?? 0, 0);
-                    } else if (variant === 'pill') {
+                    } else if (shape === 'pill') {
                         const box = await skeleton.containerLocator.boundingBox();
                         expect(box?.height).toBe(48);
-                    } else if (variant === 'text') {
+                    } else if (shape === 'text') {
                         const box = await skeleton.lineLocator.first().boundingBox();
                         expect(box?.height).toBe(24);
                     } else {
@@ -779,7 +837,7 @@ test.describe('PieSkeleton - Component tests', () => {
             test(`should ignore the ${height} height`, async ({ page }) => {
                 // Arrange
                 const skeleton = await loadSkeleton(page, {
-                    variant: 'text', width: '200px', height, lines: 1,
+                    shape: 'text', width: '200px', height, lines: 1,
                 });
 
                 // Assert - the line keeps the default font-body-l line height (24px)
@@ -790,10 +848,10 @@ test.describe('PieSkeleton - Component tests', () => {
     });
 
     test.describe('accessibility', () => {
-        variants.forEach((variant) => {
-            test(`should hide the ${variant} variant from assistive technology and interaction`, async ({ page }) => {
+        shapes.forEach((shape) => {
+            test(`should hide the ${shape} shape from assistive technology and interaction`, async ({ page }) => {
                 // Arrange
-                const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const skeleton = await loadSkeleton(page, { shape, width: '200px', height: '48px' });
 
                 // Assert - hidden from assistive technology
                 await expect(skeleton.containerLocator).toHaveAttribute('aria-hidden', 'true');
@@ -816,20 +874,22 @@ test.describe('PieSkeleton - Component tests', () => {
     test.describe('reduced motion', () => {
         test('should animate the shimmer by default', async ({ page }) => {
             // Arrange - no motion preference. The control proves the shimmer is otherwise running.
-            const skeleton = await loadSkeleton(page, { variant: 'box', width: '200px', height: '48px' });
+            const skeleton = await loadSkeleton(page, { shape: 'box', width: '200px', height: '48px' });
 
             // Assert
             const animationName = await skeleton.containerLocator.evaluate((el) => getComputedStyle(el).animationName);
             expect(animationName).toBe('skeletonShimmer');
         });
 
-        const shapes = variants.filter((variant) => variant !== 'star' && variant !== 'text');
+        // The box, circle and pill shapes use the shimmer mixin directly; the star and text shapes
+        // draw their shimmer on child elements instead.
+        const animatableShapes = shapes.filter((shape) => shape !== 'star' && shape !== 'text');
 
-        shapes.forEach((variant) => {
-            test(`should not animate the ${variant} shape when the user prefers reduced motion`, async ({ page }) => {
+        animatableShapes.forEach((shape) => {
+            test(`should not animate the ${shape} shape when the user prefers reduced motion`, async ({ page }) => {
                 // Arrange
                 await page.emulateMedia({ reducedMotion: 'reduce' });
-                const skeleton = await loadSkeleton(page, { variant, width: '200px', height: '48px' });
+                const skeleton = await loadSkeleton(page, { shape, width: '200px', height: '48px' });
 
                 // Assert
                 const animationName = await skeleton.containerLocator.evaluate((el) => getComputedStyle(el).animationName);
@@ -840,7 +900,7 @@ test.describe('PieSkeleton - Component tests', () => {
         test('should not animate the star shimmer when the user prefers reduced motion', async ({ page }) => {
             // Arrange
             await page.emulateMedia({ reducedMotion: 'reduce' });
-            const skeleton = await loadSkeleton(page, { variant: 'star', stars: 1 });
+            const skeleton = await loadSkeleton(page, { shape: 'star', stars: 1 });
 
             // Assert
             const animationName = await skeleton.starLocator.first().evaluate((el) => getComputedStyle(el).animationName);
@@ -851,7 +911,7 @@ test.describe('PieSkeleton - Component tests', () => {
             // Arrange
             await page.emulateMedia({ reducedMotion: 'reduce' });
             const skeleton = await loadSkeleton(page, {
-                variant: 'text', width: '200px', height: 'font-body-l', lines: 1,
+                shape: 'text', width: '200px', height: 'font-body-l', lines: 1,
             });
 
             // Assert

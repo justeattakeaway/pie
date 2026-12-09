@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-storybook",
-  "version": "1.90.10",
+  "version": "1.91.1",
   "private": true,
   "description": "Storybook for PIE Design System components",
   "scripts": {
@@ -16,15 +16,15 @@
   "author": "Just Eat Takeaway.com - Design System Team",
   "license": "Apache-2.0",
   "dependencies": {
-    "@justeat/pie-design-tokens": "7.16.0",
-    "@justeattakeaway/pie-css": "1.9.3",
-    "@justeattakeaway/pie-icons-webc": "1.32.1",
-    "@justeattakeaway/pie-webc": "1.1.7",
+    "@justeat/pie-design-tokens": "7.16.1",
+    "@justeattakeaway/pie-css": "1.9.4",
+    "@justeattakeaway/pie-icons-webc": "1.32.2",
+    "@justeattakeaway/pie-webc": "1.2.1",
     "dompurify": "3.4.15"
   },
   "devDependencies": {
     "@justeattakeaway/pie-icons-configs": "5.21.0",
-    "@justeattakeaway/pie-monorepo-utils": "0.9.14",
+    "@justeattakeaway/pie-monorepo-utils": "0.9.15",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-designs": "11.1.4",
     "@storybook/addon-docs": "10.6.10",
