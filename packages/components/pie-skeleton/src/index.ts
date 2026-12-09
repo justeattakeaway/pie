@@ -9,9 +9,9 @@ import styles from './skeleton.scss?inline';
 import {
     type SkeletonProps,
     defaultProps,
+    shapes,
     variants,
-    backgroundColors,
-    backgroundColorClassNames,
+    variantClassNames,
     aspectRatios,
     borderRadii,
     buttonSizes,
@@ -35,18 +35,15 @@ const LENGTH_REGEX = /^\d*\.?\d+(px|rem|em|%|vh|vw)$/;
  */
 @safeCustomElement('pie-skeleton')
 export class PieSkeleton extends PieElement implements SkeletonProps {
-    // Reflected so the host can be targeted by `:host([variant="..."])` in CSS (e.g. to size
-    // `circle` and `star` to their shape rather than filling the container).
+    // Reflected so the host can be targeted by `:host([shape="..."])` in CSS (e.g. to stop a
+    // `star` row from being sized below the width its stars occupy).
     @property({ type: String, reflect: true })
+    @validPropertyValues(componentSelector, shapes, defaultProps.shape)
+    public shape = defaultProps.shape;
+
+    @property({ type: String })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
-
-    @property({ type: String })
-    @validPropertyValues(componentSelector, backgroundColors, defaultProps.backgroundColor)
-    public backgroundColor = defaultProps.backgroundColor;
-
-    @property({ type: String })
-    public width: SkeletonProps['width'];
 
     @property({ type: String })
     public height: SkeletonProps['height'];
@@ -116,25 +113,25 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
     }
 
     /**
-     * Resolves the `height` prop to a CSS length for the variants that accept absolute values,
+     * Resolves the `height` prop to a CSS length for the shapes that accept absolute values,
      * percentages or spacing identifiers (box, circle, pill and star).
      * Returns `undefined` when the value is handled elsewhere (a `button-*` size) or isn't valid
-     * for the variant, so the CSS default applies.
+     * for the shape, so the CSS default applies.
      *
      * @private
      */
     private _resolveHeight (): string | undefined {
-        const { height, variant } = this;
+        const { height, shape } = this;
 
         if (!height) return undefined;
 
         if (this._isSpacingIdentifier(height)) return `var(--dt-${height})`;
 
-        // For pill variants, the height is defined by a class
-        if (variant === 'pill' && this._isButtonSize(height)) return undefined;
+        // For pill shapes, the height is defined by a class
+        if (shape === 'pill' && this._isButtonSize(height)) return undefined;
 
-        // The star variant ignores percentages: a row of fixed-shape stars has no percentage height.
-        if (variant === 'star' && height.endsWith('%')) return undefined;
+        // The star shape ignores percentages: a row of fixed-shape stars has no percentage height.
+        if (shape === 'star' && height.endsWith('%')) return undefined;
 
         return LENGTH_REGEX.test(height) ? height : undefined;
     }
@@ -146,21 +143,21 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
      */
     private get _rootClasses (): Record<string, boolean> {
         const {
-            variant, backgroundColor, borderRadius, aspectRatio, isResponsive, height,
+            shape, variant, borderRadius, aspectRatio, isResponsive, height,
         } = this;
 
         const classes: Record<string, boolean> = {
             'c-skeleton': true,
-            [`c-skeleton--${variant}`]: true,
-            [backgroundColorClassNames[backgroundColor]]: true,
+            [`c-skeleton--${shape}`]: true,
+            [variantClassNames[variant]]: true,
         };
 
-        if (variant === 'box') {
+        if (shape === 'box') {
             classes[`c-skeleton--${borderRadius}`] = true;
             classes[`c-skeleton--${aspectRatio}`] = true;
         }
 
-        if (variant === 'pill') {
+        if (shape === 'pill') {
             if (this._isButtonSize(height)) {
                 classes[`c-skeleton--${height}`] = true;
             } else if (!this._resolveHeight()) {
@@ -179,27 +176,22 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
      * @private
      */
     private get _rootStyles (): string {
-        const { variant, width } = this;
+        const { shape } = this;
         const styles: string[] = [];
 
-        // `width` is ignored by the circle and star variants.
-        if (width && variant !== 'circle' && variant !== 'star') {
-            styles.push(`width: ${width}`);
-        }
-
-        if (variant === 'circle') {
+        if (shape === 'circle') {
             // A circle is sized by its height; width follows so it stays 1:1.
             const height = this._resolveHeight();
             if (height) {
                 styles.push(`width: ${height}`, `height: ${height}`);
             }
-        } else if (variant === 'box' || variant === 'pill') {
+        } else if (shape === 'box' || shape === 'pill') {
             const height = this._resolveHeight();
             if (height) styles.push(`height: ${height}`);
         }
 
-        // The star variant sizes each star from a single custom property.
-        if (variant === 'star') {
+        // The star shape sizes each star from a single custom property.
+        if (shape === 'star') {
             const size = this._resolveHeight();
             if (size) styles.push(`--skeleton-star-size: ${size}`);
         }
@@ -208,7 +200,7 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
     }
 
     /**
-     * Renders the text lines for the `text` variant. When there's more than one line,
+     * Renders the text lines for the `text` shape. When there's more than one line,
      * the last line is drawn at half width (handled in CSS through the `is-last` class).
      *
      * @private
@@ -231,7 +223,7 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
     }
 
     /**
-     * Renders the stars for the `star` variant.
+     * Renders the stars for the `star` shape.
      *
      * @private
      */
@@ -240,14 +232,14 @@ export class PieSkeleton extends PieElement implements SkeletonProps {
     }
 
     /**
-     * Renders the shapes drawn inside the root element. The box, circle and pill variants
+     * Renders the shapes drawn inside the root element. The box, circle and pill shapes
      * are drawn by the root element itself, so they have no children.
      *
      * @private
      */
     private _renderShapes () {
-        if (this.variant === 'text') return this._renderTextLines();
-        if (this.variant === 'star') return this._renderStars();
+        if (this.shape === 'text') return this._renderTextLines();
+        if (this.shape === 'star') return this._renderStars();
         return nothing;
     }
 

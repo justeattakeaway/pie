@@ -1,5 +1,24 @@
 # @justeattakeaway/pie-webc
 
+## 1.2.0
+
+### Minor Changes
+
+- [Added] - Popover scaffolding ([#3386](https://github.com/justeattakeaway/pie/pull/3386)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+### Patch Changes
+
+- Updated dependencies [[`2ea3994`](https://github.com/justeattakeaway/pie/commit/2ea39948c3f0f8c99da165f24d576ec3e6e67fe9), [`f899a16`](https://github.com/justeattakeaway/pie/commit/f899a16a469fd5aa19f2cf092a81db143d6fd191)]:
+  - @justeattakeaway/pie-popover@0.1.0
+  - @justeattakeaway/pie-skeleton@0.5.0
+
+## 1.1.8
+
+### Patch Changes
+
+- Updated dependencies [[`5f7290e`](https://github.com/justeattakeaway/pie/commit/5f7290ecb7b5440cf16bb989e6ebe35833ed32eb)]:
+  - @justeattakeaway/pie-skeleton@0.4.0
+
 ## 1.1.7
 
 ### Patch Changes

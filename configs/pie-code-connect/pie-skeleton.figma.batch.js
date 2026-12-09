@@ -10,7 +10,7 @@ const selectedComponentName = process.env.FRAMEWORK === 'react' ? componentNameR
 // `Type` carries both the shapes and the two star counts, so read the raw value and map it here.
 const type = getInstanceProp('getPropertyValue', 'Type');
 
-const variant = {
+const shape = {
     Box: 'box',
     Circle: 'circle',
     Pill: 'pill',
@@ -19,19 +19,19 @@ const variant = {
     '5 Stars': 'star',
 }[type];
 
-const backgroundColor = getInstanceProp('getEnum', 'Colour', {
+const variant = getInstanceProp('getEnum', 'Colour', {
     Default: 'default',
     Strong: 'strong',
     Subtle: 'subtle',
 });
 
-// `stars` only applies to the star variant: 5 Stars renders five, while 1 Star keeps the default of one.
+// `stars` only applies to the star shape: 5 Stars renders five, while 1 Star keeps the default of one.
 const stars = type === '5 Stars' ? 5 : 1;
 
 const props = [
-    renderProp('variant', variant, 'box'),
-    renderProp('backgroundColor', backgroundColor, 'default'),
-    variant === 'star' ? renderProp('stars', stars, 1) : '',
+    renderProp('shape', shape, 'box'),
+    renderProp('variant', variant, 'default'),
+    shape === 'star' ? renderProp('stars', stars, 1) : '',
 ].filter(Boolean).join('\n    ');
 
 // Define template

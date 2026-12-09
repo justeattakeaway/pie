@@ -4007,7 +4007,7 @@ __metadata:
     "@justeattakeaway/pie-icons": "npm:5.35.0"
     "@justeattakeaway/pie-icons-webc": "npm:1.32.1"
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.14"
-    "@justeattakeaway/pie-webc": "npm:1.1.7"
+    "@justeattakeaway/pie-webc": "npm:1.2.0"
     "@lit-labs/eleventy-plugin-lit": "npm:1.0.6"
     "@lit-labs/ssr-client": "npm:1.1.8"
     "@types/markdown-it": "npm:14.1.2"
@@ -4279,6 +4279,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@justeattakeaway/pie-popover@npm:0.1.0, @justeattakeaway/pie-popover@workspace:packages/components/pie-popover":
+  version: 0.0.0-use.local
+  resolution: "@justeattakeaway/pie-popover@workspace:packages/components/pie-popover"
+  dependencies:
+    "@justeattakeaway/pie-components-config": "npm:0.21.7"
+    "@justeattakeaway/pie-css": "npm:1.9.3"
+    "@justeattakeaway/pie-monorepo-utils": "npm:0.9.14"
+    "@justeattakeaway/pie-webc-core": "npm:22.1.1"
+  languageName: unknown
+  linkType: soft
+
 "@justeattakeaway/pie-radio-group@npm:1.2.18, @justeattakeaway/pie-radio-group@workspace:packages/components/pie-radio-group":
   version: 0.0.0-use.local
   resolution: "@justeattakeaway/pie-radio-group@workspace:packages/components/pie-radio-group"
@@ -4317,7 +4328,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justeattakeaway/pie-skeleton@npm:0.3.3, @justeattakeaway/pie-skeleton@workspace:packages/components/pie-skeleton":
+"@justeattakeaway/pie-skeleton@npm:0.5.0, @justeattakeaway/pie-skeleton@workspace:packages/components/pie-skeleton":
   version: 0.0.0-use.local
   resolution: "@justeattakeaway/pie-skeleton@workspace:packages/components/pie-skeleton"
   dependencies:
@@ -4349,7 +4360,7 @@ __metadata:
     "@justeattakeaway/pie-icons-configs": "npm:5.21.0"
     "@justeattakeaway/pie-icons-webc": "npm:1.32.1"
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.14"
-    "@justeattakeaway/pie-webc": "npm:1.1.7"
+    "@justeattakeaway/pie-webc": "npm:1.2.0"
     "@storybook/addon-a11y": "npm:10.6.10"
     "@storybook/addon-designs": "npm:11.1.4"
     "@storybook/addon-docs": "npm:10.6.10"
@@ -4520,7 +4531,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justeattakeaway/pie-webc@npm:1.1.7, @justeattakeaway/pie-webc@workspace:packages/components/pie-webc":
+"@justeattakeaway/pie-webc@npm:1.2.0, @justeattakeaway/pie-webc@workspace:packages/components/pie-webc":
   version: 0.0.0-use.local
   resolution: "@justeattakeaway/pie-webc@workspace:packages/components/pie-webc"
   dependencies:
@@ -4547,10 +4558,11 @@ __metadata:
     "@justeattakeaway/pie-modal": "npm:1.27.21"
     "@justeattakeaway/pie-notification": "npm:1.0.7"
     "@justeattakeaway/pie-pagination": "npm:0.3.1"
+    "@justeattakeaway/pie-popover": "npm:0.1.0"
     "@justeattakeaway/pie-radio": "npm:1.2.11"
     "@justeattakeaway/pie-radio-group": "npm:1.2.18"
     "@justeattakeaway/pie-select": "npm:0.10.4"
-    "@justeattakeaway/pie-skeleton": "npm:0.3.3"
+    "@justeattakeaway/pie-skeleton": "npm:0.5.0"
     "@justeattakeaway/pie-spinner": "npm:1.5.13"
     "@justeattakeaway/pie-switch": "npm:2.7.13"
     "@justeattakeaway/pie-tabs": "npm:0.1.40"
