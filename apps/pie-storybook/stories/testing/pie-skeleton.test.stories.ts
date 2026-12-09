@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { type Meta } from '@storybook/web-components';
 
@@ -7,8 +7,8 @@ import '@justeattakeaway/pie-webc/components/button';
 import {
     type SkeletonProps,
     defaultProps,
+    shapes,
     variants,
-    backgroundColors,
     borderRadii,
     aspectRatios,
     buttonSizes,
@@ -18,12 +18,17 @@ import { createStory, createVariantStory, type TemplateFunction } from '../../ut
 import { skeletonLoadingRegionTemplate } from '../pie-skeleton-shared';
 import { typographyIdentifiers } from '../../utilities/typographyIdentifiers';
 
-type SkeletonStoryMeta = Meta<SkeletonProps>;
+/**
+ * The story args add a `width` on top of the component props. Width is not a prop: the template
+ * applies it to the host element, so it lives on the element that is the flex/grid item. This lets
+ * the story (and the browser tests) set a width in the same way a consumer would.
+ */
+type SkeletonStoryArgs = SkeletonProps & { width?: string };
 
-// `width` and `height` are omitted from `defaultProps` (they have no default), but they must be
-// present in the story args for the browser tests to set them through the story URL. `height` is
-// left undefined so the box keeps its default 1:1 aspect ratio.
-const defaultArgs: SkeletonProps = {
+type SkeletonStoryMeta = Meta<SkeletonStoryArgs>;
+
+// `height` is left undefined so the box keeps its default 1:1 aspect ratio.
+const defaultArgs: SkeletonStoryArgs = {
     ...defaultProps,
     width: '200px',
     height: undefined,
@@ -43,9 +48,9 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
 
 export default skeletonStoryMeta;
 
-const Template: TemplateFunction<SkeletonProps> = ({
+const Template: TemplateFunction<SkeletonStoryArgs> = ({
+    shape,
     variant,
-    backgroundColor,
     width,
     height,
     lines,
@@ -55,9 +60,9 @@ const Template: TemplateFunction<SkeletonProps> = ({
     isResponsive,
 }) => html`
     <pie-skeleton
+        style="${ifDefined(width ? `width: ${width};` : undefined)}"
+        shape="${ifDefined(shape)}"
         variant="${ifDefined(variant)}"
-        backgroundColor="${ifDefined(backgroundColor)}"
-        width="${ifDefined(width)}"
         height="${ifDefined(height)}"
         lines="${ifDefined(lines)}"
         stars="${ifDefined(stars)}"
@@ -66,82 +71,82 @@ const Template: TemplateFunction<SkeletonProps> = ({
         ?isResponsive="${isResponsive}">
     </pie-skeleton>`;
 
-export const Default = createStory<SkeletonProps>(Template, defaultArgs)();
+export const Default = createStory<SkeletonStoryArgs>(Template, defaultArgs)();
 
-// Every variant, using each variant's default height.
-export const Variants = createVariantStory<SkeletonProps>(Template, {
-    variant: [...variants],
+// Every shape, using each shape's default height.
+export const Shapes = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: [...shapes],
 }, { multiColumn: true });
 
-// Every background colour across all variants, shown on a neutral grey container rather than the
+// Every skeleton colour across all shapes, shown on a neutral grey container rather than the
 // default white, so the light-mode skeleton colours (including the white subtle one) stand out.
-export const BackgroundColors = createVariantStory<SkeletonProps>(Template, {
+export const Variants = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: [...shapes],
     variant: [...variants],
-    backgroundColor: [...backgroundColors],
 }, { multiColumn: true, bgColor: 'grey-80%-L' });
 
-// Every available text height (typography identifier), except the redundant strong/italic variants.
-export const TextHeights = createVariantStory<SkeletonProps>(Template, {
-    variant: ['text'],
+// Every available text height (typography identifier), except the redundant strong/italic shapes.
+export const TextHeights = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['text'],
     height: typographyIdentifiers,
     lines: [3],
 }, { multiColumn: true });
 
 // Number of text lines, including the single-line and maximum cases.
-export const TextLines = createVariantStory<SkeletonProps>(Template, {
-    variant: ['text'],
+export const TextLines = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['text'],
     height: ['font-body-l'],
     lines: [1, 3, 10],
 }, { multiColumn: true });
 
-// Spacing identifier heights across the variants that accept them.
-export const SpacingHeights = createVariantStory<SkeletonProps>(Template, {
-    variant: ['box', 'circle', 'pill', 'star'],
+// Spacing identifier heights across the shapes that accept them.
+export const SpacingHeights = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['box', 'circle', 'pill', 'star'],
     height: ['spacing-b', 'spacing-e', 'spacing-i'],
 }, { multiColumn: true });
 
-// Absolute and percentage widths.
-export const Widths = createVariantStory<SkeletonProps>(Template, {
-    variant: ['box', 'pill'],
+// Absolute and percentage widths, set on the host element.
+export const Widths = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['box', 'pill'],
     width: ['100%', '50%', '120px'],
 }, { multiColumn: true });
 
 // Pill heights matching each pie-button size, with and without isResponsive.
-export const PillButtonHeights = createVariantStory<SkeletonProps>(Template, {
-    variant: ['pill'],
+export const PillButtonHeights = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['pill'],
     height: [...buttonSizes],
     isResponsive: [false, true],
 }, { multiColumn: true });
 
 // Star sizes as absolute values and spacing identifiers, for a single star and a full row.
-export const StarSizes = createVariantStory<SkeletonProps>(Template, {
-    variant: ['star'],
+export const StarSizes = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['star'],
     height: ['16px', 'spacing-e'],
     stars: [1, 5],
 }, { multiColumn: true });
 
 // Box corner radius overrides.
-export const BorderRadii = createVariantStory<SkeletonProps>(Template, {
-    variant: ['box'],
+export const BorderRadii = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['box'],
     borderRadius: [...borderRadii],
 }, { multiColumn: true });
 
 // Box aspect ratios, including the portrait ones.
-export const AspectRatios = createVariantStory<SkeletonProps>(Template, {
-    variant: ['box'],
+export const AspectRatios = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['box'],
     aspectRatio: [...aspectRatios],
 }, { multiColumn: true });
 
 // Out-of-range lines are clamped to 1 to 10.
-export const ClampedLines = createVariantStory<SkeletonProps>(Template, {
-    variant: ['text'],
+export const ClampedLines = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['text'],
     height: ['font-body-l'],
     lines: [0, 12],
 }, { multiColumn: true });
 
 // Out-of-range stars are clamped to 1 to 10.
-export const ClampedStars = createVariantStory<SkeletonProps>(Template, {
-    variant: ['star'],
+export const ClampedStars = createVariantStory<SkeletonStoryArgs>(Template, {
+    shape: ['star'],
     stars: [0, 12],
 }, { multiColumn: true });
 
@@ -149,19 +154,19 @@ export const ClampedStars = createVariantStory<SkeletonProps>(Template, {
 // fewer rows), so the combined layout is available to the browser and visual tests.
 const listRow = () => html`
     <div style="display: flex; align-items: flex-start; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--dt-color-divider-default);">
-        <pie-skeleton variant="circle" height="40px"></pie-skeleton>
+        <pie-skeleton shape="circle" height="40px"></pie-skeleton>
         <div style="flex: 1; display: grid; gap: 8px;">
-            <pie-skeleton variant="text" height="font-body-l" lines="2"></pie-skeleton>
+            <pie-skeleton shape="text" height="font-body-l" lines="2"></pie-skeleton>
             <div style="display: flex;">
-              <pie-skeleton variant="star" stars="5"></pie-skeleton>
+              <pie-skeleton shape="star" stars="5"></pie-skeleton>
             </div>
         </div>
-        <pie-skeleton variant="text" height="font-body-l" lines="1" width="64px"></pie-skeleton>
+        <pie-skeleton shape="text" height="font-body-l" lines="1" style="width: 64px;"></pie-skeleton>
     </div>`;
 
-const ListItemsTemplate: TemplateFunction<SkeletonProps> = () => html`
+const ListItemsTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
     <div style="width: 360px; padding: 16px; background-color: var(--dt-color-container-default); border-radius: 12px;">
-        <pie-skeleton variant="box" width="100%" height="56px"></pie-skeleton>
+        <pie-skeleton shape="box" height="56px" style="width: 100%;"></pie-skeleton>
         <div style="margin-block-start: 8px;">
             ${Array.from({ length: 6 }, () => listRow())}
         </div>
@@ -184,19 +189,19 @@ AccessibleLoadingRegion.parameters = {
 // Percentage width and height resolve against the skeleton's parent, so each skeleton sits in a
 // fixed 400 x 400 grid cell. The grid stretches the pie-skeleton host to the cell size, giving the
 // percentages a definite size to resolve against. Used by the browser tests to check percentage sizing.
-const PercentageSizingTemplate: TemplateFunction<SkeletonProps> = () => html`
+const PercentageSizingTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
     <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: start;">
         <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="box-width">
-            <pie-skeleton variant="box" width="50%"></pie-skeleton>
+            <pie-skeleton shape="box" style="width: 50%;"></pie-skeleton>
         </div>
         <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="box-height">
-            <pie-skeleton variant="box" height="50%"></pie-skeleton>
+            <pie-skeleton shape="box" height="50%"></pie-skeleton>
         </div>
         <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="pill-width">
-            <pie-skeleton variant="pill" width="50%" height="button-medium"></pie-skeleton>
+            <pie-skeleton shape="pill" style="width: 50%;" height="button-medium"></pie-skeleton>
         </div>
         <div style="display: grid; inline-size: 400px; block-size: 400px;" data-percentage-container="circle-height">
-            <pie-skeleton variant="circle" height="50%"></pie-skeleton>
+            <pie-skeleton shape="circle" height="50%"></pie-skeleton>
         </div>
     </div>`;
 
@@ -213,16 +218,16 @@ PercentageSizing.parameters = {
 // The pie-button size names a pill can match, i.e. the `button-*` height names without the prefix.
 const buttonHeightParitySizes = buttonSizes.map((height) => height.replace('button-', ''));
 
-const ButtonHeightParityTemplate: TemplateFunction<SkeletonProps> = () => html`
+const ButtonHeightParityTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
     <div style="display: grid; gap: 16px; justify-items: start;">
         ${buttonHeightParitySizes.map((size) => html`
             <div style="display: flex; align-items: center; gap: 16px;" data-button-pair="${size}">
-                <pie-skeleton variant="pill" height="button-${size}"></pie-skeleton>
+                <pie-skeleton shape="pill" height="button-${size}"></pie-skeleton>
                 <pie-button size="${size}">Button</pie-button>
             </div>`)}
         ${buttonHeightParitySizes.map((size) => html`
             <div style="display: flex; align-items: center; gap: 16px;" data-button-pair-responsive="${size}">
-                <pie-skeleton variant="pill" height="button-${size}" isResponsive></pie-skeleton>
+                <pie-skeleton shape="pill" height="button-${size}" isResponsive></pie-skeleton>
                 <pie-button size="${size}" isResponsive>Button</pie-button>
             </div>`)}
     </div>`;
@@ -233,22 +238,97 @@ ButtonHeightParity.parameters = {
     controls: { disable: true },
 };
 
-// A column flex container that does not stretch its items (`align-items: flex-start`). A percentage
-// width must still resolve against the container, not a shrink-wrapped host, while `circle` and
-// `star` (which ignore width) must keep sizing to their shape rather than filling the container.
-// Used by the browser tests to check the sizing behaviour inside flex containers.
-const FlexSizingTemplate: TemplateFunction<SkeletonProps> = () => html`
-    <div style="display: flex; flex-direction: column; align-items: flex-start; inline-size: 500px;" data-flex-container>
-        <pie-skeleton data-flex-case="box-full" variant="box" height="20px" width="100%"></pie-skeleton>
-        <pie-skeleton data-flex-case="box-half" variant="box" height="20px" width="50%"></pie-skeleton>
-        <pie-skeleton data-flex-case="text-half" variant="text" width="50%"></pie-skeleton>
-        <pie-skeleton data-flex-case="pill-half" variant="pill" width="50%"></pie-skeleton>
-        <pie-skeleton data-flex-case="circle" variant="circle" height="40px"></pie-skeleton>
-        <pie-skeleton data-flex-case="star" variant="star" height="spacing-e" stars="3"></pie-skeleton>
+// The display modes a skeleton can sit in. Each is its own story (below) so a regression in one
+// mode is isolated. `align-items: flex-start` is the case that previously collapsed a percentage
+// width, because the flex item shrink-wrapped instead of resolving against the container.
+const displayModes = {
+    block: 'display: block;',
+    'flex-row': 'display: flex; flex-direction: row; gap: 16px;',
+    'flex-row-start': 'display: flex; flex-direction: row; align-items: flex-start; gap: 16px;',
+    'flex-column': 'display: flex; flex-direction: column; gap: 16px;',
+    'flex-column-start': 'display: flex; flex-direction: column; align-items: flex-start; gap: 16px;',
+} as const;
+
+type DisplayMode = keyof typeof displayModes;
+
+// Each shape sits in its own container using the display mode, so a fixed-width instance and a 50%
+// instance can be compared in parallel. The vertical layouts also get an instance with no width, which
+// fills a stretching container (block and flex column). The horizontal flex rows omit it: with no
+// width it would sit at its content width rather than fill.
+const modesWithoutFullWidth = ['flex-row', 'flex-row-start'];
+
+const fullWidthInstance = (mode: DisplayMode, shape: 'box' | 'text' | 'pill', height: string) => (
+    modesWithoutFullWidth.includes(mode)
+        ? nothing
+        : html`<pie-skeleton data-mode-shape="${shape}-full" shape="${shape}" height="${height}"></pie-skeleton>`
+);
+
+const displayModeTemplate = (mode: DisplayMode): TemplateFunction<SkeletonStoryArgs> => () => html`
+    <div style="display: grid; gap: 24px; inline-size: 600px;">
+        <div data-mode-container="box" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="box-fixed" shape="box" height="24px" style="width: 80px;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="box-percent" shape="box" height="24px" style="width: 50%;"></pie-skeleton>
+            ${fullWidthInstance(mode, 'box', '24px')}
+        </div>
+        <div data-mode-container="text" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="text-fixed" shape="text" height="font-body-l" style="width: 120px;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="text-percent" shape="text" height="font-body-l" style="width: 50%;"></pie-skeleton>
+            ${fullWidthInstance(mode, 'text', 'font-body-l')}
+        </div>
+        <div data-mode-container="pill" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="pill-fixed" shape="pill" height="button-medium" style="width: 160px;"></pie-skeleton>
+            <pie-skeleton data-mode-shape="pill-percent" shape="pill" height="button-medium" style="width: 50%;"></pie-skeleton>
+            ${fullWidthInstance(mode, 'pill', 'button-medium')}
+        </div>
+        <div data-mode-container="circle" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="circle" shape="circle" height="24px"></pie-skeleton>
+        </div>
+        <div data-mode-container="star" style="${displayModes[mode]}">
+            <pie-skeleton data-mode-shape="star" shape="star" height="spacing-e" stars="3"></pie-skeleton>
+        </div>
     </div>`;
 
-export const FlexSizing = FlexSizingTemplate.bind({});
-FlexSizing.parameters = {
+export const DisplayModeBlock = displayModeTemplate('block').bind({});
+DisplayModeBlock.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+export const DisplayModeFlexRow = displayModeTemplate('flex-row').bind({});
+DisplayModeFlexRow.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+export const DisplayModeFlexRowStart = displayModeTemplate('flex-row-start').bind({});
+DisplayModeFlexRowStart.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+export const DisplayModeFlexColumn = displayModeTemplate('flex-column').bind({});
+DisplayModeFlexColumn.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+export const DisplayModeFlexColumnStart = displayModeTemplate('flex-column-start').bind({});
+DisplayModeFlexColumnStart.parameters = {
+    layout: 'padded',
+    controls: { disable: true },
+};
+
+// A star host given a width smaller than the stars occupy. The star row's intrinsic width (3 x 24px
+// = 72px) is enforced through `min-inline-size`, so the stars are never clipped by the smaller
+// width. The browser test asserts the host keeps the 72px star-row width rather than the 20px asked
+// for, and that no star is clipped.
+const StarMinWidthTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
+    <div style="display: flex; gap: 24px; align-items: flex-start; inline-size: 500px;" data-star-min-width-container>
+        <pie-skeleton data-star-min-width shape="star" height="spacing-e" stars="3" style="width: 20px;"></pie-skeleton>
+    </div>`;
+
+export const StarMinWidth = StarMinWidthTemplate.bind({});
+StarMinWidth.parameters = {
     layout: 'padded',
     controls: { disable: true },
 };
