@@ -6,8 +6,8 @@ import { skeleton } from '../helpers/page-object/selectors.ts';
 // The testing stories that make up the visual regression coverage, with a readable snapshot name.
 const visualStories: Array<[string, string]> = [
     ['skeleton--default', 'Default'],
-    ['skeleton--variants', 'Variants'],
-    ['skeleton--background-colors', 'Background colors'],
+    ['skeleton--shapes', 'Shapes'],
+    ['skeleton--skeleton-colors', 'Skeleton colors'],
     ['skeleton--text-heights', 'Text heights'],
     ['skeleton--text-lines', 'Text lines'],
     ['skeleton--spacing-heights', 'Spacing heights'],
