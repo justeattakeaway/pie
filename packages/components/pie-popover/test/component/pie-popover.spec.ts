@@ -1,6 +1,16 @@
 import { test, expect, type Page } from '@playwright/test';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
 
+const disableTriggerFocusDelegation = (page: Page, componentName: 'pie-button' | 'pie-icon-button') => page.addInitScript((targetName) => {
+    const { attachShadow: nativeAttachShadow } = Element.prototype;
+
+    Element.prototype.attachShadow = function attachShadowWithoutTriggerDelegation (options: ShadowRootInit): ShadowRoot {
+        return nativeAttachShadow.call(this, this.localName === targetName
+            ? { ...options, delegatesFocus: false }
+            : options);
+    };
+}, componentName);
+
 declare global {
     interface Window {
         __popoverEvents: Array<{
@@ -128,7 +138,7 @@ test.describe('PiePopover - Component tests', () => {
         await page.waitForFunction(() => window.__eventsArray.length > 0);
 
         expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
-        await expect(page.getByTestId('popover-trigger')).toBeFocused();
+        await expect(page.getByTestId('popover-trigger').locator('button')).toBeFocused();
         await expect(page.locator('pie-popover').locator('[data-test-id="pie-popover"]')).toBeVisible();
     });
 
@@ -219,5 +229,39 @@ test.describe('PiePopover - Component tests', () => {
         await page.getByText('Open', { exact: true }).click();
         await page.waitForFunction(() => window.__eventsArray.length > 0);
         expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
+    });
+
+    // Nuxt SSR can hydrate trigger shadow roots without focus delegation, so verify Escape restores focus inside each PIE trigger.
+    test.describe('Escape focus restoration when delegation is unavailable', () => {
+        (['pie-button', 'pie-icon-button'] as const).forEach((triggerTag) => {
+            test(`should return focus to the internal control of ${triggerTag}`, async ({ page }) => {
+                const basePage = new BasePage(page, 'popover--default');
+                await disableTriggerFocusDelegation(page, triggerTag);
+                await basePage.load({
+                    isOpen: false,
+                    respondToRequests: true,
+                    triggerType: triggerTag === 'pie-button' ? 'button' : 'icon-button',
+                });
+                const trigger = page.getByTestId('popover-trigger');
+                const internalTrigger = trigger.locator('button');
+                const popover = page.locator('pie-popover');
+                const contentButton = page.getByTestId('popover-content-button');
+
+                await expect.poll(() => trigger.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+                await basePage.freezeAnimations();
+                await internalTrigger.click();
+                await expect(popover).toHaveJSProperty('isOpen', true);
+                await contentButton.focus();
+                await expect(contentButton).toBeFocused();
+
+                await basePage.listenForEvent('pie-popover-close');
+                await page.keyboard.press('Escape');
+                await page.waitForFunction(() => window.__eventsArray.length > 0);
+
+                expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
+                await expect(internalTrigger).toBeFocused();
+                await expect(popover).toHaveJSProperty('isOpen', false);
+            });
+        });
     });
 });

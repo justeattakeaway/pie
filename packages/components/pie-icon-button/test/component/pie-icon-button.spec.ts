@@ -1,7 +1,18 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
 import { iconButton } from '../helpers/page-object/selectors.ts';
 import type { IconButtonProps } from '../../src/defs.ts';
+
+const disableIconButtonFocusDelegation = (page: Page) => page.addInitScript(() => {
+    const { attachShadow: nativeAttachShadow } = Element.prototype;
+    Element.prototype.attachShadow = function attachShadowWithoutPieIconButtonDelegation (options: ShadowRootInit): ShadowRoot {
+        if (this.localName === 'pie-icon-button') {
+            return nativeAttachShadow.call(this, { ...options, delegatesFocus: false });
+        }
+
+        return nativeAttachShadow.call(this, options);
+    };
+});
 
 test('should correctly work with native click events', async ({ page }) => {
     // Arrange
@@ -52,4 +63,69 @@ test('should apply all aria attributes to the underlying button element', async 
     await expect(iconButtonComponent).toHaveAttribute('aria-expanded', 'true');
     await expect(iconButtonComponent).toHaveAttribute('aria-controls', 'test-controls');
     await expect(iconButtonComponent).toHaveAttribute('aria-haspopup', 'true');
+});
+
+test.describe('programmatic focus', () => {
+    test('should focus the real internal button and forward focus options when delegation is unavailable', async ({ page }) => {
+        await disableIconButtonFocusDelegation(page);
+        const iconButtonPage = new BasePage(page, 'icon-button--default');
+        await iconButtonPage.load();
+        const host = page.locator(iconButton.selectors.container.dataTestId);
+
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+        const preventScroll = await host.evaluate((element) => {
+            const pieIconButton = element as HTMLElement;
+            const button = pieIconButton.shadowRoot?.querySelector<HTMLButtonElement>('button');
+            if (!button) throw new Error('Expected the internal button');
+            let forwardedOption: boolean | undefined;
+            const nativeFocus = button.focus.bind(button);
+            button.focus = (options?: FocusOptions) => {
+                forwardedOption = options?.preventScroll;
+                nativeFocus(options);
+            };
+            pieIconButton.focus({ preventScroll: true });
+            return forwardedOption;
+        });
+
+        expect(preventScroll).toBe(true);
+        await expect(host.locator('button')).toBeFocused();
+    });
+
+    test('should retain native disabled-button focus behaviour', async ({ page }) => {
+        await disableIconButtonFocusDelegation(page);
+        const iconButtonPage = new BasePage(page, 'icon-button--default');
+        await iconButtonPage.load({ disabled: true });
+        const host = page.locator(iconButton.selectors.container.dataTestId);
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+
+        await page.evaluate(() => {
+            const sentinel = document.createElement('input');
+            sentinel.id = 'focus-sentinel';
+            document.body.append(sentinel);
+            sentinel.focus();
+            (document.querySelector('[data-test-id="pie-icon-button"]') as HTMLElement).focus();
+        });
+
+        await expect(page.locator('#focus-sentinel')).toBeFocused();
+    });
+
+    test('should not move focus when focus is called before the first render', async ({ page }) => {
+        await disableIconButtonFocusDelegation(page);
+        const iconButtonPage = new BasePage(page, 'icon-button--default');
+        await iconButtonPage.load();
+
+        const activeElementId = await page.evaluate(() => {
+            const focusTarget = document.createElement('button');
+            focusTarget.id = 'focus-sentinel';
+            document.body.append(focusTarget);
+            focusTarget.focus();
+
+            const iconButton = document.createElement('pie-icon-button') as HTMLElement;
+            iconButton.focus({ preventScroll: true });
+
+            return document.activeElement?.id;
+        });
+
+        expect(activeElementId).toBe('focus-sentinel');
+    });
 });

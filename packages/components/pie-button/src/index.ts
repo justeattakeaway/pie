@@ -3,7 +3,7 @@ import {
 } from 'lit';
 import { classMap, type ClassInfo } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { property } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import 'element-internals-polyfill';
 
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
@@ -31,6 +31,15 @@ const componentSelector = 'pie-button';
  */
 @safeCustomElement('pie-button')
 export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement)) implements ButtonProps {
+    @query('button, a')
+    private _interactiveElement!: HTMLButtonElement | HTMLAnchorElement | null;
+
+    /** Focus the rendered button or link, even when shadow-root focus delegation is unavailable. */
+    public focus (options?: FocusOptions): void {
+        const interactiveElement = this._interactiveElement ?? this.shadowRoot?.querySelector<HTMLButtonElement | HTMLAnchorElement>('button, a');
+        interactiveElement?.focus(options);
+    }
+
     connectedCallback () {
         super.connectedCallback();
 

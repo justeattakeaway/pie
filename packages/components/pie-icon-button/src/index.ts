@@ -1,7 +1,7 @@
 import { html, unsafeCSS } from 'lit';
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
 import { classMap } from 'lit/directives/class-map.js';
-import { property } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { safeCustomElement, validPropertyValues, DelegatesFocusMixin } from '@justeattakeaway/pie-webc-core';
 import styles from './iconButton.scss?inline';
@@ -20,6 +20,15 @@ const componentSelector = 'pie-icon-button';
  */
 @safeCustomElement('pie-icon-button')
 export class PieIconButton extends DelegatesFocusMixin(PieElement) implements IconButtonProps {
+    @query('button')
+    private _buttonElement!: HTMLButtonElement | null;
+
+    /** Focus the internal button, even when shadow-root focus delegation is unavailable. */
+    public focus (options?: FocusOptions): void {
+        const button = this._buttonElement ?? this.shadowRoot?.querySelector<HTMLButtonElement>('button');
+        button?.focus(options);
+    }
+
     @property({ type: Object })
     public aria: IconButtonProps['aria'];
 
