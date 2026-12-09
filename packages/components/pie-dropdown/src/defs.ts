@@ -68,7 +68,8 @@ export interface DropdownProps {
     /**
      * The list of options to choose from, in the order they should be shown.
      * In multi-select variants the selected options are sorted to the top of
-     * the list (in alphanumeric order) whenever the popover is opened.
+     * the list (in alphanumeric order) whenever the popover is opened, unless
+     * external filtering is enabled on a searchable dropdown.
      */
     options?: DropdownOption[],
 
@@ -85,8 +86,17 @@ export interface DropdownProps {
      */
     isMultiselect?: boolean,
 
-    /** **Required:** When true, the field becomes a search input, filtering by primary or secondary text (substring match). */
+    /** **Required:** When true, the field becomes a search input, filtering by primary or secondary text
+     * unless external filtering is enabled with `isExternallyFiltered`.
+     */
     isSearchable?: boolean,
+
+    /**
+     * When true on a searchable dropdown, the consumer supplies filtered
+     * options in display order instead of the dropdown filtering them.
+     * Defaults to false.
+     */
+    isExternallyFiltered?: boolean,
 
     /**
      * When true, the popover shows a loading state (a spinner plus
@@ -198,6 +208,7 @@ export type DefaultProps = ComponentDefaultProps<DropdownProps, keyof Omit<Dropd
 export const defaultProps: DefaultProps = {
     isMultiselect: false,
     isSearchable: false,
+    isExternallyFiltered: false,
     isLoading: false,
     status: 'default',
     size: 'medium',
