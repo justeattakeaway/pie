@@ -636,6 +636,26 @@
       "require": "./react/pagination.js",
       "types": "./react/pagination.d.ts"
     },
+    "./components/popover": {
+      "import": "./components/popover.js",
+      "require": "./components/popover.js",
+      "types": "./components/popover.d.ts"
+    },
+    "./components/popover.js": {
+      "import": "./components/popover.js",
+      "require": "./components/popover.js",
+      "types": "./components/popover.d.ts"
+    },
+    "./react/popover": {
+      "import": "./react/popover.js",
+      "require": "./react/popover.js",
+      "types": "./react/popover.d.ts"
+    },
+    "./react/popover.js": {
+      "import": "./react/popover.js",
+      "require": "./react/popover.js",
+      "types": "./react/popover.d.ts"
+    },
     "./components/radio.js": {
       "import": "./components/radio.js",
       "require": "./components/radio.js",
@@ -952,6 +972,7 @@
     "@justeattakeaway/pie-modal": "1.27.21",
     "@justeattakeaway/pie-notification": "1.0.7",
     "@justeattakeaway/pie-pagination": "0.3.1",
+    "@justeattakeaway/pie-popover": "0.0.0",
     "@justeattakeaway/pie-radio": "1.2.11",
     "@justeattakeaway/pie-radio-group": "1.2.18",
     "@justeattakeaway/pie-select": "0.10.4",
