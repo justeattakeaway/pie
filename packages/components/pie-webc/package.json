@@ -1,7 +1,7 @@
 {
   "name": "@justeattakeaway/pie-webc",
   "description": "Component bundle containing all PIE web components",
-  "version": "1.1.8",
+  "version": "1.2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/justeattakeaway/pie",
@@ -972,11 +972,11 @@
     "@justeattakeaway/pie-modal": "1.27.21",
     "@justeattakeaway/pie-notification": "1.0.7",
     "@justeattakeaway/pie-pagination": "0.3.1",
-    "@justeattakeaway/pie-popover": "0.0.0",
+    "@justeattakeaway/pie-popover": "0.1.0",
     "@justeattakeaway/pie-radio": "1.2.11",
     "@justeattakeaway/pie-radio-group": "1.2.18",
     "@justeattakeaway/pie-select": "0.10.4",
-    "@justeattakeaway/pie-skeleton": "0.4.0",
+    "@justeattakeaway/pie-skeleton": "0.5.0",
     "@justeattakeaway/pie-spinner": "1.5.13",
     "@justeattakeaway/pie-switch": "2.7.13",
     "@justeattakeaway/pie-tabs": "0.1.40",

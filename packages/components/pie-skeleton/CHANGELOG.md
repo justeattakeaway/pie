@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-skeleton
 
+## 0.5.0
+
+### Minor Changes
+
+- [Changed] - Renamed the `variant` prop to `shape` and the `backgroundColor` prop to `variant` ([#3385](https://github.com/justeattakeaway/pie/pull/3385)) by [@fernandofranca](https://github.com/fernandofranca)
+
 ## 0.4.0
 
 ### Minor Changes
