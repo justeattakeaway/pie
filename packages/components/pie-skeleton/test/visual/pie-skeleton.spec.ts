@@ -7,7 +7,7 @@ import { skeleton } from '../helpers/page-object/selectors.ts';
 const visualStories: Array<[string, string]> = [
     ['skeleton--default', 'Default'],
     ['skeleton--shapes', 'Shapes'],
-    ['skeleton--skeleton-colors', 'Skeleton colors'],
+    ['skeleton--variants', 'Variants'],
     ['skeleton--text-heights', 'Text heights'],
     ['skeleton--text-lines', 'Text lines'],
     ['skeleton--spacing-heights', 'Spacing heights'],

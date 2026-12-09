@@ -80,7 +80,7 @@ export const Shapes = createVariantStory<SkeletonStoryArgs>(Template, {
 
 // Every skeleton colour across all shapes, shown on a neutral grey container rather than the
 // default white, so the light-mode skeleton colours (including the white subtle one) stand out.
-export const SkeletonColors = createVariantStory<SkeletonStoryArgs>(Template, {
+export const Variants = createVariantStory<SkeletonStoryArgs>(Template, {
     shape: [...shapes],
     variant: [...variants],
 }, { multiColumn: true, bgColor: 'grey-80%-L' });
