@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.90.11
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.8
+
 ## 1.90.10
 
 ### Patch Changes
