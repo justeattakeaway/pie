@@ -243,6 +243,10 @@
     {
       "path": "./packages/components/pie-skeleton/dist/*.js",
       "maxSize": "6 KB"
+    },
+    {
+      "path": "./packages/components/pie-popover/dist/*.js",
+      "maxSize": "3 KB"
     }
   ],
   "defaultCompression": "gzip",
