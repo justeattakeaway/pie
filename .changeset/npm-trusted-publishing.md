@@ -23,6 +23,7 @@
 "@justeattakeaway/pie-modal": patch
 "@justeattakeaway/pie-notification": patch
 "@justeattakeaway/pie-pagination": patch
+"@justeattakeaway/pie-popover": patch
 "@justeattakeaway/pie-radio": patch
 "@justeattakeaway/pie-radio-group": patch
 "@justeattakeaway/pie-select": patch
