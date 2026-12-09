@@ -3,11 +3,11 @@
 
 <p>
   <a href="https://www.npmjs.com/@justeattakeaway/pie-popover">
-    <img alt="GitHub Workflow Status" src="https://img.shields.io/npm/v/@justeattakeaway/pie-popover.svg">
+    <img alt="Currently released NPM version" src="https://img.shields.io/npm/v/@justeattakeaway/pie-popover.svg">
   </a>
 </p>
 
-`@justeattakeaway/pie-popover` is a Web Component built using the Lit library. It offers a simple and accessible `popover` component for web applications.
+`@justeattakeaway/pie-popover` is an anchored surface for supplementary content and interactive controls. The component provides controlled visibility and dismissal requests; consumers provide the trigger, content and state updates.
 
 ## Table of Contents
 
@@ -15,73 +15,112 @@
 - [Documentation](#documentation)
   - [Properties](#properties)
   - [Slots](#slots)
-  - [CSS Variables](#css-variables)
   - [Events](#events)
+  - [CSS Variables](#css-variables)
 - [Usage Examples](#usage-examples)
 - [Questions and Support](#questions-and-support)
 - [Contributing](#contributing)
 
 ## Installation
 
-> To install any of our web components in your application, we would suggest following the [getting started guide](https://webc.pie.design/?path=/docs/introduction-getting-started--docs) to set up your project.
+> To install PIE Web Components in your application, follow the [getting started guide](https://webc.pie.design/?path=/docs/introduction-getting-started--docs).
 
-Ideally, you should install the component using the **`@justeattakeaway/pie-webc`** package, which includes all of the components. Or you can install the individual component package.
+The recommended package is **`@justeattakeaway/pie-webc`**, which contains the full component library. The popover can also be installed as an individual package.
 
 ## Documentation
 
 ### Properties
-| Prop             | Options                                                                                                                                                                  | Description                                                                                                                                                                                                         | Default        |
-|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
-| | | | |
+
+| Prop | Options | Description | Default |
+|------|---------|-------------|---------|
+| `id` | `string` | ID of this popover; used by its trigger's `aria-controls` relationship. Provide an ID when using a trigger. | `undefined` |
+| `trigger` | `string` | ID of the interactive trigger in the same document or shadow root. Supports `pie-button`, `pie-icon-button` and native interactive elements. | `undefined` |
+| `isOpen` | `true`, `false` | Controlled visibility. The consumer updates this in response to the open and close request events. | `false` |
+| `focusManagement` | `"auto"`, `"manual"` | In `"auto"` mode, Escape returns focus to the trigger. `"manual"` leaves focus handling to the consumer. Opening does not move focus automatically. | `"auto"` |
+
+Place the trigger and popover inside a relatively positioned wrapper. The popover opens below the trigger, aligned to its inline-start edge. Use a keyboard-operable trigger with an accessible name. The popover does not impose menu, listbox or dialog semantics; choose semantics appropriate to the slotted content.
 
 ### Slots
-| Slot     | Description                                                                                                                                                                                                                                                                         |
-|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|  | |
 
-### CSS Variables
-| Variable | Description                                                                                                                                                                                                                 | Default |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| | | |
+| Slot | Description |
+|------|-------------|
+| `default` | Popover content, including any controls or content-specific semantics. |
 
 ### Events
-| Event | Type                                                                                                                                                                                                                 | Description |
-|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| | | |
+
+| Event | Type | Description |
+|-------|------|-------------|
+| `pie-popover-open` | `Event` | Bubbling, composed request to set `isOpen` to `true`. |
+| `pie-popover-close` | `Event` | Bubbling, composed request to set `isOpen` to `false`. Requested by trigger activation while open, outside interaction or Escape. |
+
+The component never changes `isOpen` itself. Internal control activation and focus moving away do not request closure. Escape restores focus to the trigger in automatic focus-management mode. The trigger's `aria-expanded` and, when the popover has an `id`, its `aria-controls` are synchronised with the controlled state.
+
+### CSS Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `--popover-background-color` | Surface background. | `var(--dt-color-container-default)` |
+| `--popover-padding` | Surface padding. | `var(--dt-spacing-b)` |
+| `--popover-border-radius` | Surface corner radius. | `var(--dt-radius-rounded-c)` |
+| `--popover-box-shadow` | Surface elevation. | `var(--dt-elevation-below-10)` |
+| `--popover-offset` | Gap from the trigger. | `var(--dt-spacing-b)` |
+
+The surface is content-sized with a minimum inline size of `160px`. Placement and sizing overrides are covered by a separate follow-up API.
 
 ## Usage Examples
 
-**For HTML:**
+**For HTML and native JavaScript applications:**
 
 ```js
-// import as module into a js file e.g. main.js
-import '@justeattakeaway/pie-webc/components/popover.js'
+import '@justeattakeaway/pie-webc/components/button.js';
+import '@justeattakeaway/pie-webc/components/popover.js';
+
+const popover = document.querySelector('#filter-popover');
+popover.addEventListener('pie-popover-open', () => { popover.isOpen = true; });
+popover.addEventListener('pie-popover-close', () => { popover.isOpen = false; });
 ```
 
 ```html
-<!-- pass js file into <script> tag -->
-
-<script type="module" src="/main.js"></script>
+<div style="position: relative">
+    <pie-button id="filter-trigger" type="button">Filters</pie-button>
+    <pie-popover id="filter-popover" trigger="filter-trigger">
+        <button type="button">Vegetarian</button>
+        <button type="button">Under 30 minutes</button>
+    </pie-popover>
+</div>
 ```
 
-**For Native JS Applications, Vue, Angular, Svelte etc.:**
-
-```js
-// Vue templates (using Nuxt 3)
-import '@justeattakeaway/pie-webc/components/popover.js'
-
-```
-
-**For React Applications:**
+**For React applications:**
 
 ```jsx
+import { useState } from 'react';
+import { PieButton } from '@justeattakeaway/pie-webc/react/button.js';
 import { PiePopover } from '@justeattakeaway/pie-webc/react/popover.js';
 
+function Filters() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <div style={{ position: 'relative' }}>
+            <PieButton id="filter-trigger" type="button" aria={{ controls: 'filter-popover', expanded: isOpen }}>
+                Filters
+            </PieButton>
+            <PiePopover
+                id="filter-popover"
+                trigger="filter-trigger"
+                isOpen={isOpen}
+                onPiePopoverOpen={() => setIsOpen(true)}
+                onPiePopoverClose={() => setIsOpen(false)}>
+                <button type="button">Vegetarian</button>
+            </PiePopover>
+        </div>
+    );
+}
 ```
 
 ## Questions and Support
 
-If you work at Just Eat Takeaway.com, please contact us on **#help-designsystem**. Otherwise, please raise an issue on [Github](https://github.com/justeattakeaway/pie/issues).
+If you work at Just Eat Takeaway.com, please contact us on **#help-designsystem**. Otherwise, please raise an issue on [GitHub](https://github.com/justeattakeaway/pie/issues).
 
 ## Contributing
 

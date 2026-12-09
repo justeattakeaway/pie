@@ -516,6 +516,32 @@ test.describe('props', () => {
                 await expect(button).not.toHaveAttribute('aria-expanded');
             });
         });
+
+        test.describe('controls', () => {
+            test('should apply aria-controls to the underlying button element', async ({ page }) => {
+                const buttonDefaultPage = new ButtonDefaultPage(page);
+                await buttonDefaultPage.load({ aria: { controls: 'popover-panel' } });
+
+                await expect(buttonDefaultPage.buttonComponent.componentLocator.locator('button'))
+                    .toHaveAttribute('aria-controls', 'popover-panel');
+            });
+
+            test('should apply aria-controls to the underlying anchor element', async ({ page }) => {
+                const buttonAnchorPage = new ButtonAnchorPage(page);
+                await buttonAnchorPage.load({ aria: { controls: 'popover-panel' } });
+
+                await expect(buttonAnchorPage.buttonComponent.componentLocator.locator('a'))
+                    .toHaveAttribute('aria-controls', 'popover-panel');
+            });
+
+            test('should not set aria-controls when it is not provided', async ({ page }) => {
+                const buttonDefaultPage = new ButtonDefaultPage(page);
+                await buttonDefaultPage.load();
+
+                await expect(buttonDefaultPage.buttonComponent.componentLocator.locator('button'))
+                    .not.toHaveAttribute('aria-controls');
+            });
+        });
     });
 
     test.describe('isLoading', () => {

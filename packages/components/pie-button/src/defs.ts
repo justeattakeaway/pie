@@ -26,6 +26,9 @@ type AriaProps = {
 
     /** The button's expanded state, matching `aria-expanded`. */
     expanded?: boolean;
+
+    /** The ID of the element controlled by the button, matching `aria-controls`. */
+    controls?: string;
 };
 
 export const formEncodingtypes = ['application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain'] as const;

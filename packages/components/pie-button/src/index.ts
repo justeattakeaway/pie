@@ -257,6 +257,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
                 aria-description="${ifDefined(aria?.description)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
+                aria-controls="${ifDefined(aria?.controls)}"
                 class="${classMap(classes)}">
                 ${iconPlacement === 'leading' ? html`<slot name="icon"></slot>` : nothing}
                 <slot></slot>
@@ -285,6 +286,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
                 aria-description="${ifDefined(aria?.description)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
+                aria-controls="${ifDefined(aria?.controls)}"
                 aria-busy="${isLoading}">
                     ${isLoading ? this.renderSpinner() : nothing}
                     ${iconPlacement === 'leading' ? html`<slot name="icon"></slot>` : nothing}
