@@ -420,6 +420,35 @@ export const ExampleMultiForm = createStory<DropdownStoryProps>(FormTemplate, de
 
 export const ExampleFieldsetForm = createStory<DropdownStoryProps>(FieldsetFormTemplate, defaultArgs)({ value: 'curry' });
 
+// Initial values must be present when the element first connects for form reset.
+const ExternalFilteringFormTemplate: TemplateFunction<DropdownStoryProps> = ({ isMultiselect }) => html`
+    ${storySizingStyles}
+    <form id="testForm">
+        <pie-dropdown
+            data-test-id="dropdown"
+            name="meals"
+            label="Meal"
+            placeholder="Search meals"
+            .options=${complexOptions}
+            .value=${isMultiselect ? ['pizza'] : 'pizza'}
+            ?isMultiselect=${isMultiselect}
+            ?isSearchable=${true}
+            ?isExternallyFiltered=${true}
+            ?required=${true}
+            loadingText="Loading results..."
+            noResultsText="No results"
+            optionsAvailableText="{count} option available"
+            selectedCountText="{count} selected"
+            .aria=${{ clearAllSelections: 'Clear all {count} selections' }}>
+        </pie-dropdown>
+        <button type="reset">Reset</button>
+    </form>
+`;
+
+export const ExternalFilteringForm = createStory<DropdownStoryProps>(ExternalFilteringFormTemplate, defaultArgs)();
+
+export const ExternalFilteringMultiForm = createStory<DropdownStoryProps>(ExternalFilteringFormTemplate, defaultArgs)({ isMultiselect: true });
+
 const ComplexOptionsTemplate: TemplateFunction<DropdownStoryProps> = ({
     name,
     label,

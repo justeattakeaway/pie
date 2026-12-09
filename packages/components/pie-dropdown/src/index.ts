@@ -87,14 +87,32 @@ const deepContains = (container: Node, target: Node | null): boolean => {
  */
 @safeCustomElement('pie-dropdown')
 export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(PieElement))) implements DropdownProps {
+    private _options: DropdownProps['options'] = [];
+
+    /** Display data for current and reset selections, independent of search results. */
+    private _retainedOptions = new Map<string, DropdownOption>();
+
     @property({ type: Array })
-    public options: DropdownProps['options'] = [];
+    public get options (): DropdownProps['options'] {
+        return this._options;
+    }
+
+    public set options (options: DropdownProps['options']) {
+        const previous = this._options;
+        this._rememberSelectedOptions(previous ?? []);
+        this._options = options;
+        this._rememberSelectedOptions(options ?? []);
+        this.requestUpdate('options', previous);
+    }
 
     @property({ type: Boolean })
     public isMultiselect = defaultProps.isMultiselect;
 
     @property({ type: Boolean })
     public isSearchable = defaultProps.isSearchable;
+
+    @property({ type: Boolean })
+    public isExternallyFiltered = defaultProps.isExternallyFiltered;
 
     @property({ type: Boolean })
     public isLoading = defaultProps.isLoading;
@@ -143,7 +161,9 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
     @property({ type: Object })
     public aria: DropdownProps['aria'];
 
-    /** The options rendered while the popover is open; re-captured when `options` changes while open (in multi-select, selected options sort to the top). */
+    /** The options rendered while the popover is open,
+     * in consumer-supplied order for externally-filtered search, or selected-first order for other multi-selects.
+     */
     @state()
     private _openOptions: DropdownOption[] = [];
 
@@ -231,14 +251,17 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
         const values = this._asValueArray(newValue);
         const safeValue = this.isMultiselect ? values : values[0] ?? '';
 
+        this._rememberSelectedOptions(this._options ?? []);
         this._value = safeValue;
+        this._rememberSelectedOptions(this._options ?? []);
         this._internals.setFormValue(...this._formValue(safeValue));
         this._updateValidity();
         this.requestUpdate();
     }
 
     protected firstUpdated (): void {
-        this._defaultValue = this._value;
+        this._defaultValue = Array.isArray(this._value) ? [...this._value] : this._value;
+        this._rememberSelectedOptions(this._options ?? []);
         this._internals.setFormValue(...this._formValue(this._value));
         this._updateValidity();
     }
@@ -270,25 +293,34 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
      * Restores the value the component had when it was connected to the form.
      */
     public formResetCallback (): void {
-        this.value = this._defaultValue;
+        this.value = Array.isArray(this._defaultValue) ? [...this._defaultValue] : this._defaultValue;
         this._searchText = null;
 
         // `change` on reset (custom, like the other PIE form controls) keeps controlled consumers in sync.
         this._dispatchChange();
     }
 
-    protected updated (changedProperties: PropertyValues<this>): void {
+    protected willUpdate (changedProperties?: PropertyValues<this>): void {
+        super.willUpdate();
+
+        // Capture before rendering so asynchronous results and mode changes appear in this update.
+        const wasExternal = (changedProperties?.get('isSearchable') ?? this.isSearchable) &&
+            (changedProperties?.get('isExternallyFiltered') ?? this.isExternallyFiltered);
+        const isExternal = this.isSearchable && this.isExternallyFiltered;
+        if (this._isOpen && changedProperties && (changedProperties.has('options') ||
+            ((wasExternal || isExternal) && (changedProperties.has('isSearchable') ||
+                changedProperties.has('isExternallyFiltered') || changedProperties.has('isMultiselect'))))) {
+            this._captureOpenOptions();
+        }
+    }
+
+    protected updated (changedProperties: PropertyValues): void {
         if (changedProperties.has('disabled') && this.disabled && this._isOpen) {
             this._closePopover('outside');
         }
 
         if (changedProperties.has('_isOpen') && this._isOpen && this._popover) {
             this._popover.scrollTop = 0;
-        }
-
-        // Options can arrive while the popover is open (async loading), so the live list is re-captured.
-        if (changedProperties.has('options') && this._isOpen) {
-            this._captureOpenOptions();
         }
 
         // A re-capture can remove the focused row, silently moving focus to <body>: restore it into the list.
@@ -324,14 +356,30 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
         return this._value ? [this._value] : [];
     }
 
+    private _rememberSelectedOptions (options: DropdownOption[]): void {
+        const retainedValues = new Set([...this._selectedValues, ...this._asValueArray(this._defaultValue)]);
+        this._retainedOptions.forEach((_, value) => {
+            if (!retainedValues.has(value)) this._retainedOptions.delete(value);
+        });
+        options.forEach((option) => {
+            if (retainedValues.has(option.value)) this._retainedOptions.set(option.value, { ...option });
+        });
+    }
+
     private get _selectedOptions (): DropdownOption[] {
         const selected = new Set(this._selectedValues);
+        if (this.isSearchable && this.isExternallyFiltered) {
+            return this._selectedValues.flatMap((value) => {
+                const option = (this.options ?? []).find((item) => item.value === value) ?? this._retainedOptions.get(value);
+                return option ? [option] : [];
+            });
+        }
         return (this.options ?? []).filter((option) => selected.has(option.value));
     }
 
     /** The options to render while the popover is open, filtered by any search text. */
     private get _visibleOptions (): DropdownOption[] {
-        if (!this.isSearchable || !this._searchText) return this._openOptions;
+        if (!this.isSearchable || this.isExternallyFiltered || !this._searchText) return this._openOptions;
 
         const needle = this._searchText.toLowerCase();
         // Substring match, case-insensitive, on the primary or secondary text.
@@ -481,7 +529,7 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
     }
 
     private _captureOpenOptions (): void {
-        this._openOptions = this.isMultiselect
+        this._openOptions = this.isMultiselect && !(this.isSearchable && this.isExternallyFiltered)
             ? this._sortedSelectedFirst(this.options ?? [])
             : [...(this.options ?? [])];
     }
@@ -822,6 +870,13 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
         return this._selectedValues.length > 0;
     }
 
+    private get _isPopoverVisible (): boolean {
+        const isAwaitingExternalSearch = this.isSearchable && this.isExternallyFiltered &&
+            !this._searchText && this._visibleOptions.length === 0;
+
+        return this._isOpen && !isAwaitingExternalSearch;
+    }
+
     /** The field's accessible name (label → aria.label → placeholder), used to give clear affordances their field context. */
     private get _fieldAriaName (): string {
         return this.label || this.aria?.label || this.placeholder || '';
@@ -1050,7 +1105,7 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
                 class="c-dropdown-trigger"
                 tabindex=${this.isMultiselect && this._hasSelection ? '-1' : nothing}
                 ?disabled=${this.disabled}
-                aria-expanded="${this._isOpen ? 'true' : 'false'}"
+                aria-expanded="${this._isPopoverVisible ? 'true' : 'false'}"
                 aria-haspopup=${this.isMultiselect ? nothing : 'listbox'}
                 aria-controls="${this._popoverId}"
                 aria-labelledby="${ifDefined(ariaLabelledby)}"
@@ -1091,7 +1146,7 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
                 .value=${live(displayValue)}
                 placeholder="${ifDefined(this._searchText !== null ? this.placeholder : this._selectionText || this.placeholder)}"
                 role="combobox"
-                aria-expanded="${this._isOpen ? 'true' : 'false'}"
+                aria-expanded="${this._isPopoverVisible ? 'true' : 'false'}"
                 aria-controls="${this._popoverId}"
                 aria-autocomplete="list"
                 aria-labelledby="${ifDefined(this.label ? this._labelId : undefined)}"
@@ -1210,7 +1265,7 @@ export class PieDropdown extends FormControlMixin(RtlMixin(DelegatesFocusMixin(P
                 class="c-dropdown-popover"
                 role=${this.isMultiselect ? nothing : 'listbox'}
                 tabindex="-1"
-                ?hidden=${!this._isOpen}
+                ?hidden=${!this._isPopoverVisible}
                 aria-labelledby="${ifDefined(!this.isMultiselect && this.label ? this._labelId : undefined)}"
                 aria-label="${ifDefined(!this.isMultiselect && !this.label ? this.aria?.label || this.placeholder || undefined : undefined)}"
                 @focusout=${this._onFocusout}

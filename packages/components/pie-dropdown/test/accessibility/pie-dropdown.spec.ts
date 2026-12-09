@@ -54,4 +54,20 @@ test.describe('PieDropdown - Accessibility tests', () => {
 
         expect(results.violations).toEqual([]);
     });
+
+    test('a11y - should test external results in a searchable dropdown', async ({ page, makeAxeBuilder }) => {
+        const basePage = new BasePage(page, 'dropdown--single-select-searchable');
+        await basePage.load();
+        await page.evaluate(async () => {
+            const element = document.querySelector('pie-dropdown');
+            element.isExternallyFiltered = true;
+            element.options = [{ value: 'brie', primaryText: 'Brie', secondaryText: '200g' }];
+            await element.updateComplete;
+        });
+        await page.getByTestId('pie-dropdown-input').fill('cheese');
+        await expect(page.getByTestId('pie-dropdown-option')).toContainText('Brie');
+
+        const results = await makeAxeBuilder().analyze();
+        expect(results.violations).toEqual([]);
+    });
 });
