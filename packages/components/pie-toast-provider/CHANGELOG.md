@@ -1,5 +1,22 @@
 # @justeattakeaway/pie-toast-provider
 
+## 1.3.10
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-toast@1.2.13
+  - @justeattakeaway/pie-webc-core@22.1.2
+
+## 1.3.9
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-toast@1.2.12
+
 ## 1.3.8
 
 ### Patch Changes

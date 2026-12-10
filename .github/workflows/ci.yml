@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: CI-${{ github.ref }}
@@ -69,6 +68,7 @@ env:
   PERCY_TOKEN_PIE_PAGINATION: ${{ secrets.PERCY_TOKEN_PIE_PAGINATION }}
   PERCY_TOKEN_PIE_DROPDOWN: ${{ secrets.PERCY_TOKEN_PIE_DROPDOWN }}
   PERCY_TOKEN_PIE_SKELETON: ${{ secrets.PERCY_TOKEN_PIE_SKELETON }}
+  PERCY_TOKEN_PIE_POPOVER: ${{ secrets.PERCY_TOKEN_PIE_POPOVER }}
 
 jobs:
   check-change-type:

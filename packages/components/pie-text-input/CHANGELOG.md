@@ -1,5 +1,21 @@
 # @justeattakeaway/pie-text-input
 
+## 0.31.5
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-assistive-text@1.0.22
+  - @justeattakeaway/pie-webc-core@22.1.2
+
+## 0.31.4
+
+### Patch Changes
+
+- [Changed] - Dependency updates: element-internals-polyfill 1.3.11 → 1.3.13 ([#3359](https://github.com/justeattakeaway/pie/pull/3359)) by [@dependabot](https://github.com/apps/dependabot)
+
 ## 0.31.3
 
 ### Patch Changes

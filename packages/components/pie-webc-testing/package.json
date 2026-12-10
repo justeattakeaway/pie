@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-webc-testing",
-  "version": "0.13.7",
+  "version": "0.13.8",
   "description": "PIE design system helpers and utilities for testing our web components",
   "repository": {
     "type": "git",
@@ -21,7 +21,7 @@
     "lint:scripts:fix": "run -T eslint . --fix"
   },
   "devDependencies": {
-    "@justeattakeaway/pie-css": "1.9.3"
+    "@justeattakeaway/pie-css": "1.9.4"
   },
   "peerDependencies": {
     "@axe-core/playwright": "^4.11.3",

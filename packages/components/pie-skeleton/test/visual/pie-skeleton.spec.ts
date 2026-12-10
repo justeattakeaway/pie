@@ -6,8 +6,8 @@ import { skeleton } from '../helpers/page-object/selectors.ts';
 // The testing stories that make up the visual regression coverage, with a readable snapshot name.
 const visualStories: Array<[string, string]> = [
     ['skeleton--default', 'Default'],
+    ['skeleton--shapes', 'Shapes'],
     ['skeleton--variants', 'Variants'],
-    ['skeleton--background-colors', 'Background colors'],
     ['skeleton--text-heights', 'Text heights'],
     ['skeleton--text-lines', 'Text lines'],
     ['skeleton--spacing-heights', 'Spacing heights'],
@@ -18,7 +18,12 @@ const visualStories: Array<[string, string]> = [
     ['skeleton--aspect-ratios', 'Aspect ratios'],
     ['skeleton--clamped-lines', 'Clamped lines'],
     ['skeleton--clamped-stars', 'Clamped stars'],
-    ['skeleton--flex-sizing', 'Flex sizing'],
+    ['skeleton--display-mode-block', 'Display mode: block'],
+    ['skeleton--display-mode-flex-row', 'Display mode: flex row'],
+    ['skeleton--display-mode-flex-row-start', 'Display mode: flex row (start)'],
+    ['skeleton--display-mode-flex-column', 'Display mode: flex column'],
+    ['skeleton--display-mode-flex-column-start', 'Display mode: flex column (start)'],
+    ['skeleton--star-min-width', 'Star min width'],
     ['skeleton--list-items', 'List items'],
 ];
 
