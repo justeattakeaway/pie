@@ -39,13 +39,28 @@ export interface AvatarProps {
     * The size of the component.
     */
     size?: typeof sizes[number];
+
+    /**
+    * The URL that the hyperlink should point to
+    */
+    href?: string;
+
+    /**
+     * Where to display the linked URL such as _self, _blank, _parent or _top
+     */
+    target?: string;
+
+    /**
+     * What the relationship of the linked URL is
+     */
+    rel?: string;
 }
 
-export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria'>>;
+export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria' | 'href' | 'rel' | 'target'>>;
 export const defaultProps: DefaultProps = {
     tag: 'div',
     isIcon: false,
-    size: 'xsmall',
+    size: 'small',
 };
 
 export type Initials = {

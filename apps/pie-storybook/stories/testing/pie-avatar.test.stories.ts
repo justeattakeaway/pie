@@ -39,13 +39,25 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'Sets the default icon when true, even if `label` and `src` are provided.',
             control: 'boolean',
         },
+        href: {
+            description: 'The URL the avatar links to. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        target: {
+            description: 'Where to display the linked URL. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        rel: {
+            description: 'The relationship of the linked URL. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria, isIcon, size,
+    label, tag, src, aria, isIcon, size, href, target, rel,
 }: AvatarProps) => html`
     <pie-avatar
     ?isIcon="${isIcon}"
@@ -53,6 +65,9 @@ const Template: TemplateFunction<AvatarProps> = ({
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
     size="${ifDefined(size)}"
+    href="${ifDefined(href)}"
+    target="${ifDefined(target)}"
+    rel="${ifDefined(rel)}"
     .aria="${aria}">
     </pie-avatar>
 `;
@@ -82,6 +97,24 @@ export const WithButtonAsImage = createStory<OptionalAvatarProps>(Template, {
 export const WithButtonAsIcon = createStory<OptionalAvatarProps>(Template, {
     tag: 'button',
     aria: { label: 'Accessible button' },
+})();
+
+export const WithAnchorAsLabel = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    label: 'Alice Johnson',
+    href: 'https://pie.design',
+})();
+
+export const WithAnchorAsImage = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    src: './static/images/pie-avatar--static-image.jpg',
+    href: 'https://pie.design',
+})();
+
+export const WithAnchorAsIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    aria: { label: 'Test label' },
+    href: 'https://pie.design',
 })();
 
 export const WithIcon = createStory<OptionalAvatarProps>(Template, {
