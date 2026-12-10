@@ -7,7 +7,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=False, State=Default"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Default"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -17,27 +17,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=False, State=Default"
-  },
-  {
-    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
-    "nodeId": "198:33784",
-    "filePath": "components.figma.batch.json",
-    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
-    "success": true,
-    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
-    "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=True, State=Default"
-  },
-  {
-    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
-    "nodeId": "198:33784",
-    "filePath": "components.figma.batch.json",
-    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
-    "success": true,
-    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
-    "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=True, State=Default"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Default"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -47,7 +27,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=False, State=Hover"
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Default"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -57,7 +37,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=False, State=Hover"
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Default"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -67,7 +47,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=True, State=Hover"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Default"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -77,7 +57,27 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=True, State=Hover"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Default"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -87,7 +87,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=False, State=Active"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Hover"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -97,27 +97,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=False, State=Active"
-  },
-  {
-    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
-    "nodeId": "198:33784",
-    "filePath": "components.figma.batch.json",
-    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
-    "success": true,
-    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
-    "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=True, State=Active"
-  },
-  {
-    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
-    "nodeId": "198:33784",
-    "filePath": "components.figma.batch.json",
-    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
-    "success": true,
-    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
-    "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=True, State=Active"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Hover"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -127,7 +107,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=False, State=Focus"
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Hover"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -137,7 +117,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=False, State=Focus"
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Hover"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -147,7 +127,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=True, State=Focus"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Hover"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -157,7 +137,187 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=True, State=Focus"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Hover"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Hover"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Hover"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Active"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Focus"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Focus"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -167,7 +327,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=False, State=Error"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Error"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -177,7 +337,27 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=False, State=Error"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Error"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Error"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Error"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -187,7 +367,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=True, State=Error"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Error"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -197,7 +377,27 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=True, State=Error"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Error"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Error"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Error"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -207,7 +407,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=False, State=Disabled"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Disabled"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -217,7 +417,27 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=False, State=Disabled"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Disabled"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Disabled"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Disabled"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -227,7 +447,7 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=false, Selected=True, State=Disabled"
+    "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Disabled"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
@@ -237,6 +457,26 @@
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
     "language": "React",
-    "propertyCombinationLabel": "Label=true, Selected=True, State=Disabled"
+    "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Disabled"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Disabled"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=198-33784",
+    "nodeId": "198:33784",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
+    "success": true,
+    "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
+    "language": "React",
+    "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Disabled"
   }
 ]

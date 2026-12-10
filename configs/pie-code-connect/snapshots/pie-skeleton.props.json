@@ -1,0 +1,31 @@
+[
+  {
+    "filePath": "components.figma.batch.json",
+    "nodeId": "44012:20540",
+    "availableProperties": [
+      {
+        "name": "Type",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Box",
+          "Circle",
+          "Pill",
+          "Text",
+          "1 Star",
+          "5 Stars"
+        ],
+        "default": "Box"
+      },
+      {
+        "name": "Colour",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Strong",
+          "Subtle"
+        ],
+        "default": "Default"
+      }
+    ]
+  }
+]
