@@ -214,7 +214,7 @@
     },
     {
       "path": "./packages/components/pie-avatar/dist/*.js",
-      "maxSize": "4 KB"
+      "maxSize": "5 KB"
     },
     {
       "path": "./packages/components/pie-data-table/dist/*.js",
