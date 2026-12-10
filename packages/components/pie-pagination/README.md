@@ -54,6 +54,8 @@ This component does not expose any CSS variables.
 
 All three events are cancelable. In link mode this matters most: calling `preventDefault()` on the event stops the browser navigating to the link target, so client-side routers (Next.js, Nuxt, etc.) can handle the page change themselves.
 
+Cancelling `pie-pagination-prev` or `pie-pagination-next` also suppresses the `pie-pagination-page-change` event for that interaction — so a consumer that blocks the action (for example to guard unsaved changes) will not receive a page change request for it.
+
 ### Page range and ellipsis
 
 When `totalPages` is large, the component automatically collapses the pages outside the current page's window behind a non-interactive ellipsis (`…`) separator. The first and last page are always visible. When the current page is near an edge, the window grows to five page buttons anchored to that edge; in the middle of the range only the current page and its immediate neighbours are shown. Seven pages is the widest layout the component ever renders, so ellipses only appear beyond that:

@@ -86,9 +86,15 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
         const requestedPage = currentPage - 1;
 
         const prevEvent = dispatchCustomEvent(this, ON_PREV_EVENT, { currentPage: requestedPage }, { cancelable: true });
+
+        if (prevEvent.defaultPrevented) {
+            this._cancelNavigationIfPrevented(event, prevEvent);
+            return;
+        }
+
         const pageChangeEvent = this._emitPageChange(requestedPage);
 
-        this._cancelNavigationIfPrevented(event, prevEvent, pageChangeEvent);
+        this._cancelNavigationIfPrevented(event, pageChangeEvent);
     }
 
     private _handleNextClick (event: MouseEvent) {
@@ -100,9 +106,15 @@ export class PiePagination extends RtlMixin(PieElement) implements PaginationPro
         const requestedPage = currentPage + 1;
 
         const nextEvent = dispatchCustomEvent(this, ON_NEXT_EVENT, { currentPage: requestedPage }, { cancelable: true });
+
+        if (nextEvent.defaultPrevented) {
+            this._cancelNavigationIfPrevented(event, nextEvent);
+            return;
+        }
+
         const pageChangeEvent = this._emitPageChange(requestedPage);
 
-        this._cancelNavigationIfPrevented(event, nextEvent, pageChangeEvent);
+        this._cancelNavigationIfPrevented(event, pageChangeEvent);
     }
 
     private _handlePageClick (page: number, event: MouseEvent) {

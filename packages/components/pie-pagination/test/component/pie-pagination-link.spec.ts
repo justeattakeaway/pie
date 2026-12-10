@@ -173,6 +173,74 @@ test.describe('PiePagination - Link mode component tests', () => {
             expect(await getClickDefaultPrevented(page)).toBe(true);
         });
 
+        test('should not navigate or emit pie-pagination-page-change when a listener prevents pie-pagination-prev', async ({ page }) => {
+            // Arrange
+            const paginationPage = new PaginationLinkNavigationPage(page);
+            await paginationPage.load({ currentPage: 3, totalPages: 5 });
+            const { paginationComponent } = paginationPage;
+
+            await page.evaluate(() => {
+                (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents = { prev: [], pageChange: [] };
+                const element = document.querySelector('pie-pagination');
+                element?.addEventListener('pie-pagination-prev', (event) => {
+                    (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents.prev.push(structuredClone((event as CustomEvent).detail));
+                    event.preventDefault();
+                });
+                element?.addEventListener('pie-pagination-page-change', (event) => {
+                    (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents.pageChange.push(structuredClone((event as CustomEvent).detail));
+                });
+            });
+            await installClickDefaultPreventedTracker(page);
+
+            const urlBefore = page.url();
+
+            // Act
+            await paginationComponent.previousLinkLocator.click();
+
+            // Assert — wait in-browser until the prevented prev event has been processed.
+            await page.waitForFunction(() => (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents.prev.length === 1);
+
+            const events = await page.evaluate(() => (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents);
+            expect(events.prev).toEqual([{ currentPage: 2 }]);
+            expect(events.pageChange).toEqual([]);
+            expect(page.url()).toBe(urlBefore);
+            expect(await getClickDefaultPrevented(page)).toBe(true);
+        });
+
+        test('should not navigate or emit pie-pagination-page-change when a listener prevents pie-pagination-next', async ({ page }) => {
+            // Arrange
+            const paginationPage = new PaginationLinkNavigationPage(page);
+            await paginationPage.load({ currentPage: 3, totalPages: 5 });
+            const { paginationComponent } = paginationPage;
+
+            await page.evaluate(() => {
+                (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents = { next: [], pageChange: [] };
+                const element = document.querySelector('pie-pagination');
+                element?.addEventListener('pie-pagination-next', (event) => {
+                    (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents.next.push(structuredClone((event as CustomEvent).detail));
+                    event.preventDefault();
+                });
+                element?.addEventListener('pie-pagination-page-change', (event) => {
+                    (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents.pageChange.push(structuredClone((event as CustomEvent).detail));
+                });
+            });
+            await installClickDefaultPreventedTracker(page);
+
+            const urlBefore = page.url();
+
+            // Act
+            await paginationComponent.nextLinkLocator.click();
+
+            // Assert — wait in-browser until the prevented next event has been processed.
+            await page.waitForFunction(() => (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents.next.length === 1);
+
+            const events = await page.evaluate(() => (window as unknown as { __guardEvents: Record<string, unknown[]> }).__guardEvents);
+            expect(events.next).toEqual([{ currentPage: 4 }]);
+            expect(events.pageChange).toEqual([]);
+            expect(page.url()).toBe(urlBefore);
+            expect(await getClickDefaultPrevented(page)).toBe(true);
+        });
+
         test('should not navigate or emit events when a disabled link is clicked', async ({ page }) => {
             // Arrange
             const paginationPage = new PaginationLinkNavigationPage(page);
