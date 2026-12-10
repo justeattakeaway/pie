@@ -190,8 +190,7 @@ jobs:
             (cd "$location" && npm run --if-present prepublishOnly)
           done < "$RUNNER_TEMP/snapshot-packages.txt"
 
-          xargs -r -P 10 -I {} sh -c 'cd "$1" && npm pack --pack-destination "$RUNNER_TEMP/npm"' _ {} \
-            < "$RUNNER_TEMP/snapshot-packages.txt"
+          xargs -r -P 10 -I {} npm pack ./{} --pack-destination "$RUNNER_TEMP/npm" < "$RUNNER_TEMP/snapshot-packages.txt"
 
           echo "count=$(grep -c . "$RUNNER_TEMP/snapshot-packages.txt" || true)" >> "$GITHUB_OUTPUT"
 
@@ -229,19 +228,17 @@ jobs:
       - name: Publish to npm
         id: publish
         run: |
-          mkdir -p "$RUNNER_TEMP/published"
+          find "$RUNNER_TEMP/npm" -name '*.tgz' -print0 \
+            | xargs -0 -r -P 10 -I {} npm publish {} --tag snapshot-release --access public
 
-          publish () {
-            local manifest
-            manifest=$(tar -xOzf "$1" package/package.json) || return
-            npm publish "$1" --tag snapshot-release --access public || return
-            jq -r '"\(.name)@\(.version)"' <<< "$manifest" > "$RUNNER_TEMP/published/$(basename "$1").txt"
-          }
-          export -f publish
+          # Reached only when every publish passed
+          published='[]'
+          for tarball in "$RUNNER_TEMP"/npm/*.tgz; do
+            tag=$(tar -xOzf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
+            published=$(jq -c --arg tag "$tag" '. + [$tag]' <<< "$published")
+          done
 
-          find "$RUNNER_TEMP/npm" -name '*.tgz' -print0 | xargs -0 -r -P 10 -I {} bash -c 'publish "$1"' _ {}
-
-          echo "packages=$(find "$RUNNER_TEMP/published" -name '*.txt' -exec cat {} + | sort | jq -Rsc 'split("\n") | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+          echo "packages=$published" >> "$GITHUB_OUTPUT"
 
   comment:
     name: Comment on the pull request
