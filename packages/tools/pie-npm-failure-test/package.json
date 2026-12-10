@@ -1,0 +1,14 @@
+{
+  "name": "@justeattakeaway/pie-npm-failure-test",
+  "version": "0.0.0",
+  "main": "index.js",
+  "type": "module",
+  "description": "Test package for the snapshot failure tests. Do not merge.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justeattakeaway/pie",
+    "directory": "packages/tools/pie-npm-failure-test"
+  },
+  "license": "Apache-2.0",
+  "author": "Just Eat Takeaway.com - Design System Team"
+}

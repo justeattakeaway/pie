@@ -4271,6 +4271,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@justeattakeaway/pie-npm-failure-test@workspace:packages/tools/pie-npm-failure-test":
+  version: 0.0.0-use.local
+  resolution: "@justeattakeaway/pie-npm-failure-test@workspace:packages/tools/pie-npm-failure-test"
+  languageName: unknown
+  linkType: soft
+
 "@justeattakeaway/pie-pagination@npm:0.3.2, @justeattakeaway/pie-pagination@workspace:packages/components/pie-pagination":
   version: 0.0.0-use.local
   resolution: "@justeattakeaway/pie-pagination@workspace:packages/components/pie-pagination"
