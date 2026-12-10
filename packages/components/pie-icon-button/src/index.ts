@@ -3,7 +3,9 @@ import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElem
 import { classMap } from 'lit/directives/class-map.js';
 import { property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { safeCustomElement, validPropertyValues, DelegatesFocusMixin } from '@justeattakeaway/pie-webc-core';
+import {
+    safeCustomElement, validPropertyValues, DelegatesFocusMixin, syncAriaControls,
+} from '@justeattakeaway/pie-webc-core';
 import styles from './iconButton.scss?inline';
 import {
     type IconButtonProps, sizes, variants, defaultProps,
@@ -30,17 +32,7 @@ export class PieIconButton extends DelegatesFocusMixin(PieElement) implements Ic
     }
 
     protected updated (changedProperties: PropertyValues<this>): void {
-        const button = this._buttonElement;
-        if (button && this.aria?.controlsElement) {
-            if ('ariaControlsElements' in Element.prototype) {
-                button.ariaControlsElements = [this.aria.controlsElement];
-            } else {
-                button.removeAttribute('aria-controls');
-            }
-        } else if (button && changedProperties.has('aria')) {
-            if (this.aria?.controls) button.setAttribute('aria-controls', this.aria.controls);
-            else button.removeAttribute('aria-controls');
-        }
+        syncAriaControls(this._buttonElement, this.aria, changedProperties.has('aria'));
     }
 
     @property({ type: Object })

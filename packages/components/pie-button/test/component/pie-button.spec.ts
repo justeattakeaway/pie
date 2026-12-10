@@ -177,6 +177,39 @@ test('should update the controlled element relationship when the rendered tag ch
         await button.updateComplete;
     });
     await expect(host.locator('a')).toHaveAttribute('aria-controls', 'replacement-id');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { tag: string; updateComplete: Promise<unknown> };
+        button.tag = 'button';
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).toHaveAttribute('aria-controls', 'replacement-id');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = {};
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).not.toHaveAttribute('aria-controls');
+});
+
+test('should omit an element relationship when ARIA element reflection is unavailable', async ({ page }) => {
+    await page.addInitScript(() => { delete (Element.prototype as Partial<Element>).ariaControlsElements; });
+    const buttonPage = new ButtonDefaultPage(page);
+    await buttonPage.load();
+    const host = buttonPage.buttonComponent.componentLocator;
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { controls: 'fallback-id' };
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).toHaveAttribute('aria-controls', 'fallback-id');
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { controls: 'fallback-id', controlsElement: document.body };
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).not.toHaveAttribute('aria-controls');
 });
 
 test('should correctly work with native click events', async ({ page }) => {
