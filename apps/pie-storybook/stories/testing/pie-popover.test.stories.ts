@@ -5,7 +5,7 @@ import '@justeattakeaway/pie-webc/components/popover';
 import '@justeattakeaway/pie-webc/components/button';
 import '@justeattakeaway/pie-webc/components/icon-button';
 import '@justeattakeaway/pie-icons-webc/dist/IconInfoCircle.js';
-import { type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
+import { focusManagementModes, type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
 
 import { createStory } from '../../utilities';
 
@@ -28,7 +28,7 @@ const popoverStoryMeta: PopoverStoryMeta = {
     title: 'Popover',
     component: 'pie-popover',
     argTypes: {
-        focusManagement: { control: 'select', options: ['auto', 'manual'] },
+        focusManagement: { control: 'select', options: focusManagementModes },
     },
     args: defaultArgs,
     parameters: {
@@ -86,7 +86,7 @@ const Template = ({
         <pie-popover
             id="${id}"
             trigger="${trigger}"
-            .focusManagement=${focusManagement}
+            focusManagement=${focusManagement}
             ?isOpen="${isOpen}"
             @pie-popover-open="${respondToRequests ? handleOpen : nothing}"
             @pie-popover-close="${respondToRequests ? handleClose : nothing}">

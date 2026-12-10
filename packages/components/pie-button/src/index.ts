@@ -34,7 +34,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
     @query('button, a')
     private _interactiveElement!: HTMLButtonElement | HTMLAnchorElement | null;
 
-    /** Focus the rendered button or link, even when shadow-root focus delegation is unavailable. */
+    /** Forward programmatic host focus to the rendered control, including when the shadow root does not delegate focus. */
     public focus (options?: FocusOptions): void {
         const interactiveElement = this._interactiveElement ?? this.shadowRoot?.querySelector<HTMLButtonElement | HTMLAnchorElement>('button, a');
         interactiveElement?.focus(options);

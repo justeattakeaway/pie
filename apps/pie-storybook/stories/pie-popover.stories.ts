@@ -5,7 +5,7 @@ import '@justeattakeaway/pie-webc/components/popover';
 import '@justeattakeaway/pie-webc/components/button';
 import '@justeattakeaway/pie-webc/components/icon-button';
 import '@justeattakeaway/pie-icons-webc/dist/IconInfoCircle.js';
-import { type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
+import { focusManagementModes, type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
 
 import { createStory } from '../utilities';
 
@@ -15,14 +15,28 @@ const defaultArgs: PopoverProps = {
     id: 'popover-default-panel',
     trigger: 'popover-default-trigger',
     isOpen: true,
+    focusManagement: 'auto',
 };
 
 const popoverStoryMeta: PopoverStoryMeta = {
     title: 'Components/Popover',
     component: 'pie-popover',
     argTypes: {
-        isOpen: { control: 'boolean' },
-        focusManagement: { control: 'radio', options: ['auto', 'manual'] },
+        id: {
+            description: 'The popover ID used to associate the trigger with this surface.',
+        },
+        trigger: {
+            description: 'The ID of the interactive trigger in the same document or shadow root.',
+        },
+        isOpen: {
+            control: 'boolean',
+            description: 'Controls visibility. Update this in response to open and close request events.',
+        },
+        focusManagement: {
+            control: 'radio',
+            options: focusManagementModes,
+            description: 'In auto mode, Escape returns focus to the trigger. In manual mode, the consumer manages focus.',
+        },
     },
     args: defaultArgs,
     parameters: {
@@ -85,7 +99,7 @@ const Template = ({
         <pie-popover
             id="${id}"
             trigger="${trigger}"
-            .focusManagement=${focusManagement}
+            focusManagement=${focusManagement}
             ?isOpen="${isOpen}"
             @pie-popover-open="${respondToRequests ? handleOpen : nothing}"
             @pie-popover-close="${respondToRequests ? handleClose : nothing}">

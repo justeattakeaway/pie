@@ -23,7 +23,7 @@ export class PieIconButton extends DelegatesFocusMixin(PieElement) implements Ic
     @query('button')
     private _buttonElement!: HTMLButtonElement | null;
 
-    /** Focus the internal button, even when shadow-root focus delegation is unavailable. */
+    /** Forward programmatic host focus to the internal button, including when the shadow root does not delegate focus. */
     public focus (options?: FocusOptions): void {
         const button = this._buttonElement ?? this.shadowRoot?.querySelector<HTMLButtonElement>('button');
         button?.focus(options);
