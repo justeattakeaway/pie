@@ -4,6 +4,20 @@ export const focusManagementModes = ['auto', 'manual'] as const;
 
 export type FocusManagementMode = typeof focusManagementModes[number];
 
+export type PieTrigger = HTMLElement & {
+    aria?: {
+        controls?: string;
+        controlsElement?: Element;
+        expanded?: boolean;
+        [key: string]: unknown;
+    };
+};
+
+export type OriginalNativeAria = {
+    controls: string | null;
+    expanded: string | null;
+};
+
 export interface PopoverProps {
     /** The ID of the interactive trigger in the same document or shadow root. */
     trigger?: string;

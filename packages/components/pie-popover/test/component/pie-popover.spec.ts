@@ -255,7 +255,7 @@ test.describe('PiePopover - Component tests', () => {
     });
 
     test('should synchronise ARIA and reattach after disconnection', async ({ page }) => {
-        await loadPopover(page, { isOpen: true, respondToRequests: false });
+        const basePage = await loadPopover(page, { isOpen: true, respondToRequests: false });
 
         await page.evaluate(() => {
             const popover = document.querySelector('pie-popover');
@@ -269,6 +269,19 @@ test.describe('PiePopover - Component tests', () => {
         await expect(page.getByTestId('popover-trigger').locator('button')).toHaveAttribute('aria-expanded', 'true');
         await expect.poll(() => page.getByTestId('popover-trigger').locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('popover-test-panel');
         await expect(page.locator('pie-popover').locator('[data-test-id="pie-popover"]')).toBeVisible();
+
+        await basePage.listenForEvent('pie-popover-close');
+        await page.getByTestId('popover-trigger').locator('button').click();
+        await page.waitForFunction(() => window.__eventsArray.length > 0);
+        expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
+
+        await page.evaluate(() => { window.__eventsArray = []; });
+        await page.getByTestId('popover-content-button').focus();
+        await expect(page.getByTestId('popover-content-button')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => window.__eventsArray.length > 0);
+        expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
+        await expect(page.getByTestId('popover-trigger').locator('button')).toBeFocused();
     });
 
     test('should restore the PIE trigger ARIA relationship after disconnection', async ({ page }) => {

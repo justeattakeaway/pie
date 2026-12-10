@@ -12,6 +12,8 @@ import {
 import styles from './popover.scss?inline';
 import {
     type PopoverProps,
+    type PieTrigger,
+    type OriginalNativeAria,
     defaultProps,
     focusManagementModes,
 } from './defs';
@@ -22,20 +24,6 @@ export * from './defs';
 const componentSelector = 'pie-popover';
 const ON_POPOVER_OPEN_EVENT = 'pie-popover-open';
 const ON_POPOVER_CLOSE_EVENT = 'pie-popover-close';
-
-type PieTrigger = HTMLElement & {
-    aria?: {
-        controls?: string;
-        controlsElement?: Element;
-        expanded?: boolean;
-        [key: string]: unknown;
-    };
-};
-
-type OriginalNativeAria = {
-    controls: string | null;
-    expanded: string | null;
-};
 
 const isShadowRoot = (root: Node): root is ShadowRoot => root instanceof ShadowRoot;
 
@@ -93,6 +81,7 @@ export class PiePopover extends PieElement implements PopoverProps {
             this._idObserver.observe(this, { attributes: true, attributeFilter: ['id'] });
         }
 
+        // firstUpdated only runs once; restore listeners and trigger state after reconnection.
         if (this.hasUpdated && typeof window !== 'undefined') {
             this._initialise();
         }
