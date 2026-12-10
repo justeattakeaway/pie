@@ -8,6 +8,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 - [Snapshot releases](#snapshot-releases)
     - [Known issues](#known-issues)
+    - [A package is not on npm yet](#a-package-is-not-on-npm-yet)
     - [Can I use snapshot releases in production?](#can-i-use-snapshot-releases-in-production)
     - [Aperture integration](#aperture-integration)
 - [DangerJS](#dangerjs)
@@ -26,6 +27,9 @@ To do this, add a comment to your PR that starts with "/snapit". You should see 
   - **Note:** any packages which depend on your package will also have a snapshot published. For example if you update `pie-button` then `pie-modal` will also get a new snapshot version.
 - The base branch should be up to date.
     - This is to make sure the changeset files from your PR are correctly detected and isolated.
+- Each package in the snapshot must already be on npm. See [A package is not on npm yet](#a-package-is-not-on-npm-yet).
+
+The comment starts the `changeset-snapshot-publish` workflow, which builds your PR and publishes the snapshots to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
 
 If successful, another comment will be added to your PR containing the snapshot versions for all of the packages that were published. You can now use these versions to test the packages in your chosen application by following the instructions in the comment.
 
@@ -33,6 +37,13 @@ If successful, another comment will be added to your PR containing the snapshot 
 | Failure | What to do |
 | :--- | :--- |
 | The build fails on *Get Markdown Changeset Files Difference* | This is likely because the base branch of your PR is not up to date. Please update your PR and resolve any conflicts before trying again. |
+| The build fails on *Check the request* with "The pull request has new commits" | You pushed to the PR after you posted the comment. Post the comment again. |
+
+### A package is not on npm yet
+
+The snapshot stops if it includes a package that is not on npm yet, because CI cannot publish the first version of a package. The comment on your PR names the package.
+
+Do step 1 of the [npm setup](?path=/docs/contribution-overview--docs#npm-setup) for the package, then comment again.
 
 ### Can I use snapshot releases in production?
 

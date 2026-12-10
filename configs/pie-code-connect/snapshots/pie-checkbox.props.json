@@ -24,6 +24,16 @@
         "default": false
       },
       {
+        "name": "Secondary text",
+        "type": "BOOLEAN",
+        "default": false
+      },
+      {
+        "name": "[𝐓] Secondary text",
+        "type": "TEXT",
+        "default": "Secondary text"
+      },
+      {
         "name": "Selection",
         "type": "VARIANT",
         "variantOptions": [

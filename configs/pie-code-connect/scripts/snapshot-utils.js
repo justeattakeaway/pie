@@ -31,6 +31,36 @@ const CHECKS = [
 ];
 
 /**
+ * Fields the CLI adds to a preview that describe where the template was built rather
+ * than the component being previewed. `batchTemplateFilePath` is an absolute path to
+ * the compiled template on whichever machine ran the preview, so it differs between
+ * local runs and CI and would report every component as changed. Snapshots exist to
+ * catch changes in the component, so these redundant fields are dropped before
+ * serialising.
+ */
+const REDUNDANT_FIELDS = new Set(['batchTemplateFilePath']);
+
+/**
+ * Recursively removes redundant fields from parsed preview output.
+ *
+ * @param {unknown} value - Parsed preview output, or any nested value within it.
+ * @returns {unknown} A copy with every redundant field removed.
+ */
+function stripRedundantFields (value) {
+    if (Array.isArray(value)) {
+        return value.map(stripRedundantFields);
+    }
+
+    if (value && typeof value === 'object') {
+        return Object.fromEntries(Object.entries(value)
+            .filter(([key]) => !REDUNDANT_FIELDS.has(key))
+            .map(([key, entry]) => [key, stripRedundantFields(entry)]));
+    }
+
+    return value;
+}
+
+/**
  * Lists the component templates to snapshot, read from the batch manifest.
  *
  * @returns {{ component: string, templateFile: string }[]}
@@ -270,7 +300,7 @@ function runPreview (templateFile, flags) {
         throw new Error(`exit ${result.status}: ${diagnostics || 'no diagnostic output from the Figma CLI'}`);
     }
 
-    return JSON.stringify(parsed, null, 2);
+    return JSON.stringify(stripRedundantFields(parsed), null, 2);
 }
 
 module.exports = {
@@ -281,4 +311,5 @@ module.exports = {
     listTemplates,
     runPreview,
     snapshotPathFor,
+    stripRedundantFields,
 };
