@@ -19,6 +19,7 @@ const defaultArgs: PopoverStoryProps = {
     id: 'popover-test-panel',
     trigger: 'popover-test-trigger',
     isOpen: false,
+    focusManagement: 'auto',
     respondToRequests: true,
     triggerType: 'button',
 };
@@ -26,7 +27,9 @@ const defaultArgs: PopoverStoryProps = {
 const popoverStoryMeta: PopoverStoryMeta = {
     title: 'Popover',
     component: 'pie-popover',
-    argTypes: {},
+    argTypes: {
+        focusManagement: { control: 'select', options: ['auto', 'manual'] },
+    },
     args: defaultArgs,
     parameters: {
         design: {
@@ -48,12 +51,11 @@ const handleClose = (event: Event) => {
 
 const renderTrigger = (
     id: string | undefined,
-    popoverId: string | undefined,
     isOpen: boolean,
     triggerType: PopoverStoryProps['triggerType'],
 ) => {
     if (triggerType === 'icon-button') {
-        const aria = { label: 'Open popover', controls: popoverId, expanded: isOpen };
+        const aria = { label: 'Open popover', expanded: isOpen };
 
         return html`
             <pie-icon-button
@@ -64,7 +66,7 @@ const renderTrigger = (
             </pie-icon-button>`;
     }
 
-    const aria = { controls: popoverId, expanded: isOpen };
+    const aria = { expanded: isOpen };
 
     return html`
         <pie-button
@@ -78,7 +80,7 @@ const Template = ({
     id, trigger, isOpen, focusManagement, respondToRequests, triggerType,
 }: PopoverStoryProps) => html`
     <div style="position: relative; min-block-size: 200px;">
-        ${renderTrigger(trigger, id, isOpen, triggerType)}
+        ${renderTrigger(trigger, isOpen, triggerType)}
         <pie-popover
             id="${id}"
             trigger="${trigger}"

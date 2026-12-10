@@ -36,14 +36,15 @@ test.describe('PiePopover - Component tests', () => {
         await expect(popover).toBeHidden();
         await expect(popover).toHaveAttribute('aria-hidden', 'true');
         await expect(page.getByTestId('popover-content-button')).not.toBeVisible();
-        await expect(page.getByTestId('popover-content-button')).toBeDisabled();
+        await page.getByTestId('popover-content-button').focus();
+        await expect(page.getByTestId('popover-content-button')).not.toBeFocused();
     });
 
     test('should render visible content when isOpen is true and keep focus on the PIE trigger', async ({ page }) => {
         await loadPopover(page, { isOpen: true, respondToRequests: false });
 
         await expect(page.locator('pie-popover').locator('[data-test-id="pie-popover"]')).toBeVisible();
-        await expect(page.getByTestId('popover-trigger').locator('button')).toHaveAttribute('aria-controls', 'popover-test-panel');
+        await expect.poll(() => page.getByTestId('popover-trigger').locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('popover-test-panel');
         await expect(page.getByTestId('popover-trigger').locator('button')).toHaveAttribute('aria-expanded', 'true');
     });
 
@@ -52,7 +53,7 @@ test.describe('PiePopover - Component tests', () => {
         await basePage.listenForEvent('pie-popover-open');
 
         const triggerButton = page.getByTestId('popover-trigger').locator('button');
-        await expect(triggerButton).toHaveAttribute('aria-controls', 'popover-test-panel');
+        await expect.poll(() => triggerButton.evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('popover-test-panel');
         await expect(triggerButton).toHaveAttribute('aria-expanded', 'false');
         await triggerButton.click();
         await page.waitForFunction(() => window.__eventsArray.length > 0);
@@ -145,6 +146,7 @@ test.describe('PiePopover - Component tests', () => {
     test('should not restore focus on Escape in manual mode', async ({ page }) => {
         const basePage = await loadPopover(page, { isOpen: true, focusManagement: 'manual', respondToRequests: false });
         await basePage.listenForEvent('pie-popover-close');
+        await expect(page.locator('pie-popover')).toHaveJSProperty('focusManagement', 'manual');
 
         await page.getByTestId('popover-trigger').focus();
         await page.keyboard.press('Tab');
@@ -181,8 +183,64 @@ test.describe('PiePopover - Component tests', () => {
         });
 
         await expect(page.getByTestId('popover-trigger').locator('button')).toHaveAttribute('aria-expanded', 'true');
-        await expect(page.getByTestId('popover-trigger').locator('button')).toHaveAttribute('aria-controls', 'popover-test-panel');
+        await expect.poll(() => page.getByTestId('popover-trigger').locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('popover-test-panel');
         await expect(page.locator('pie-popover').locator('[data-test-id="pie-popover"]')).toBeVisible();
+    });
+
+    test('should restore the PIE trigger ARIA relationship after disconnection', async ({ page }) => {
+        await loadPopover(page, { isOpen: true, respondToRequests: false });
+        const trigger = page.getByTestId('popover-trigger');
+        await expect.poll(() => trigger.locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('popover-test-panel');
+
+        await page.locator('pie-popover').evaluate((element) => element.remove());
+
+        await expect(trigger.locator('button')).toHaveAttribute('aria-expanded', 'true');
+        await expect.poll(() => trigger.locator('button').evaluate((element) => element.ariaControlsElements?.length ?? 0)).toBe(0);
+    });
+
+    test('should use an ID reference for a native trigger', async ({ page }) => {
+        await loadPopover(page, { respondToRequests: false });
+        await page.evaluate(async () => {
+            const button = document.createElement('button');
+            button.id = 'native-trigger';
+            document.body.append(button);
+            const popover = document.querySelector('pie-popover') as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = button.id;
+            await popover.updateComplete;
+        });
+
+        await expect(page.locator('#native-trigger')).toHaveAttribute('aria-controls', 'popover-test-panel');
+        await expect(page.locator('#native-trigger')).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    test('should omit the PIE trigger relationship when element references are unsupported', async ({ page }) => {
+        await page.addInitScript(() => {
+            delete (Element.prototype as Partial<Element>).ariaControlsElements;
+        });
+        await loadPopover(page, { isOpen: true, respondToRequests: false });
+        const triggerButton = page.getByTestId('popover-trigger').locator('button');
+        await expect(triggerButton).toHaveAttribute('aria-expanded', 'true');
+        await expect(triggerButton).not.toHaveAttribute('aria-controls');
+    });
+
+    test('should update the PIE trigger relationship when the popover ID changes', async ({ page }) => {
+        await loadPopover(page, { isOpen: true, respondToRequests: false });
+        const triggerButton = page.getByTestId('popover-trigger').locator('button');
+        await expect.poll(() => triggerButton.evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('popover-test-panel');
+
+        await page.locator('pie-popover').evaluate(async (element) => {
+            const popover = element as HTMLElement & { updateComplete: Promise<unknown> };
+            popover.id = '';
+            await popover.updateComplete;
+        });
+        await expect.poll(() => triggerButton.evaluate((element) => element.ariaControlsElements?.length ?? 0)).toBe(0);
+
+        await page.locator('pie-popover').evaluate(async (element) => {
+            const popover = element as HTMLElement & { updateComplete: Promise<unknown> };
+            popover.id = 'new-popover-id';
+            await popover.updateComplete;
+        });
+        await expect.poll(() => triggerButton.evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('new-popover-id');
     });
 
     test('should hide the slotted content and update the trigger when the consumer changes isOpen', async ({ page }) => {
@@ -221,7 +279,7 @@ test.describe('PiePopover - Component tests', () => {
         });
 
         const shadowButton = page.locator('#shadow-host').locator('pie-button');
-        await expect(shadowButton.locator('button')).toHaveAttribute('aria-controls', 'shadow-panel');
+        await expect.poll(() => shadowButton.locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('shadow-panel');
         await expect(shadowButton.locator('button')).toHaveAttribute('aria-expanded', 'true');
 
         const basePage = new BasePage(page, 'popover--default');

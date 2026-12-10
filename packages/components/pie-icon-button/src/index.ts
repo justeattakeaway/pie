@@ -1,4 +1,4 @@
-import { html, unsafeCSS } from 'lit';
+import { html, unsafeCSS, type PropertyValues } from 'lit';
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
 import { classMap } from 'lit/directives/class-map.js';
 import { property, query } from 'lit/decorators.js';
@@ -27,6 +27,20 @@ export class PieIconButton extends DelegatesFocusMixin(PieElement) implements Ic
     public focus (options?: FocusOptions): void {
         const button = this._buttonElement ?? this.shadowRoot?.querySelector<HTMLButtonElement>('button');
         button?.focus(options);
+    }
+
+    protected updated (changedProperties: PropertyValues<this>): void {
+        const button = this._buttonElement;
+        if (button && this.aria?.controlsElement) {
+            if ('ariaControlsElements' in Element.prototype) {
+                button.ariaControlsElements = [this.aria.controlsElement];
+            } else {
+                button.removeAttribute('aria-controls');
+            }
+        } else if (button && changedProperties.has('aria')) {
+            if (this.aria?.controls) button.setAttribute('aria-controls', this.aria.controls);
+            else button.removeAttribute('aria-controls');
+        }
     }
 
     @property({ type: Object })
@@ -91,7 +105,7 @@ export class PieIconButton extends DelegatesFocusMixin(PieElement) implements Ic
                 aria-describedby="${ifDefined(aria?.describedby)}"
                 aria-description="${ifDefined(aria?.description)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
-                aria-controls="${ifDefined(aria?.controls)}"
+                aria-controls="${ifDefined(aria?.controlsElement ? undefined : aria?.controls)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}">
                 ${isLoading ? this.renderSpinner() : html`<slot></slot>`}
             </button>`;

@@ -53,10 +53,13 @@ test.describe('programmatic focus', () => {
             if (!button) throw new Error('Expected the internal button');
             let preventScroll: boolean | undefined;
             const nativeFocus = button.focus.bind(button);
-            button.focus = (options?: FocusOptions) => {
-                preventScroll = options?.preventScroll;
-                nativeFocus(options);
-            };
+            Object.defineProperty(button, 'focus', {
+                configurable: true,
+                value: (options?: FocusOptions) => {
+                    preventScroll = options?.preventScroll;
+                    nativeFocus(options);
+                },
+            });
             hostElement.focus({ preventScroll: true });
             return preventScroll;
         });
@@ -144,6 +147,36 @@ test.describe('programmatic focus', () => {
         });
         await expect(page.locator('body')).toBeVisible();
     });
+});
+
+test('should update the controlled element relationship when the rendered tag changes', async ({ page }) => {
+    const buttonPage = new ButtonDefaultPage(page);
+    await buttonPage.load();
+    const host = buttonPage.buttonComponent.componentLocator;
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; tag: string; href: string; updateComplete: Promise<unknown> };
+        const target = document.createElement('div');
+        target.id = 'controlled-target';
+        document.body.append(target);
+        button.aria = { controlsElement: target, expanded: true };
+        await button.updateComplete;
+    });
+    await expect.poll(() => host.locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('controlled-target');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { tag: string; href: string; updateComplete: Promise<unknown> };
+        button.tag = 'a';
+        button.href = '/';
+        await button.updateComplete;
+    });
+    await expect.poll(() => host.locator('a').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('controlled-target');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { controls: 'replacement-id' };
+        await button.updateComplete;
+    });
+    await expect(host.locator('a')).toHaveAttribute('aria-controls', 'replacement-id');
 });
 
 test('should correctly work with native click events', async ({ page }) => {

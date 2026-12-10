@@ -26,6 +26,7 @@ const ON_POPOVER_CLOSE_EVENT = 'pie-popover-close';
 type PieTrigger = HTMLElement & {
     aria?: {
         controls?: string;
+        controlsElement?: Element;
         expanded?: boolean;
         [key: string]: unknown;
     };
@@ -64,6 +65,8 @@ export class PiePopover extends PieElement implements PopoverProps {
 
     private _resizeObserver: ResizeObserver | undefined;
 
+    private _idObserver: MutationObserver | undefined;
+
     private _pieTriggerOriginalAria: PieTrigger['aria'] | undefined;
 
     private _nativeTriggerOriginalAria: OriginalNativeAria | undefined;
@@ -72,6 +75,11 @@ export class PiePopover extends PieElement implements PopoverProps {
 
     connectedCallback (): void {
         super.connectedCallback();
+
+        if (typeof MutationObserver !== 'undefined') {
+            this._idObserver = new MutationObserver(() => this._syncTriggerAria());
+            this._idObserver.observe(this, { attributes: true, attributeFilter: ['id'] });
+        }
 
         if (this.hasUpdated && typeof window !== 'undefined') {
             this._initialise();
@@ -93,10 +101,6 @@ export class PiePopover extends PieElement implements PopoverProps {
             }
         }
 
-        if (changedProperties.has('id')) {
-            this._syncTriggerAria();
-        }
-
         if (changedProperties.has('isOpen')) {
             this._syncTriggerAria();
 
@@ -110,6 +114,8 @@ export class PiePopover extends PieElement implements PopoverProps {
     }
 
     disconnectedCallback (): void {
+        this._idObserver?.disconnect();
+        this._idObserver = undefined;
         this._stopInteractionListeners();
         this._removeTriggerListener();
         this._restoreTriggerAria();
@@ -177,19 +183,9 @@ export class PiePopover extends PieElement implements PopoverProps {
 
             const currentAria = pieTrigger.aria ?? {};
             this._pieTriggerOriginalAria ??= { ...currentAria };
-            const originalAria = this._pieTriggerOriginalAria;
-
-            if (currentAria.controls !== originalAria.controls) {
-                originalAria.controls = currentAria.controls;
-            }
-
-            if (currentAria.expanded !== originalAria.expanded) {
-                originalAria.expanded = currentAria.expanded;
-            }
-
             pieTrigger.aria = {
                 ...currentAria,
-                ...(controls ? { controls } : {}),
+                controlsElement: controls ? this : undefined,
                 expanded,
             };
             return;
@@ -219,7 +215,23 @@ export class PiePopover extends PieElement implements PopoverProps {
         if (!trigger) return;
 
         if (trigger.localName === 'pie-button' || trigger.localName === 'pie-icon-button') {
-            (trigger as PieTrigger).aria = this._pieTriggerOriginalAria;
+            const pieTrigger = trigger as PieTrigger;
+            const currentAria = { ...pieTrigger.aria };
+            if (this._pieTriggerOriginalAria) {
+                if (currentAria.controlsElement === this || currentAria.controlsElement === undefined) {
+                    if (this._pieTriggerOriginalAria.controlsElement === undefined) delete currentAria.controlsElement;
+                    else currentAria.controlsElement = this._pieTriggerOriginalAria.controlsElement;
+                }
+                if (currentAria.expanded === this.isOpen) {
+                    if (this._pieTriggerOriginalAria.expanded === undefined) delete currentAria.expanded;
+                    else currentAria.expanded = this._pieTriggerOriginalAria.expanded;
+                }
+                pieTrigger.aria = currentAria;
+            } else {
+                delete currentAria.controlsElement;
+                delete currentAria.expanded;
+                pieTrigger.aria = Object.keys(currentAria).length ? currentAria : undefined;
+            }
             this._pieTriggerOriginalAria = undefined;
             return;
         }

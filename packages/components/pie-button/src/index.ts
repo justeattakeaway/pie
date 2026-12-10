@@ -57,6 +57,17 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
     }
 
     updated (changedProperties: PropertyValues<this>): void {
+        const interactiveElement = this._interactiveElement;
+        if (interactiveElement && this.aria?.controlsElement) {
+            if ('ariaControlsElements' in Element.prototype) {
+                interactiveElement.ariaControlsElements = [this.aria.controlsElement];
+            } else {
+                interactiveElement.removeAttribute('aria-controls');
+            }
+        } else if (interactiveElement && changedProperties.has('aria')) {
+            if (this.aria?.controls) interactiveElement.setAttribute('aria-controls', this.aria.controls);
+            else interactiveElement.removeAttribute('aria-controls');
+        }
         if (changedProperties.has('type')) {
             // If the new type is "submit", add the keydown event listener
             if (this.type === 'submit') {
@@ -266,7 +277,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
                 aria-description="${ifDefined(aria?.description)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
-                aria-controls="${ifDefined(aria?.controls)}"
+                aria-controls="${ifDefined(aria?.controlsElement ? undefined : aria?.controls)}"
                 class="${classMap(classes)}">
                 ${iconPlacement === 'leading' ? html`<slot name="icon"></slot>` : nothing}
                 <slot></slot>
@@ -295,7 +306,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
                 aria-description="${ifDefined(aria?.description)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
-                aria-controls="${ifDefined(aria?.controls)}"
+                aria-controls="${ifDefined(aria?.controlsElement ? undefined : aria?.controls)}"
                 aria-busy="${isLoading}">
                     ${isLoading ? this.renderSpinner() : nothing}
                     ${iconPlacement === 'leading' ? html`<slot name="icon"></slot>` : nothing}

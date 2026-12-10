@@ -29,6 +29,9 @@ type AriaProps = {
 
     /** The ID of the element controlled by the button, matching `aria-controls`. */
     controls?: string;
+
+    /** The controlled element, for an ARIA relationship across shadow boundaries. Takes precedence over `controls`. */
+    controlsElement?: Element;
 };
 
 export const formEncodingtypes = ['application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain'] as const;

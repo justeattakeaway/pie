@@ -53,7 +53,7 @@ Place the trigger and popover inside a relatively positioned wrapper. The popove
 | `pie-popover-open` | `Event` | Bubbling, composed request to set `isOpen` to `true`. |
 | `pie-popover-close` | `Event` | Bubbling, composed request to set `isOpen` to `false`. Requested by trigger activation while open, outside interaction or Escape. |
 
-The component never changes `isOpen` itself. Internal control activation and focus moving away do not request closure. Escape restores focus to the trigger in automatic focus-management mode. The trigger's `aria-expanded` and, when the popover has an `id`, its `aria-controls` are synchronised with the controlled state.
+The component never changes `isOpen` itself. Internal control activation and focus moving away do not request closure. Escape restores focus to the trigger in automatic focus-management mode. The trigger's `aria-expanded` is synchronised with the controlled state. When the popover has an `id`, native triggers use `aria-controls`; PIE triggers use an element reference to link across the shadow boundary in browsers that support `ariaControlsElements`. Browsers without that support omit the relationship rather than exposing an invalid ID reference.
 
 ### CSS Variables
 
@@ -102,7 +102,7 @@ function Filters() {
 
     return (
         <div style={{ position: 'relative' }}>
-            <PieButton id="filter-trigger" type="button" aria={{ controls: 'filter-popover', expanded: isOpen }}>
+            <PieButton id="filter-trigger" type="button">
                 Filters
             </PieButton>
             <PiePopover

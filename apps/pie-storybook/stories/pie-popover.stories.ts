@@ -11,7 +11,7 @@ import { createStory } from '../utilities';
 
 type PopoverStoryMeta = Meta<PopoverProps>;
 
-const defaultArgs: PopoverStoryProps = {
+const defaultArgs: PopoverProps = {
     id: 'popover-default-panel',
     trigger: 'popover-default-trigger',
     isOpen: true,
@@ -56,12 +56,11 @@ const defaultStoryArgs: PopoverStoryProps = {
 
 const renderTrigger = (
     id: string | undefined,
-    popoverId: string | undefined,
     isOpen: boolean,
     triggerType: PopoverStoryProps['triggerType'],
 ) => {
     if (triggerType === 'icon-button') {
-        const aria = { label: 'Open popover', controls: popoverId, expanded: isOpen };
+        const aria = { label: 'Open popover', expanded: isOpen };
 
         return html`
             <pie-icon-button
@@ -71,7 +70,7 @@ const renderTrigger = (
             </pie-icon-button>`;
     }
 
-    const aria = { controls: popoverId, expanded: isOpen };
+    const aria = { expanded: isOpen };
 
     return html`<pie-button id="${id}" type="button" .aria=${aria}>Open popover</pie-button>`;
 };
@@ -80,7 +79,7 @@ const Template = ({
     id, trigger, isOpen, focusManagement, respondToRequests, triggerType,
 }: PopoverStoryProps) => html`
     <div style="position: relative; min-block-size: 200px;">
-        ${renderTrigger(trigger, id, isOpen, triggerType)}
+        ${renderTrigger(trigger, isOpen, triggerType)}
         <pie-popover
             id="${id}"
             trigger="${trigger}"

@@ -65,6 +65,28 @@ test('should apply all aria attributes to the underlying button element', async 
     await expect(iconButtonComponent).toHaveAttribute('aria-haspopup', 'true');
 });
 
+test('should replace the controlled element relationship with an ID reference', async ({ page }) => {
+    const iconButtonPage = new BasePage(page, 'icon-button--default');
+    await iconButtonPage.load();
+    const host = page.locator(iconButton.selectors.container.dataTestId);
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        const target = document.createElement('div');
+        target.id = 'controlled-target';
+        document.body.append(target);
+        button.aria = { label: 'Open', controlsElement: target };
+        await button.updateComplete;
+    });
+    await expect.poll(() => host.locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('controlled-target');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { label: 'Open', controls: 'replacement-id' };
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).toHaveAttribute('aria-controls', 'replacement-id');
+});
+
 test.describe('programmatic focus', () => {
     test('should focus the real internal button and forward focus options when delegation is unavailable', async ({ page }) => {
         await disableIconButtonFocusDelegation(page);
@@ -79,10 +101,13 @@ test.describe('programmatic focus', () => {
             if (!button) throw new Error('Expected the internal button');
             let forwardedOption: boolean | undefined;
             const nativeFocus = button.focus.bind(button);
-            button.focus = (options?: FocusOptions) => {
-                forwardedOption = options?.preventScroll;
-                nativeFocus(options);
-            };
+            Object.defineProperty(button, 'focus', {
+                configurable: true,
+                value: (options?: FocusOptions) => {
+                    forwardedOption = options?.preventScroll;
+                    nativeFocus(options);
+                },
+            });
             pieIconButton.focus({ preventScroll: true });
             return forwardedOption;
         });
@@ -103,8 +128,8 @@ test.describe('programmatic focus', () => {
             sentinel.id = 'focus-sentinel';
             document.body.append(sentinel);
             sentinel.focus();
-            (document.querySelector('[data-test-id="pie-icon-button"]') as HTMLElement).focus();
         });
+        await host.evaluate((element) => (element as HTMLElement).focus());
 
         await expect(page.locator('#focus-sentinel')).toBeFocused();
     });

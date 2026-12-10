@@ -16,6 +16,8 @@ type AriaProps = {
     description?: string;
     expanded?: boolean;
     controls?: string;
+    /** The controlled element, for an ARIA relationship across shadow boundaries. Takes precedence over `controls`. */
+    controlsElement?: Element;
     haspopup?: boolean | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
 };
 
