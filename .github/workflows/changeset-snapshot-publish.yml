@@ -184,14 +184,16 @@ jobs:
         id: pack
         run: |
           mkdir -p "$RUNNER_TEMP/npm"
-          count=0
 
+          # One at a time: pie-icons rebuilds in its prepublishOnly, and other packages build from it
           while IFS= read -r location; do
-            (cd "$location" && npm run --if-present prepublishOnly && npm pack --pack-destination "$RUNNER_TEMP/npm")
-            count=$((count + 1))
+            (cd "$location" && npm run --if-present prepublishOnly)
           done < "$RUNNER_TEMP/snapshot-packages.txt"
 
-          echo "count=$count" >> "$GITHUB_OUTPUT"
+          xargs -r -P 10 -I {} sh -c 'cd "$1" && npm pack --pack-destination "$RUNNER_TEMP/npm"' _ {} \
+            < "$RUNNER_TEMP/snapshot-packages.txt"
+
+          echo "count=$(grep -c . "$RUNNER_TEMP/snapshot-packages.txt" || true)" >> "$GITHUB_OUTPUT"
 
       - name: Upload the packed packages
         if: steps.pack.outputs.count != '0'
@@ -227,16 +229,19 @@ jobs:
       - name: Publish to npm
         id: publish
         run: |
-          published='[]'
+          mkdir -p "$RUNNER_TEMP/published"
 
-          for tarball in "$RUNNER_TEMP"/npm/*.tgz; do
-            manifest=$(tar -xOzf "$tarball" package/package.json)
-            tag="$(jq -r .name <<< "$manifest")@$(jq -r .version <<< "$manifest")"
-            npm publish "$tarball" --tag snapshot-release --access public
-            published=$(jq -c --arg tag "$tag" '. + [$tag]' <<< "$published")
-          done
+          publish () {
+            local manifest
+            manifest=$(tar -xOzf "$1" package/package.json) || return
+            npm publish "$1" --tag snapshot-release --access public || return
+            jq -r '"\(.name)@\(.version)"' <<< "$manifest" > "$RUNNER_TEMP/published/$(basename "$1").txt"
+          }
+          export -f publish
 
-          echo "packages=$published" >> "$GITHUB_OUTPUT"
+          find "$RUNNER_TEMP/npm" -name '*.tgz' -print0 | xargs -0 -r -P 10 -I {} bash -c 'publish "$1"' _ {}
+
+          echo "packages=$(find "$RUNNER_TEMP/published" -name '*.txt' -exec cat {} + | sort | jq -Rsc 'split("\n") | map(select(. != ""))')" >> "$GITHUB_OUTPUT"
 
   comment:
     name: Comment on the pull request
