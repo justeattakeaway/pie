@@ -42,10 +42,12 @@ const popoverStoryMeta: PopoverStoryMeta = {
 export default popoverStoryMeta;
 
 const handleOpen = (event: Event) => {
+    if (event.target !== event.currentTarget) return;
     (event.currentTarget as HTMLElement & { isOpen: boolean }).isOpen = true;
 };
 
 const handleClose = (event: Event) => {
+    if (event.target !== event.currentTarget) return;
     (event.currentTarget as HTMLElement & { isOpen: boolean }).isOpen = false;
 };
 

@@ -39,6 +39,16 @@ type OriginalNativeAria = {
 
 const isShadowRoot = (root: Node): root is ShadowRoot => root instanceof ShadowRoot;
 
+type TriggerRegistration = { owner: PiePopover; waiting: Set<PiePopover> };
+const triggerRegistrations = new WeakMap<HTMLElement, TriggerRegistration>();
+
+// The first popover or registered trigger in the composed path owns the interaction.
+const interactionPopover = (path: EventTarget[]): PiePopover | undefined => {
+    const target = path.find((item) => item instanceof PiePopover || (item instanceof HTMLElement && triggerRegistrations.has(item)));
+    if (target instanceof PiePopover) return target;
+    return target instanceof HTMLElement ? triggerRegistrations.get(target)?.owner : undefined;
+};
+
 /**
  * @tagname pie-popover
  * @event {Event} pie-popover-open - Requests that the consumer sets `isOpen` to `true` after trigger activation.
@@ -58,6 +68,8 @@ export class PiePopover extends PieElement implements PopoverProps {
     public focusManagement = defaultProps.focusManagement;
 
     private _triggerElement: HTMLElement | null = null;
+
+    private _waitingTrigger: HTMLElement | null = null;
 
     private _triggerController: AbortController | undefined;
 
@@ -119,6 +131,7 @@ export class PiePopover extends PieElement implements PopoverProps {
         this._stopInteractionListeners();
         this._removeTriggerListener();
         this._restoreTriggerAria();
+        this._releaseTrigger();
         this._triggerElement = null;
         super.disconnectedCallback();
     }
@@ -141,28 +154,67 @@ export class PiePopover extends PieElement implements PopoverProps {
 
         if (!(root instanceof Document) && !isShadowRoot(root)) return null;
 
-        return Array.from(root.querySelectorAll<HTMLElement>('[id]'))
-            .find((element) => element.id === this.trigger && element !== this) ?? null;
+        const trigger = root.getElementById(this.trigger);
+        return trigger instanceof HTMLElement && trigger !== this ? trigger : null;
     }
 
     private _setTrigger (): void {
         const trigger = this._findTrigger();
 
-        if (trigger === this._triggerElement) {
+        if (trigger && trigger === this._triggerElement) {
             this._syncTriggerAria();
             return;
         }
 
+        if (trigger && trigger === this._waitingTrigger) return;
+
         this._removeTriggerListener();
         this._restoreTriggerAria();
-        this._triggerElement = trigger;
+        this._releaseTrigger();
+        this._triggerElement = null;
 
         if (!trigger) return;
+
+        const registration = triggerRegistrations.get(trigger);
+        if (registration && registration.owner !== this) {
+            registration.waiting.add(this);
+            this._waitingTrigger = trigger;
+            console.warn(`<pie-popover> Trigger "${this.trigger}" is already associated with another popover.`);
+            return;
+        }
+
+        triggerRegistrations.set(trigger, { owner: this, waiting: new Set() });
+        this._triggerElement = trigger;
 
         const controller = new AbortController();
         trigger.addEventListener('click', this._handleTriggerClick, { signal: controller.signal });
         this._triggerController = controller;
         this._syncTriggerAria();
+    }
+
+    private _releaseTrigger (): void {
+        if (this._waitingTrigger) {
+            triggerRegistrations.get(this._waitingTrigger)?.waiting.delete(this);
+            this._waitingTrigger = null;
+        }
+        const trigger = this._triggerElement;
+        if (!trigger) return;
+        const registration = triggerRegistrations.get(trigger);
+        if (!registration || registration.owner !== this) return;
+        triggerRegistrations.delete(trigger);
+        const waiting = [...registration.waiting];
+        waiting.forEach((popover) => { popover._waitingTrigger = null; });
+        queueMicrotask(() => {
+            waiting.forEach((popover) => {
+                if (!popover.isConnected) return;
+                popover._setTrigger();
+                if (popover.isOpen) {
+                    popover._stopInteractionListeners();
+                    popover._startInteractionListeners();
+                    popover._schedulePosition();
+                }
+            });
+        });
     }
 
     private _removeTriggerListener (): void {
@@ -276,12 +328,15 @@ export class PiePopover extends PieElement implements PopoverProps {
         const requestCloseOutside = (event: Event): void => {
             const path = event.composedPath();
 
-            if (path.includes(this) || (this._triggerElement && path.includes(this._triggerElement))) return;
+            if (interactionPopover(path)) return;
 
             this._requestClose();
         };
         const handleKeydown = (event: KeyboardEvent): void => {
-            if (event.key !== 'Escape' || event.defaultPrevented) return;
+            if (!this.isOpen || event.key !== 'Escape' || event.defaultPrevented) return;
+
+            const path = event.composedPath();
+            if (interactionPopover(path) !== this) return;
 
             this._requestClose();
 

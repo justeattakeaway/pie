@@ -40,6 +40,8 @@ The recommended package is **`@justeattakeaway/pie-webc`**, which contains the f
 
 Place the trigger and popover inside a relatively positioned wrapper. The popover opens below the trigger, aligned to its inline-start edge. Use a keyboard-operable trigger with an accessible name. The popover does not impose menu, listbox or dialog semantics; choose semantics appropriate to the slotted content.
 
+Each trigger can belong to only one popover. If multiple popovers reference the same trigger, the first retains ownership and a warning is logged. Waiting popovers can take ownership when it is released. Give each trigger a unique ID in its document or shadow root, and render the trigger before its popover.
+
 ### Slots
 
 | Slot | Description |
@@ -53,7 +55,9 @@ Place the trigger and popover inside a relatively positioned wrapper. The popove
 | `pie-popover-open` | `Event` | Bubbling, composed request to set `isOpen` to `true`. |
 | `pie-popover-close` | `Event` | Bubbling, composed request to set `isOpen` to `false`. Requested by trigger activation while open, outside interaction or Escape. |
 
-The component never changes `isOpen` itself. Internal control activation and focus moving away do not request closure. Escape restores focus to the trigger in automatic focus-management mode. The trigger's `aria-expanded` is synchronised with the controlled state. When the popover has an `id`, native triggers use `aria-controls`; PIE triggers use an element reference to link across the shadow boundary in browsers that support `ariaControlsElements`. Browsers without that support omit the relationship rather than exposing an invalid ID reference.
+The component never changes `isOpen` itself. Internal control activation and focus moving away do not request closure. When focus is on the trigger or inside the open popover, Escape requests closure and restores focus to the trigger in automatic focus-management mode. Escape has no effect on a closed popover or when focus is outside the popover and its trigger. The trigger's `aria-expanded` is synchronised with the controlled state. When the popover has an `id`, native triggers use `aria-controls`; PIE triggers use an element reference to link across the shadow boundary in browsers that support `ariaControlsElements`. Browsers without that support omit the relationship rather than exposing an invalid ID reference.
+
+Interacting with a popover or its trigger does not request closure of other popovers. A click outside all popovers and triggers requests closure of each open popover independently. Escape in nested popovers requests closure only of the innermost popover. Events bubble and are composed, so listeners on an ancestor popover should check `event.target` to identify which popover made the request.
 
 ### CSS Variables
 
@@ -76,8 +80,12 @@ import '@justeattakeaway/pie-webc/components/button.js';
 import '@justeattakeaway/pie-webc/components/popover.js';
 
 const popover = document.querySelector('#filter-popover');
-popover.addEventListener('pie-popover-open', () => { popover.isOpen = true; });
-popover.addEventListener('pie-popover-close', () => { popover.isOpen = false; });
+popover.addEventListener('pie-popover-open', (event) => {
+    if (event.target === popover) popover.isOpen = true;
+});
+popover.addEventListener('pie-popover-close', (event) => {
+    if (event.target === popover) popover.isOpen = false;
+});
 ```
 
 ```html
@@ -109,8 +117,8 @@ function Filters() {
                 id="filter-popover"
                 trigger="filter-trigger"
                 isOpen={isOpen}
-                onPiePopoverOpen={() => setIsOpen(true)}
-                onPiePopoverClose={() => setIsOpen(false)}>
+                onPiePopoverOpen={(event) => { if (event.target === event.currentTarget) setIsOpen(true); }}
+                onPiePopoverClose={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
                 <button type="button">Vegetarian</button>
             </PiePopover>
         </div>

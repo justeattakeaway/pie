@@ -128,6 +128,90 @@ test.describe('PiePopover - Component tests', () => {
         expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
     });
 
+    (['auto', 'manual'] as const).forEach((focusManagement) => {
+        (['button', 'icon-button'] as const).forEach((triggerType) => {
+            test(`should leave the closed ${triggerType} trigger focused on Escape in ${focusManagement} mode`, async ({ page }) => {
+                const basePage = await loadPopover(page, {
+                    isOpen: false, focusManagement, respondToRequests: false, triggerType,
+                });
+                await basePage.listenForEvent('pie-popover-close');
+                const triggerButton = page.getByTestId('popover-trigger').locator('button');
+                await expect(page.locator('pie-popover')).toHaveJSProperty('focusManagement', focusManagement);
+                await triggerButton.focus();
+                await expect(triggerButton).toBeFocused();
+
+                await page.keyboard.press('Escape');
+
+                await expect(triggerButton).toBeFocused();
+                await expect(page.locator('pie-popover')).toHaveJSProperty('isOpen', false);
+                expect(await basePage.getCapturedEvents()).toEqual([]);
+            });
+        });
+    });
+
+    test('should ignore Escape on a closed trigger when another popover is open', async ({ page }) => {
+        const basePage = await loadPopover(page, { isOpen: false, respondToRequests: false });
+        await page.evaluate(async () => {
+            const trigger = document.createElement('button');
+            trigger.id = 'other-trigger';
+            document.body.append(trigger);
+            const popover = document.createElement('pie-popover');
+            popover.id = 'other-popover';
+            popover.trigger = trigger.id;
+            popover.isOpen = true;
+            document.body.append(popover);
+            await popover.updateComplete;
+        });
+        await basePage.listenForEvent('pie-popover-close');
+        const triggerButton = page.getByTestId('popover-trigger').locator('button');
+        await triggerButton.focus();
+        await page.keyboard.press('Escape');
+
+        await expect(triggerButton).toBeFocused();
+        await expect(page.locator('#other-popover')).toHaveJSProperty('isOpen', true);
+        expect(await basePage.getCapturedEvents()).toEqual([]);
+    });
+
+    test('should ignore Escape as soon as the consumer closes the popover', async ({ page }) => {
+        const basePage = await loadPopover(page, { isOpen: true, respondToRequests: false });
+        await basePage.listenForEvent('pie-popover-close');
+        const contentButton = page.getByTestId('popover-content-button');
+        await contentButton.focus();
+
+        await page.evaluate(() => {
+            const popover = document.querySelector('pie-popover');
+            if (!popover) throw new Error('Expected the popover to be present');
+            popover.isOpen = false;
+            document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+        });
+
+        await expect(contentButton).not.toBeFocused();
+        await expect(page.getByTestId('popover-trigger').locator('button')).not.toBeFocused();
+        expect(await basePage.getCapturedEvents()).toEqual([]);
+    });
+
+    test('should request close on Escape when the open popover trigger is focused', async ({ page }) => {
+        const basePage = await loadPopover(page, { isOpen: true, respondToRequests: false });
+        await basePage.listenForEvent('pie-popover-close');
+        const trigger = page.getByTestId('popover-trigger').locator('button');
+        await trigger.focus();
+        await page.keyboard.press('Escape');
+
+        await expect(trigger).toBeFocused();
+        expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
+    });
+
+    test('should ignore Escape when focus is outside an open popover and its trigger', async ({ page }) => {
+        const basePage = await loadPopover(page, { isOpen: true, respondToRequests: false });
+        await basePage.listenForEvent('pie-popover-close');
+        const outside = page.getByTestId('outside-focus-target');
+        await outside.focus();
+        await page.keyboard.press('Escape');
+
+        await expect(outside).toBeFocused();
+        expect(await basePage.getCapturedEvents()).toEqual([]);
+    });
+
     test('should request close on Escape and restore focus in auto mode', async ({ page }) => {
         const basePage = await loadPopover(page, { isOpen: true, focusManagement: 'auto', respondToRequests: false });
         await basePage.listenForEvent('pie-popover-close');
