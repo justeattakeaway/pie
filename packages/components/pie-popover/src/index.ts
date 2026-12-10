@@ -1,5 +1,6 @@
 import {
     html,
+    isServer,
     unsafeCSS,
     type PropertyValues,
 } from 'lit';
@@ -82,7 +83,7 @@ export class PiePopover extends PieElement implements PopoverProps {
         }
 
         // firstUpdated only runs once; restore listeners and trigger state after reconnection.
-        if (this.hasUpdated && typeof window !== 'undefined') {
+        if (this.hasUpdated) {
             this._initialise();
         }
     }
@@ -126,7 +127,7 @@ export class PiePopover extends PieElement implements PopoverProps {
     }
 
     private _initialise (): void {
-        if (typeof window === 'undefined' || !this.isConnected) return;
+        if (isServer || !this.isConnected) return;
 
         this._setTrigger();
 
@@ -137,7 +138,7 @@ export class PiePopover extends PieElement implements PopoverProps {
     }
 
     private _findTrigger (): HTMLElement | null {
-        if (typeof window === 'undefined' || !this.trigger) return null;
+        if (isServer || !this.trigger) return null;
 
         const root = this.getRootNode();
 
@@ -367,7 +368,7 @@ export class PiePopover extends PieElement implements PopoverProps {
     }
 
     private _schedulePosition = (): void => {
-        if (typeof window === 'undefined' || this._positionFrame || !this.isOpen) return;
+        if (isServer || this._positionFrame || !this.isOpen) return;
 
         this._positionFrame = requestAnimationFrame(() => {
             this._positionFrame = 0;
