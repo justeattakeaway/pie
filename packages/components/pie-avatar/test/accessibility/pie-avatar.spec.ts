@@ -1,10 +1,12 @@
 import { test, expect } from '@justeattakeaway/pie-webc-testing/src/playwright/playwright-fixtures.ts';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
 
-// Button variants that need an accessible name via the `aria.label` prop.
+// Interactive (button and link) variants that need an accessible name via the `aria.label` prop.
 const interactiveAvatarStories = [
     'avatar--with-button-as-image',
     'avatar--with-button-as-icon',
+    'avatar--with-anchor-as-image',
+    'avatar--with-anchor-as-icon',
 ];
 
 test.describe('PieAvatar - Accessibility tests', () => {

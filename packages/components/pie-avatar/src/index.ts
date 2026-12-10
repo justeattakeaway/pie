@@ -46,6 +46,15 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     @property({ type: Boolean })
     public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
 
+    @property({ type: String, reflect: true })
+    public href: AvatarProps['href'];
+
+    @property({ type: String, reflect: true })
+    public target: AvatarProps['target'];
+
+    @property({ type: String, reflect: true })
+    public rel: AvatarProps['rel'];
+
     @query('img')
     private img!: HTMLImageElement;
 
@@ -189,7 +198,9 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private renderAvatarWrapper (content: TemplateResult): TemplateResult {
-        const { tag, aria } = this;
+        const {
+            tag, aria, href, target, rel,
+        } = this;
         const classes = {
             'c-avatar': true,
             [`c-avatar--${this.size}`]: true,
@@ -202,7 +213,13 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         }
 
         if (tag === 'a') {
-            return html`<a data-test-id="pie-avatar-anchor" class="${classMap(classes)}">${content}</a>`;
+            return html`<a
+                data-test-id="pie-avatar-anchor"
+                class="${classMap(classes)}"
+                href=${ifDefined(href)}
+                target=${ifDefined(target)}
+                rel=${ifDefined(rel)}
+                aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 
         return html`<div class="${classMap(classes)}" data-test-id="pie-avatar-div" ?aria-hidden="${this.src}">${content}</div>`;
