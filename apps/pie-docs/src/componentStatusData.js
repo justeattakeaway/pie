@@ -1468,7 +1468,8 @@ const rows = [
         },
         {
             resource: resourceTypes.WEB_COMPONENTS,
-            status: statusTypes.PLANNED,
+            link: 'https://webc.pie.design/?path=/docs/components-pagination--overview',
+            status: webComponentStatuses['pie-pagination'],
         },
         {
             resource: resourceTypes.VUE,
