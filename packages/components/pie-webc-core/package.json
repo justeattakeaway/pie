@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-webc-core",
-  "version": "22.1.2",
+  "version": "22.2.0",
   "description": "PIE design system base classes, mixins and utilities for web components",
   "repository": {
     "type": "git",
@@ -55,6 +55,6 @@
   },
   "devDependencies": {
     "@justeattakeaway/pie-components-config": "0.21.8",
-    "@justeattakeaway/pie-monorepo-utils": "0.9.15"
+    "@justeattakeaway/pie-monorepo-utils": "0.9.16"
   }
 }

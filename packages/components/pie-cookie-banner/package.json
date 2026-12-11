@@ -1,7 +1,7 @@
 {
   "name": "@justeattakeaway/pie-cookie-banner",
   "description": "PIE Design System Cookie Banner built using Web Components",
-  "version": "1.12.7",
+  "version": "1.12.8",
   "repository": {
     "type": "git",
     "url": "https://github.com/justeattakeaway/pie",
@@ -51,17 +51,17 @@
   "devDependencies": {
     "@justeattakeaway/pie-components-config": "0.21.8",
     "@justeattakeaway/pie-css": "1.9.4",
-    "@justeattakeaway/pie-monorepo-utils": "0.9.15",
+    "@justeattakeaway/pie-monorepo-utils": "0.9.16",
     "@justeattakeaway/pie-wrapper-react": "0.14.6"
   },
   "dependencies": {
-    "@justeattakeaway/pie-button": "1.16.4",
-    "@justeattakeaway/pie-divider": "1.5.41",
-    "@justeattakeaway/pie-icon-button": "2.8.7",
-    "@justeattakeaway/pie-link": "1.5.15",
-    "@justeattakeaway/pie-modal": "1.27.22",
-    "@justeattakeaway/pie-switch": "2.7.14",
-    "@justeattakeaway/pie-webc-core": "22.1.2",
+    "@justeattakeaway/pie-button": "1.16.5",
+    "@justeattakeaway/pie-divider": "1.5.42",
+    "@justeattakeaway/pie-icon-button": "2.8.8",
+    "@justeattakeaway/pie-link": "1.5.16",
+    "@justeattakeaway/pie-modal": "1.27.23",
+    "@justeattakeaway/pie-switch": "2.7.15",
+    "@justeattakeaway/pie-webc-core": "22.2.0",
     "dompurify": "3.4.8"
   },
   "customElements": "custom-elements.json",

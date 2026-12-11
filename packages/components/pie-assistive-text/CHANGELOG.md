@@ -1,5 +1,13 @@
 # @justeattakeaway/pie-assistive-text
 
+## 1.0.23
+
+### Patch Changes
+
+- Updated dependencies [[`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 1.0.22
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @justeattakeaway/pie-pagination
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [[`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-button@1.16.5
+  - @justeattakeaway/pie-icon-button@2.8.8
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 0.3.2
 
 ### Patch Changes
