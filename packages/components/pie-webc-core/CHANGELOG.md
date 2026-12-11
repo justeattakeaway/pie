@@ -1,5 +1,11 @@
 # Changelog
 
+## 22.2.0
+
+### Minor Changes
+
+- [Added] - Optional `cancelable` support and event return value in `dispatchCustomEvent`. Existing callers are unaffected: `cancelable` defaults to `false` and the returned event can be ignored. ([#3379](https://github.com/justeattakeaway/pie/pull/3379)) by [@nindyahapsari](https://github.com/nindyahapsari)
+
 ## 22.1.2
 
 ### Patch Changes

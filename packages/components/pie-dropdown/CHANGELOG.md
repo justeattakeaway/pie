@@ -1,5 +1,20 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [[`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-assistive-text@1.0.23
+  - @justeattakeaway/pie-checkbox@1.4.17
+  - @justeattakeaway/pie-checkbox-group@1.2.19
+  - @justeattakeaway/pie-chip@1.0.24
+  - @justeattakeaway/pie-form-label@1.0.5
+  - @justeattakeaway/pie-list@1.1.3
+  - @justeattakeaway/pie-spinner@1.5.15
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 0.1.5
 
 ### Patch Changes

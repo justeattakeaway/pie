@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.27.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.2.2
+  - @justeattakeaway/pie-icons-webc@1.32.3
+  - @justeattakeaway/pie-icons@5.35.2
+
 ## 5.27.4
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.91.2
+
+### Patch Changes
+
+- [Added] - An npm setup section in the contribution guide, for new packages. ([#3381](https://github.com/justeattakeaway/pie/pull/3381)) by [@siggerzz](https://github.com/siggerzz)
+
+  [Changed] - The CI Tooling page says that snapshots publish with trusted publishing, and what to do when a package is not on npm yet.
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.2.2
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 1.91.1
 
 ### Patch Changes

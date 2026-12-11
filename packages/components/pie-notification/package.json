@@ -1,7 +1,7 @@
 {
   "name": "@justeattakeaway/pie-notification",
   "description": "PIE Design System Notification built using Web Components",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "repository": {
     "type": "git",
     "url": "https://github.com/justeattakeaway/pie",
@@ -45,13 +45,13 @@
   "devDependencies": {
     "@justeattakeaway/pie-components-config": "0.21.8",
     "@justeattakeaway/pie-css": "1.9.4",
-    "@justeattakeaway/pie-monorepo-utils": "0.9.15",
+    "@justeattakeaway/pie-monorepo-utils": "0.9.16",
     "@justeattakeaway/pie-wrapper-react": "0.14.6"
   },
   "dependencies": {
-    "@justeattakeaway/pie-icon-button": "2.8.7",
-    "@justeattakeaway/pie-icons-webc": "1.32.2",
-    "@justeattakeaway/pie-webc-core": "22.1.2"
+    "@justeattakeaway/pie-icon-button": "2.8.8",
+    "@justeattakeaway/pie-icons-webc": "1.32.3",
+    "@justeattakeaway/pie-webc-core": "22.2.0"
   },
   "customElements": "custom-elements.json",
   "sideEffects": [

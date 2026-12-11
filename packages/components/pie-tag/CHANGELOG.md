@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-tag
 
+## 1.1.10
+
+### Patch Changes
+
+- Updated dependencies [[`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+
 ## 1.1.9
 
 ### Patch Changes

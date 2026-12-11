@@ -1,5 +1,21 @@
 # @justeattakeaway/pie-avatar
 
+## 0.11.0
+
+### Minor Changes
+
+- [Added] - Made the `link` variant interactive. ([#3383](https://github.com/justeattakeaway/pie/pull/3383)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+  [Changed] - The default `size` is now `small` instead of `xsmall`.
+
+- [Added] - New `variant` and `isSubtle` props on `pie-avatar`. ([#3395](https://github.com/justeattakeaway/pie/pull/3395)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+### Patch Changes
+
+- Updated dependencies [[`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 0.10.1
 
 ### Patch Changes

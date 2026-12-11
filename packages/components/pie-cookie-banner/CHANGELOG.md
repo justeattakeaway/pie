@@ -1,5 +1,18 @@
 # @justeattakeaway/pie-cookie-banner
 
+## 1.12.8
+
+### Patch Changes
+
+- Updated dependencies [[`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-button@1.16.5
+  - @justeattakeaway/pie-divider@1.5.42
+  - @justeattakeaway/pie-icon-button@2.8.8
+  - @justeattakeaway/pie-link@1.5.16
+  - @justeattakeaway/pie-modal@1.27.23
+  - @justeattakeaway/pie-switch@2.7.15
+
 ## 1.12.7
 
 ### Patch Changes
