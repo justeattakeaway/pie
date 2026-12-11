@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { ButtonDefaultPage } from '../helpers/page-object/pie-button-default.page.ts';
 import { ButtonAnchorPage } from '../helpers/page-object/pie-button-anchor.page.ts';
 import { ButtonAnchorWithDownloadPage } from '../helpers/page-object/pie-button-anchor-download.page.ts';
@@ -16,6 +16,201 @@ const formInputData: FormInput = {
     userPaymentCardNumber: '4921111111111111',
     userPaymentCardExpiration: '12/24',
 };
+
+const disablePieButtonFocusDelegation = (page: Page) => page.addInitScript(() => {
+    const { attachShadow: nativeAttachShadow } = Element.prototype;
+
+    Element.prototype.attachShadow = function attachShadowWithoutPieButtonDelegation (options: ShadowRootInit): ShadowRoot {
+        return nativeAttachShadow.call(this, this.localName === 'pie-button'
+            ? { ...options, delegatesFocus: false }
+            : options);
+    };
+});
+
+test.describe('programmatic focus', () => {
+    test('should focus the real internal button when focus delegation is unavailable', async ({ page }) => {
+        await disablePieButtonFocusDelegation(page);
+        const buttonPage = new ButtonDefaultPage(page);
+        await buttonPage.load();
+
+        const host = buttonPage.buttonComponent.componentLocator;
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+        await host.evaluate((element) => (element as HTMLElement).focus());
+
+        await expect(host.locator('button')).toBeFocused();
+    });
+
+    test('should forward focus options to the real internal button', async ({ page }) => {
+        await disablePieButtonFocusDelegation(page);
+        const buttonPage = new ButtonDefaultPage(page);
+        await buttonPage.load();
+        const host = buttonPage.buttonComponent.componentLocator;
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+
+        const forwardedOptions = await host.evaluate((element) => {
+            const hostElement = element as HTMLElement;
+            const button = hostElement.shadowRoot?.querySelector<HTMLButtonElement>('button');
+            if (!button) throw new Error('Expected the internal button');
+            let preventScroll: boolean | undefined;
+            const nativeFocus = button.focus.bind(button);
+            Object.defineProperty(button, 'focus', {
+                configurable: true,
+                value: (options?: FocusOptions) => {
+                    preventScroll = options?.preventScroll;
+                    nativeFocus(options);
+                },
+            });
+            hostElement.focus({ preventScroll: true });
+            return preventScroll;
+        });
+
+        expect(forwardedOptions).toBe(true);
+        await expect(host.locator('button')).toBeFocused();
+    });
+
+    test('should focus the real internal link when focus delegation is unavailable', async ({ page }) => {
+        await disablePieButtonFocusDelegation(page);
+        const buttonPage = new ButtonAnchorPage(page);
+        await buttonPage.load();
+
+        const host = buttonPage.buttonComponent.componentLocator;
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+        await host.evaluate((element) => (element as HTMLElement).focus({ preventScroll: true }));
+
+        await expect(host.locator('a')).toBeFocused();
+    });
+
+    test('should focus the current internal control after changing the rendered tag', async ({ page }) => {
+        await disablePieButtonFocusDelegation(page);
+        const buttonPage = new ButtonDefaultPage(page);
+        await buttonPage.load();
+
+        const host = buttonPage.buttonComponent.componentLocator;
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+
+        await host.evaluate(async (element) => {
+            const pieButton = element as HTMLElement & { tag: 'button' | 'a'; href: string; updateComplete: Promise<unknown> };
+            pieButton.tag = 'a';
+            pieButton.href = '/focus-target';
+            await pieButton.updateComplete;
+            pieButton.focus();
+        });
+
+        await expect(host.locator('a')).toBeFocused();
+    });
+
+    test('should keep focus on the previously focused element if focus is called before rendering', async ({ page }) => {
+        await disablePieButtonFocusDelegation(page);
+        const buttonPage = new ButtonDefaultPage(page);
+        await buttonPage.load();
+
+        const activeElementId = await page.evaluate(async () => {
+            const focusTarget = document.createElement('input');
+            focusTarget.id = 'focus-sentinel';
+            document.body.append(focusTarget);
+            focusTarget.focus();
+
+            const pieButton = document.createElement('pie-button') as HTMLElement;
+            pieButton.focus({ preventScroll: true });
+            document.body.append(pieButton);
+            await (pieButton as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
+
+            return (document.activeElement as HTMLElement | null)?.id;
+        });
+
+        expect(activeElementId).toBe('focus-sentinel');
+    });
+
+    test('should preserve disabled button focus behaviour when focus delegation is unavailable', async ({ page }) => {
+        await disablePieButtonFocusDelegation(page);
+        const buttonPage = new ButtonDefaultPage(page);
+        await buttonPage.load({ disabled: true });
+
+        const host = buttonPage.buttonComponent.componentLocator;
+        await expect.poll(() => host.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
+        await page.evaluate(() => {
+            const sentinel = document.createElement('input');
+            sentinel.id = 'disabled-focus-sentinel';
+            document.body.append(sentinel);
+            sentinel.focus();
+            (document.querySelector('pie-button') as HTMLElement).focus();
+        });
+
+        await expect(host.locator('button')).not.toBeFocused();
+        await expect(page.locator('#disabled-focus-sentinel')).toBeFocused();
+    });
+
+    test('should not throw when focus is called before the first render', async ({ page }) => {
+        await page.evaluate(() => {
+            const element = document.createElement('pie-button') as HTMLElement;
+            element.focus({ preventScroll: true });
+        });
+        await expect(page.locator('body')).toBeVisible();
+    });
+});
+
+test('should update the controlled element relationship when the rendered tag changes', async ({ page }) => {
+    const buttonPage = new ButtonDefaultPage(page);
+    await buttonPage.load();
+    const host = buttonPage.buttonComponent.componentLocator;
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; tag: string; href: string; updateComplete: Promise<unknown> };
+        const target = document.createElement('div');
+        target.id = 'controlled-target';
+        document.body.append(target);
+        button.aria = { controlsElement: target, expanded: true };
+        await button.updateComplete;
+    });
+    await expect.poll(() => host.locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('controlled-target');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { tag: string; href: string; updateComplete: Promise<unknown> };
+        button.tag = 'a';
+        button.href = '/';
+        await button.updateComplete;
+    });
+    await expect.poll(() => host.locator('a').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('controlled-target');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { controls: 'replacement-id' };
+        await button.updateComplete;
+    });
+    await expect(host.locator('a')).toHaveAttribute('aria-controls', 'replacement-id');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { tag: string; updateComplete: Promise<unknown> };
+        button.tag = 'button';
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).toHaveAttribute('aria-controls', 'replacement-id');
+
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = {};
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).not.toHaveAttribute('aria-controls');
+});
+
+test('should omit an element relationship when ARIA element reflection is unavailable', async ({ page }) => {
+    await page.addInitScript(() => { delete (Element.prototype as Partial<Element>).ariaControlsElements; });
+    const buttonPage = new ButtonDefaultPage(page);
+    await buttonPage.load();
+    const host = buttonPage.buttonComponent.componentLocator;
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { controls: 'fallback-id' };
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).toHaveAttribute('aria-controls', 'fallback-id');
+    await host.evaluate(async (element) => {
+        const button = element as HTMLElement & { aria: unknown; updateComplete: Promise<unknown> };
+        button.aria = { controls: 'fallback-id', controlsElement: document.body };
+        await button.updateComplete;
+    });
+    await expect(host.locator('button')).not.toHaveAttribute('aria-controls');
+});
 
 test('should correctly work with native click events', async ({ page }) => {
     // Arrange
@@ -514,6 +709,32 @@ test.describe('props', () => {
 
                 // Assert
                 await expect(button).not.toHaveAttribute('aria-expanded');
+            });
+        });
+
+        test.describe('controls', () => {
+            test('should apply aria-controls to the underlying button element', async ({ page }) => {
+                const buttonDefaultPage = new ButtonDefaultPage(page);
+                await buttonDefaultPage.load({ aria: { controls: 'popover-panel' } });
+
+                await expect(buttonDefaultPage.buttonComponent.componentLocator.locator('button'))
+                    .toHaveAttribute('aria-controls', 'popover-panel');
+            });
+
+            test('should apply aria-controls to the underlying anchor element', async ({ page }) => {
+                const buttonAnchorPage = new ButtonAnchorPage(page);
+                await buttonAnchorPage.load({ aria: { controls: 'popover-panel' } });
+
+                await expect(buttonAnchorPage.buttonComponent.componentLocator.locator('a'))
+                    .toHaveAttribute('aria-controls', 'popover-panel');
+            });
+
+            test('should not set aria-controls when it is not provided', async ({ page }) => {
+                const buttonDefaultPage = new ButtonDefaultPage(page);
+                await buttonDefaultPage.load();
+
+                await expect(buttonDefaultPage.buttonComponent.componentLocator.locator('button'))
+                    .not.toHaveAttribute('aria-controls');
             });
         });
     });

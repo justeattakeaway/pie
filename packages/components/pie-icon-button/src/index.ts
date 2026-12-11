@@ -1,9 +1,11 @@
-import { html, unsafeCSS } from 'lit';
+import { html, unsafeCSS, type PropertyValues } from 'lit';
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
 import { classMap } from 'lit/directives/class-map.js';
-import { property } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { safeCustomElement, validPropertyValues, DelegatesFocusMixin } from '@justeattakeaway/pie-webc-core';
+import {
+    safeCustomElement, validPropertyValues, DelegatesFocusMixin, syncAriaControls,
+} from '@justeattakeaway/pie-webc-core';
 import styles from './iconButton.scss?inline';
 import {
     type IconButtonProps, sizes, variants, defaultProps,
@@ -20,6 +22,19 @@ const componentSelector = 'pie-icon-button';
  */
 @safeCustomElement('pie-icon-button')
 export class PieIconButton extends DelegatesFocusMixin(PieElement) implements IconButtonProps {
+    @query('button')
+    private _buttonElement!: HTMLButtonElement | null;
+
+    /** Forward programmatic host focus to the internal button, including when the shadow root does not delegate focus. */
+    public focus (options?: FocusOptions): void {
+        const button = this._buttonElement ?? this.shadowRoot?.querySelector<HTMLButtonElement>('button');
+        button?.focus(options);
+    }
+
+    protected updated (changedProperties: PropertyValues<this>): void {
+        syncAriaControls(this._buttonElement, this.aria, changedProperties.has('aria'));
+    }
+
     @property({ type: Object })
     public aria: IconButtonProps['aria'];
 
@@ -82,7 +97,7 @@ export class PieIconButton extends DelegatesFocusMixin(PieElement) implements Ic
                 aria-describedby="${ifDefined(aria?.describedby)}"
                 aria-description="${ifDefined(aria?.description)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
-                aria-controls="${ifDefined(aria?.controls)}"
+                aria-controls="${ifDefined(aria?.controlsElement ? undefined : aria?.controls)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}">
                 ${isLoading ? this.renderSpinner() : html`<slot></slot>`}
             </button>`;

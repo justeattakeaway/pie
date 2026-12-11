@@ -1,34 +1,114 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/popover';
-import { type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
+import '@justeattakeaway/pie-webc/components/button';
+import '@justeattakeaway/pie-webc/components/icon-button';
+import '@justeattakeaway/pie-icons-webc/dist/IconInfoCircle.js';
+import { focusManagementModes, type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
 
 import { createStory } from '../utilities';
 
 type PopoverStoryMeta = Meta<PopoverProps>;
 
-const defaultArgs: PopoverProps = {};
+const defaultArgs: PopoverProps = {
+    id: 'popover-default-panel',
+    trigger: 'popover-default-trigger',
+    isOpen: true,
+    focusManagement: 'auto',
+};
 
 const popoverStoryMeta: PopoverStoryMeta = {
     title: 'Components/Popover',
     component: 'pie-popover',
-    argTypes: {},
+    argTypes: {
+        id: {
+            description: 'The popover ID used to associate the trigger with this surface.',
+        },
+        trigger: {
+            description: 'The ID of the interactive trigger in the same document or shadow root.',
+        },
+        isOpen: {
+            control: 'boolean',
+            description: 'Controls visibility. Update this in response to open and close request events.',
+        },
+        focusManagement: {
+            control: 'radio',
+            options: focusManagementModes,
+            description: 'In auto mode, Escape returns focus to the trigger. In manual mode, the consumer manages focus.',
+        },
+    },
     args: defaultArgs,
     parameters: {
         design: {
             type: 'figma',
-            url: '',
+            url: 'https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=46740-52483',
         },
     },
 };
 
 export default popoverStoryMeta;
 
-// TODO: remove the eslint-disable rule when props are added
-// eslint-disable-next-line no-empty-pattern
-const Template = ({}: PopoverProps) => html`
-    <pie-popover></pie-popover>
+const handleOpen = (event: Event) => {
+    if (event.target !== event.currentTarget) return;
+    (event.currentTarget as HTMLElement & { isOpen: boolean }).isOpen = true;
+};
+
+const handleClose = (event: Event) => {
+    if (event.target !== event.currentTarget) return;
+    (event.currentTarget as HTMLElement & { isOpen: boolean }).isOpen = false;
+};
+
+type PopoverStoryProps = PopoverProps & {
+    respondToRequests: boolean;
+    triggerType: 'button' | 'icon-button';
+};
+
+const defaultStoryArgs: PopoverStoryProps = {
+    ...defaultArgs,
+    respondToRequests: true,
+    triggerType: 'button',
+};
+
+const renderTrigger = (
+    id: string | undefined,
+    isOpen: boolean,
+    triggerType: PopoverStoryProps['triggerType'],
+) => {
+    if (triggerType === 'icon-button') {
+        const aria = { label: 'Open popover', expanded: isOpen };
+
+        return html`
+            <pie-icon-button
+                id="${id}"
+                .aria=${aria}>
+                <icon-info-circle></icon-info-circle>
+            </pie-icon-button>`;
+    }
+
+    const aria = { expanded: isOpen };
+
+    return html`<pie-button id="${id}" type="button" .aria=${aria}>Open popover</pie-button>`;
+};
+
+const Template = ({
+    id, trigger, isOpen, focusManagement, respondToRequests, triggerType,
+}: PopoverStoryProps) => html`
+    <div style="position: relative; min-block-size: 200px;">
+        ${renderTrigger(trigger, isOpen, triggerType)}
+        <pie-popover
+            id="${id}"
+            trigger="${trigger}"
+            focusManagement=${focusManagement}
+            ?isOpen="${isOpen}"
+            @pie-popover-open="${respondToRequests ? handleOpen : nothing}"
+            @pie-popover-close="${respondToRequests ? handleClose : nothing}">
+            <div>
+                <p>Popover content can include any consumer-provided content.</p>
+                <pie-button type="button" size="small-productive">Popover action</pie-button>
+            </div>
+        </pie-popover>
+    </div>
 `;
 
-export const Default = createStory<PopoverProps>(Template, defaultArgs)();
+export const Default = createStory<PopoverStoryProps>(Template, defaultStoryArgs)();

@@ -1,0 +1,177 @@
+import { test, expect, type Page } from '@playwright/test';
+import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+
+const setup = async (page: Page, nested = false, focusManagement: 'auto' | 'manual' = 'auto') => {
+    await new BasePage(page, 'popover--default').load({ respondToRequests: false });
+    await page.evaluate(async ({ nested: isNested, focusManagement: mode }) => {
+        const fixture = document.createElement('div');
+        fixture.id = 'instance-fixture';
+        fixture.innerHTML = isNested
+            ? '<button id="trigger-a">A</button><pie-popover id="panel-a" trigger="trigger-a"><button id="trigger-b">B</button><pie-popover id="panel-b" trigger="trigger-b"><button id="content-b">Content B</button></pie-popover><button id="content-a">Content A</button></pie-popover><button id="outside">Outside</button>'
+            : '<button id="trigger-a">A</button><pie-popover id="panel-a" trigger="trigger-a"><button id="content-a">Content A</button></pie-popover><button id="trigger-b">B</button><pie-popover id="panel-b" trigger="trigger-b"><button id="content-b">Content B</button></pie-popover><button id="outside">Outside</button>';
+        document.body.append(fixture);
+        const popovers = Array.from(fixture.querySelectorAll('pie-popover'));
+        popovers.forEach((popover) => {
+            popover.focusManagement = mode;
+            popover.isOpen = true;
+        });
+        await Promise.all(popovers.map((popover) => popover.updateComplete));
+        window.__eventsArray = [];
+        fixture.addEventListener('pie-popover-close', (event) => {
+            window.__eventsArray.push((event.target as HTMLElement).id);
+        });
+    }, { nested, focusManagement });
+};
+
+test.describe('PiePopover - instance isolation', () => {
+    test('should not close another open popover when interacting with a trigger or content', async ({ page }) => {
+        await setup(page);
+        await page.locator('#trigger-b').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
+        await page.evaluate(() => { window.__eventsArray = []; });
+        await page.locator('#content-b').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
+        await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
+    });
+
+    test('should request closure independently for all popovers on a genuinely outside click', async ({ page }) => {
+        await setup(page);
+        await page.locator('#outside').click();
+        expect((await page.evaluate(() => window.__eventsArray)).sort()).toEqual(['panel-a', 'panel-b']);
+    });
+
+    (['auto', 'manual'] as const).forEach((mode) => {
+        test(`should only request closure of the innermost nested popover on Escape in ${mode} mode`, async ({ page }) => {
+            await setup(page, true, mode);
+            await page.locator('#content-b').focus();
+            await page.keyboard.press('Escape');
+            expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
+            if (mode === 'auto') await expect(page.locator('#trigger-b')).toBeFocused();
+            else await expect(page.locator('#content-b')).toBeFocused();
+            await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
+        });
+    });
+
+    test('should not request outer closure when interacting with a nested trigger or content', async ({ page }) => {
+        await setup(page, true);
+        await page.locator('#trigger-b').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
+        await page.evaluate(() => { window.__eventsArray = []; });
+        await page.locator('#content-b').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
+    });
+
+    test('should identify the originating popover in events received by an ancestor', async ({ page }) => {
+        await setup(page, true);
+        const events = await page.evaluate(() => {
+            const outer = document.querySelector('#panel-a');
+            const seen: Array<{ target: string; currentTarget: string }> = [];
+            outer?.addEventListener('pie-popover-close', (event) => {
+                seen.push({ target: (event.target as HTMLElement).id, currentTarget: (event.currentTarget as HTMLElement).id });
+            });
+            const content = document.querySelector<HTMLElement>('#content-b');
+            content?.focus();
+            content?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+            return seen;
+        });
+        expect(events).toEqual([{ target: 'panel-b', currentTarget: 'panel-a' }]);
+    });
+
+    test('should isolate popovers in separate open shadow roots', async ({ page }) => {
+        await setup(page);
+        await page.evaluate(async () => {
+            const host = document.createElement('div');
+            host.id = 'shadow-instance';
+            const root = host.attachShadow({ mode: 'open' });
+            root.innerHTML = '<button id="shadow-trigger">Shadow trigger</button><pie-popover id="shadow-panel" trigger="shadow-trigger"><button id="shadow-content">Shadow content</button></pie-popover>';
+            document.body.append(host);
+            const popover = root.querySelector('pie-popover');
+            if (!popover) throw new Error('Expected shadow popover');
+            popover.isOpen = true;
+            await popover.updateComplete;
+            window.__eventsArray = [];
+        });
+        await page.locator('#shadow-instance').locator('#shadow-content').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
+        await page.locator('#shadow-instance').locator('#shadow-trigger').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
+        await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
+        await expect(page.locator('#panel-b')).toHaveJSProperty('isOpen', true);
+    });
+
+    test('should keep the owner of a shared trigger until it disconnects', async ({ page }) => {
+        await setup(page);
+        const warning = page.waitForEvent('console', (message) => message.type() === 'warning' && message.text().includes('already associated'));
+        await page.locator('#panel-b').evaluate(async (element) => {
+            const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = 'trigger-a';
+            await popover.updateComplete;
+        });
+        await warning;
+        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-a');
+        await page.locator('#trigger-a').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-a']);
+
+        await page.locator('#panel-a').evaluate((element) => element.remove());
+        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-b');
+        await page.evaluate(() => { window.__eventsArray = []; });
+        await page.locator('#trigger-a').click();
+        expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
+    });
+
+    test('should release a trigger when its waiting popover changes trigger or disconnects', async ({ page }) => {
+        await setup(page);
+        await page.locator('#panel-b').evaluate(async (element) => {
+            const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = 'trigger-a';
+            await popover.updateComplete;
+            popover.trigger = 'trigger-b';
+            await popover.updateComplete;
+        });
+        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-a');
+        await expect(page.locator('#trigger-b')).toHaveAttribute('aria-controls', 'panel-b');
+        await page.locator('#panel-a').evaluate((element) => element.remove());
+        await expect(page.locator('#trigger-b')).toHaveAttribute('aria-controls', 'panel-b');
+        await page.locator('#panel-b').evaluate((element) => element.remove());
+        await expect(page.locator('#trigger-b')).not.toHaveAttribute('aria-controls');
+    });
+
+    test('should transfer ownership when the owner changes trigger', async ({ page }) => {
+        await setup(page);
+        await page.locator('#panel-b').evaluate(async (element) => {
+            const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = 'trigger-a';
+            await popover.updateComplete;
+        });
+        await page.locator('#panel-a').evaluate(async (element) => {
+            const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = 'trigger-b';
+            await popover.updateComplete;
+        });
+        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-b');
+        await expect(page.locator('#trigger-b')).toHaveAttribute('aria-controls', 'panel-a');
+    });
+
+    test('should not transfer ownership to a disconnected waiting popover', async ({ page }) => {
+        await setup(page);
+        await page.locator('#panel-b').evaluate(async (element) => {
+            const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = 'trigger-a';
+            await popover.updateComplete;
+            popover.remove();
+        });
+        await page.locator('#panel-a').evaluate((element) => element.remove());
+        await expect(page.locator('#trigger-a')).not.toHaveAttribute('aria-controls');
+    });
+
+    test('should resolve trigger IDs containing CSS selector characters', async ({ page }) => {
+        await setup(page);
+        await page.locator('#trigger-a').evaluate((element) => { element.id = 'trigger:with.special[characters]'; });
+        await page.locator('#panel-a').evaluate(async (element) => {
+            const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
+            popover.trigger = 'trigger:with.special[characters]';
+            await popover.updateComplete;
+        });
+        await expect(page.locator('[id="trigger:with.special[characters]"]')).toHaveAttribute('aria-controls', 'panel-a');
+    });
+});

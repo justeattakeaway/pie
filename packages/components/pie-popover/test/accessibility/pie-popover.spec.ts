@@ -6,11 +6,29 @@ test.describe('PiePopover - Accessibility tests', () => {
         // Arrange
         const basePage = new BasePage(page, 'popover--default');
 
-        await basePage.load();
+        await basePage.load({ respondToRequests: false });
 
         // Act
         const results = await makeAxeBuilder().analyze();
 
+        expect(results.violations).toEqual([]);
+    });
+
+    test('a11y - should test the open PiePopover and its interactive content', async ({ page, makeAxeBuilder }) => {
+        const basePage = new BasePage(page, 'popover--default');
+
+        await basePage.load({ isOpen: true, respondToRequests: false });
+
+        const results = await makeAxeBuilder().analyze();
+
+        expect(results.violations).toEqual([]);
+    });
+
+    test('a11y - should test the open PiePopover with an icon button trigger', async ({ page, makeAxeBuilder }) => {
+        const basePage = new BasePage(page, 'popover--default');
+        await basePage.load({ isOpen: true, respondToRequests: false, triggerType: 'icon-button' });
+
+        const results = await makeAxeBuilder().analyze();
         expect(results.violations).toEqual([]);
     });
 });
