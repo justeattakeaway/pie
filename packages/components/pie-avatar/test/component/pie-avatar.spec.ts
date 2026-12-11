@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
-import { sizes } from '../../src/defs.ts';
+import { sizes, variants } from '../../src/defs.ts';
 
 declare global {
     interface Window {
@@ -516,6 +516,72 @@ test.describe('PieAvatar - Size', () => {
 
         // Assert
         await expect(avatarComponent).toHaveClass(/c-avatar--small/);
+    });
+});
+
+test.describe('PieAvatar - Variant', () => {
+    variants.forEach((variant) => {
+        test(`should apply the ${variant} variant class when variant is ${variant}`, async ({ page }) => {
+            // Arrange
+            const avatarPage = new BasePage(page, 'avatar--default');
+            await avatarPage.load({ variant });
+
+            // Act
+            const avatarComponent = page.getByTestId('pie-avatar-div');
+
+            // Assert
+            await expect(avatarComponent).toHaveClass(new RegExp(`c-avatar--${variant}`));
+        });
+    });
+
+    test('should apply the default neutral variant class when no variant is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--neutral/);
+    });
+
+    test('should fall back to the default variant when an invalid variant is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ variant: 'invalid' });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--neutral/);
+    });
+});
+
+test.describe('PieAvatar - isSubtle', () => {
+    test('should apply the subtle class when isSubtle is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ isSubtle: true });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--subtle/);
+    });
+
+    test('should not apply the subtle class by default', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).not.toHaveClass(/c-avatar--subtle/);
     });
 });
 

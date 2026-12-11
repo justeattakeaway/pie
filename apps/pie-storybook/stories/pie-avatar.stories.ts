@@ -3,7 +3,7 @@ import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/avatar';
 import {
-    type AvatarProps, defaultProps, tags, sizes,
+    type AvatarProps, defaultProps, tags, sizes, variants,
 } from '@justeattakeaway/pie-webc/components/avatar';
 
 import { ifDefined } from 'lit/directives/if-defined.js';
@@ -64,6 +64,21 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'The relationship of the linked URL. Only applied when `tag` is `a`.',
             control: 'text',
         },
+        variant: {
+            description: 'The colour variant of the avatar.',
+            control: 'select',
+            options: variants,
+            defaultValue: {
+                summary: defaultProps.variant,
+            },
+        },
+        isSubtle: {
+            description: 'When true, applies the subtle colour treatment.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.isSubtle,
+            },
+        },
     },
 
     args: defaultArgs,
@@ -78,10 +93,11 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria, isIcon, size, href, target, rel,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle,
 }: AvatarProps) => html`
     <pie-avatar
         ?isIcon="${isIcon}"
+        ?isSubtle="${isSubtle}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"
@@ -89,6 +105,7 @@ const Template = ({
         href="${ifDefined(href)}"
         target="${ifDefined(target)}"
         rel="${ifDefined(rel)}"
+        variant="${ifDefined(variant)}"
         .aria="${aria}">
     </pie-avatar>
 `;

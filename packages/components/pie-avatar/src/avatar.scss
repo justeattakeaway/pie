@@ -53,8 +53,146 @@
     &:focus-visible {
         @include p.focus;
     }
+}
 
-    @include p.interactive-states('--dt-color-container-inverse', 'inverse', '02');
+.c-avatar--neutral {
+    --int-states-mixin-bg-color: var(--dt-color-container-inverse);
+    color: var(--dt-color-content-interactive-primary);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-container-strong);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-container-inverse', 'inverse', '02');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-container-strong', 'default', '01');
+    }
+}
+
+.c-avatar--brand-01 {
+    --int-states-mixin-bg-color: var(--dt-color-support-brand-01);
+    color: var(--dt-color-content-interactive-dark);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-support-brand-02);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-01', 'default', '01');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-02', 'default', '01');
+    }
+}
+
+.c-avatar--brand-03 {
+    --int-states-mixin-bg-color: var(--dt-color-support-brand-03);
+    color: var(--dt-color-content-interactive-dark);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-support-brand-03-subtle);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-03', 'default', '01');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-03-subtle', 'default', '01');
+    }
+}
+
+.c-avatar--brand-04 {
+    --int-states-mixin-bg-color: var(--dt-color-support-brand-04);
+    color: var(--dt-color-content-interactive-dark);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-support-brand-04-subtle);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-04', 'default', '01');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-04-subtle', 'default', '01');
+    }
+}
+
+.c-avatar--brand-05 {
+    --int-states-mixin-bg-color: var(--dt-color-support-brand-05);
+    color: var(--dt-color-content-interactive-dark);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-support-brand-05-subtle);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-05', 'default', '01');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-05-subtle', 'default', '01');
+    }
+}
+
+.c-avatar--brand-06 {
+    --int-states-mixin-bg-color: var(--dt-color-support-brand-06);
+    color: var(--dt-color-content-interactive-light);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-support-brand-06-subtle);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-06', 'inverse', '02');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-06-subtle', 'default', '01');
+    }
+}
+
+.c-avatar--brand-08 {
+    --int-states-mixin-bg-color: var(--dt-color-support-brand-08);
+    color: var(--dt-color-content-interactive-dark);
+
+    &.c-avatar--subtle {
+        --int-states-mixin-bg-color: var(--dt-color-support-brand-08-subtle);
+        color: var(--dt-color-content-interactive-secondary);
+    }
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-08', 'default', '01');
+    }
+
+    &.c-avatar--subtle.c-avatar--button,
+    &.c-avatar--subtle.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-support-brand-08-subtle', 'default', '01');
+    }
 }
 
 .c-avatar--button:has(> .c-avatar--image),

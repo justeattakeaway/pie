@@ -2,7 +2,9 @@ import { html } from 'lit';
 import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/avatar';
-import { type AvatarProps, tags, sizes } from '@justeattakeaway/pie-webc/components/avatar';
+import {
+    type AvatarProps, tags, sizes, variants,
+} from '@justeattakeaway/pie-webc/components/avatar';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { createStory, createVariantStory, type TemplateFunction } from '../../utilities';
 
@@ -51,16 +53,26 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'The relationship of the linked URL. Only applied when `tag` is `a`.',
             control: 'text',
         },
+        variant: {
+            description: 'The colour variant of the avatar.',
+            control: 'select',
+            options: variants,
+        },
+        isSubtle: {
+            description: 'When true, applies the subtle colour treatment.',
+            control: 'boolean',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria, isIcon, size, href, target, rel,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle,
 }: AvatarProps) => html`
     <pie-avatar
     ?isIcon="${isIcon}"
+    ?isSubtle="${isSubtle}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
@@ -68,6 +80,7 @@ const Template: TemplateFunction<AvatarProps> = ({
     href="${ifDefined(href)}"
     target="${ifDefined(target)}"
     rel="${ifDefined(rel)}"
+    variant="${ifDefined(variant)}"
     .aria="${aria}">
     </pie-avatar>
 `;
@@ -131,4 +144,15 @@ const sizePropOptions = {
 export const SizeVariations = createVariantStory<AvatarProps>(
     ({ size }) => html`<pie-avatar size="${ifDefined(size)}" label="Alice Johnson"></pie-avatar>`,
     sizePropOptions,
+);
+
+const variantPropOptions = {
+    variant: [...variants],
+    isSubtle: [false, true],
+};
+
+export const VariantVariations = createVariantStory<AvatarProps>(
+    ({ variant, isSubtle }) => html`<pie-avatar variant="${ifDefined(variant)}" ?isSubtle="${isSubtle}" label="Alice Johnson"></pie-avatar>`,
+    variantPropOptions,
+    { multiColumn: true },
 );

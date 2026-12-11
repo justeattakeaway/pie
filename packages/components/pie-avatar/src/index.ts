@@ -13,6 +13,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import styles from './avatar.scss?inline';
 import {
     type AvatarProps, defaultProps, tags, sizes, type Initials,
+    variants,
 } from './defs';
 
 // Valid values available to consumers
@@ -54,6 +55,13 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
 
     @property({ type: String, reflect: true })
     public rel: AvatarProps['rel'];
+
+    @property({ type: Boolean })
+    public isSubtle: AvatarProps['isSubtle'] = defaultProps.isSubtle;
+
+    @property({ type: String })
+    @validPropertyValues(componentSelector, variants, defaultProps.variant)
+    public variant = defaultProps.variant;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -204,6 +212,8 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         const classes = {
             'c-avatar': true,
             [`c-avatar--${this.size}`]: true,
+            [`c-avatar--${this.variant}`]: true,
+            'c-avatar--subtle': this.isSubtle === true,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
         };
