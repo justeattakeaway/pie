@@ -53,7 +53,7 @@ Please see [Changelog](./CHANGELOG.md).
 
 ## Repo Tooling
 
-To find out more about the tools we use to help us maintain this repo, such as DangerJS, take a look at the **[CI Tooling](https://webc.pie.design/?path=/docs/contribution-ci-tooling--docs)** page of our Storybook.
+To find out more about the tools we use to help us maintain this repo, such as DangerJS, take a look at the **[Workflow Tooling](https://github.com/justeattakeaway/pie/wiki/Workflow-Tooling)** section of our Wiki.
 
 
 ## Need help?
