@@ -75,6 +75,12 @@ export interface PaginationProps {
      * @default false
      */
     disabled?: boolean;
+
+    /**
+     * Renders controls as links with `{page}` replaced by the page number
+     * (e.g. `"/results?page={page}"`). Events stay cancelable for client-side routers.
+     */
+    hrefTemplate?: string;
 }
 
 export type DefaultProps = ComponentDefaultProps<PaginationProps, 'currentPage' | 'totalPages' | 'disabled'>;
