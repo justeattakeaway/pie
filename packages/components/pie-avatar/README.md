@@ -44,6 +44,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `isIcon` | — | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
 | `variant` | "neutral", "brand-01", "brand-03", "brand-04", "brand-05", "brand-06", "brand-08" | The colour variant of the avatar. | `neutral` |
 | `isSubtle` | — | When `true`, applies the subtle colour treatment. | `false` |
+| `hasOutline` | — | When `true`, applies a border around the image variant of the avatar. | `false` |
 
 ### Slots
 | Slot     | Description                                                                                                                                                                                                                                                                         |
@@ -53,7 +54,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 ### CSS Variables
 | Variable | Description                                                                                                                                                                                                                 | Default |
 |----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| | | |
+| `--avatar-object-fit` | Controls how the avatar image fits its container (sets the CSS `object-fit` of the underlying image). | `cover` |
 
 ### Events
 | Event | Type                                                                                                                                                                                                                 | Description |

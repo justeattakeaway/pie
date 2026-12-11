@@ -79,6 +79,10 @@ const avatarStoryMeta: AvatarStoryMeta = {
                 summary: defaultProps.isSubtle,
             },
         },
+        hasOutline: {
+            description: ' When set to true, applies border on the image variant of the pie-avatar.',
+            control: 'boolean',
+        },
     },
 
     args: defaultArgs,
@@ -93,7 +97,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
         ?isIcon="${isIcon}"
@@ -104,6 +108,7 @@ const Template = ({
         size="${ifDefined(size)}"
         href="${ifDefined(href)}"
         target="${ifDefined(target)}"
+        ?hasOutline="${hasOutline}"
         rel="${ifDefined(rel)}"
         variant="${ifDefined(variant)}"
         .aria="${aria}">
