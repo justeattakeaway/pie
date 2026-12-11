@@ -2,6 +2,7 @@ import { type ComponentDefaultProps } from '@justeattakeaway/pie-webc-core';
 
 export const tags = ['a', 'button', 'div'] as const;
 export const sizes = ['xxsmall', 'xsmall', 'small', 'medium', 'large'] as const;
+export const variants = ['neutral', 'brand-01', 'brand-03', 'brand-04', 'brand-05', 'brand-06', 'brand-08'] as const;
 
 type AriaProps = {
     /**
@@ -54,6 +55,16 @@ export interface AvatarProps {
      * What the relationship of the linked URL is
      */
     rel?: string;
+
+    /**
+    * The colour variant of the component.
+    */
+    variant?: typeof variants[number];
+
+    /**
+    * When true, renders the avatar with the subtle colour treatment.
+    */
+    isSubtle?: boolean;
 }
 
 export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria' | 'href' | 'rel' | 'target'>>;
@@ -61,6 +72,8 @@ export const defaultProps: DefaultProps = {
     tag: 'div',
     isIcon: false,
     size: 'small',
+    variant: 'neutral',
+    isSubtle: false,
 };
 
 export type Initials = {
