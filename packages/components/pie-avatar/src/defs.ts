@@ -65,6 +65,11 @@ export interface AvatarProps {
     * When true, renders the avatar with the subtle colour treatment.
     */
     isSubtle?: boolean;
+
+    /**
+     * When set to true, applies border on the image variant of the pie-avatar.
+     */
+    hasOutline?: boolean
 }
 
 export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria' | 'href' | 'rel' | 'target'>>;
@@ -74,6 +79,7 @@ export const defaultProps: DefaultProps = {
     size: 'small',
     variant: 'neutral',
     isSubtle: false,
+    hasOutline: false,
 };
 
 export type Initials = {

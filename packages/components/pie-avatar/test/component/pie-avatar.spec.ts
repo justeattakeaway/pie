@@ -585,3 +585,30 @@ test.describe('PieAvatar - isSubtle', () => {
     });
 });
 
+test.describe('PieAvatar - hasOutline', () => {
+    test('should render the outline on the image when hasOutline is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-outline');
+        await avatarPage.load();
+
+        // Act
+        const avatarImage = page.getByTestId('pie-avatar-image');
+
+        // Assert
+        await expect(avatarImage).toBeVisible();
+        await expect(avatarImage).toHaveClass(/c-avatar--outline/);
+    });
+
+    test('should not render the outline when hasOutline is false', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-static-image');
+        await avatarPage.load();
+
+        // Act
+        const avatarImage = page.getByTestId('pie-avatar-image');
+
+        // Assert
+        await expect(avatarImage).toBeVisible();
+        await expect(avatarImage).not.toHaveClass(/c-avatar--outline/);
+    });
+});
