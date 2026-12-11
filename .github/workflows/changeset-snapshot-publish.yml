@@ -144,8 +144,6 @@ jobs:
           done
 
       - name: Version the snapshot
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: yarn changeset:snapshot
 
       - name: Find the snapshot packages
