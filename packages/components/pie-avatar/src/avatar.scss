@@ -42,11 +42,11 @@
     width: 100%;
     height: 100%;
     object-fit: var(--avatar-object-fit);
+}
 
-    &.c-avatar--outline {
-        border: 1px solid var(--dt-color-border-default);
-        border-radius: var(--dt-radius-rounded-e);
-    }
+
+.c-avatar:has(> .c-avatar--image.c-avatar--outline) {
+    border: 1px solid var(--dt-color-border-default);
 }
 
 .c-avatar--button,
