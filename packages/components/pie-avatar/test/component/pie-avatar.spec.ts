@@ -200,6 +200,30 @@ test.describe('PieAvatar - isIcon', () => {
     });
 });
 
+test.describe('PieAvatar - isUnauthenticated', () => {
+    test('should render the user icon when isUnauthenticated is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ label: 'Alice Johnson', isUnauthenticated: true });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
+        await expect(page.getByTestId('pie-avatar-div')).toHaveClass(/c-avatar--unauthenticated/);
+    });
+
+    test('should not render the user icon when isUnauthenticated is false', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ label: 'Alice Johnson' });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toHaveCount(0);
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-div')).not.toHaveClass(/c-avatar--unauthenticated/);
+    });
+});
+
 test.describe('PieAvatar - Label with no letters or numbers', () => {
     test('should render user icon when label contains no letters or numbers', async ({ page }) => {
         // Arrange

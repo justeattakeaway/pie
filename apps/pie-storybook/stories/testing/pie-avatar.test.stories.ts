@@ -62,6 +62,10 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'When true, applies the subtle colour treatment.',
             control: 'boolean',
         },
+        isUnauthenticated: {
+            description: 'When true, renders the user icon using the unauthenticated treatment.',
+            control: 'boolean',
+        },
         hasOutline: {
             description: ' When set to true, applies border on the image variant of the pie-avatar.',
             control: 'boolean',
@@ -72,11 +76,12 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
     ?isIcon="${isIcon}"
     ?isSubtle="${isSubtle}"
+    ?isUnauthenticated="${isUnauthenticated}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
@@ -147,6 +152,11 @@ export const WithIcon = createStory<OptionalAvatarProps>(Template, {
     label: 'Alice Johnson',
     src: './static/images/pie-avatar--static-image.jpg',
     isIcon: true,
+})();
+
+export const WithUnauthenticatedIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    isUnauthenticated: true,
 })();
 
 const sizePropOptions = {

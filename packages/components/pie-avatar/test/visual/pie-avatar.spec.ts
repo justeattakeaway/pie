@@ -90,6 +90,17 @@ test.describe('PieAvatar - Visual tests`', () => {
         await percySnapshot(page, 'PieAvatar - isIcon Test');
     });
 
+    test('should display the PieAvatar user icon when isUnauthenticated is true', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-unauthenticated-icon');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarIcon = page.getByTestId(avatar.selectors.icon.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarIcon).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - isUnauthenticated Test');
+    });
+
     test('should render all size variations', async ({ page }) => {
         // Arrange
         const avatarPage = new BasePage(page, 'avatar--size-variations');
