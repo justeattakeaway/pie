@@ -171,7 +171,11 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
     */
     private renderImage (imgSrc: string): TemplateResult {
-        return html`<img class="c-avatar--image ${this.hasOutline ? 'c-avatar--outline' : ''}" src="${imgSrc}" data-test-id="pie-avatar-image" alt="" @error=${this._handleImageError}/>`;
+        const imageClasses = {
+            'c-avatar--image': true,
+            'c-avatar--outline': this.hasOutline === true,
+        };
+        return html`<img class="${classMap(imageClasses)}" src="${imgSrc}" data-test-id="pie-avatar-image" alt="" @error=${this._handleImageError}/>`;
     }
 
     /**
