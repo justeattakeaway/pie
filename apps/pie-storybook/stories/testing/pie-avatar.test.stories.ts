@@ -62,13 +62,17 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'When true, applies the subtle colour treatment.',
             control: 'boolean',
         },
+        hasOutline: {
+            description: ' When set to true, applies border on the image variant of the pie-avatar.',
+            control: 'boolean',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
     ?isIcon="${isIcon}"
@@ -81,7 +85,8 @@ const Template: TemplateFunction<AvatarProps> = ({
     target="${ifDefined(target)}"
     rel="${ifDefined(rel)}"
     variant="${ifDefined(variant)}"
-    .aria="${aria}">
+    .aria="${aria}"
+    ?hasOutline="${hasOutline}">
     </pie-avatar>
 `;
 
@@ -122,6 +127,13 @@ export const WithAnchorAsImage = createStory<OptionalAvatarProps>(Template, {
     tag: 'a',
     src: './static/images/pie-avatar--static-image.jpg',
     href: 'https://pie.design',
+})();
+
+export const WithAnchorAsImageAndOutline = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    src: './static/images/pie-avatar--static-image.jpg',
+    href: 'https://pie.design',
+    hasOutline: true,
 })();
 
 export const WithAnchorAsIcon = createStory<OptionalAvatarProps>(Template, {

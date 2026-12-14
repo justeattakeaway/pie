@@ -68,6 +68,17 @@ test.describe('PieAvatar - Visual tests`', () => {
         await percySnapshot(page, 'PieAvatar - Link With Image Test');
     });
 
+    test('should display the PieAvatar outline when hasOutline is true', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-outline');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarImg = page.getByTestId(avatar.selectors.image.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarImg).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - hasOutline Test');
+    });
+
     test('should display the PieAvatar user icon when isIcon is true', async ({ page }) => {
         const avatarPage = new BasePage(page, 'avatar--with-icon');
         const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
