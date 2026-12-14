@@ -67,6 +67,11 @@ export interface AvatarProps {
     isSubtle?: boolean;
 
     /**
+    * When true, renders the avatar with the user icon using the unauthenticated treatment.
+    */
+    isUnauthenticated?: boolean;
+
+    /**
      * When set to true, applies border on the image variant of the pie-avatar.
      */
     hasOutline?: boolean
@@ -79,6 +84,7 @@ export const defaultProps: DefaultProps = {
     size: 'small',
     variant: 'neutral',
     isSubtle: false,
+    isUnauthenticated: false,
     hasOutline: false,
 };
 

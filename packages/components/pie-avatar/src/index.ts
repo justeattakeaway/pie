@@ -62,6 +62,9 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     @property({ type: Boolean })
     public isSubtle: AvatarProps['isSubtle'] = defaultProps.isSubtle;
 
+    @property({ type: Boolean })
+    public isUnauthenticated: AvatarProps['isUnauthenticated'] = defaultProps.isUnauthenticated;
+
     @property({ type: String })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
@@ -185,7 +188,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private get avatarContent (): TemplateResult {
-        if (this.isIcon) {
+        if (this.isIcon || this.isUnauthenticated) {
             return this.renderIcon();
         }
 
@@ -221,6 +224,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
             [`c-avatar--${this.size}`]: true,
             [`c-avatar--${this.variant}`]: true,
             'c-avatar--subtle': this.isSubtle === true,
+            'c-avatar--unauthenticated': this.isUnauthenticated === true,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
         };

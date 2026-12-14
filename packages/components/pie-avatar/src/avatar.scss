@@ -203,6 +203,16 @@
     }
 }
 
+.c-avatar--unauthenticated {
+    --int-states-mixin-bg-color: var(--dt-color-transparent);
+    color: var(--dt-color-content-default-solid);
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-transparent', 'transparent');
+    }
+}
+
 .c-avatar--button:has(> .c-avatar--image),
 .c-avatar--anchor:has(> .c-avatar--image) {
     --int-states-mixin-bg-color: var(--dt-color-transparent);
