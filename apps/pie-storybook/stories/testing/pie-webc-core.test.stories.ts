@@ -32,6 +32,17 @@ export const DispatchCustomEvent = () => {
 DispatchCustomEvent.storyName = 'Dispatch Custom Event Mock';
 
 /**
+ * Story for testing the cancelable option of dispatchCustomEvent
+ */
+export const DispatchCancelableCustomEvent = () => html`
+    <dispatch-custom-event-mock
+        cancelable
+    ></dispatch-custom-event-mock>
+`;
+
+DispatchCancelableCustomEvent.storyName = 'Dispatch Cancelable Custom Event Mock';
+
+/**
  * Story for testing the dispatchCustomEvent functionality
  */
 export const InvalidEventNameEvent = () => html`

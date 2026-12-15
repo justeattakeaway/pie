@@ -7,8 +7,8 @@ import '@justeattakeaway/pie-webc/components/button';
 import {
     type SkeletonProps,
     defaultProps,
+    shapes,
     variants,
-    backgroundColors,
     borderRadii,
     aspectRatios,
     buttonSizes,
@@ -35,20 +35,20 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
     title: 'Components/Skeleton',
     component: 'pie-skeleton',
     argTypes: {
-        variant: {
+        shape: {
             description: 'Set the shape the skeleton draws: a box, circle, pill, block of text lines or a row of stars.',
+            control: 'select',
+            options: shapes,
+            defaultValue: {
+                summary: defaultProps.shape,
+            },
+        },
+        variant: {
+            description: 'Set the skeleton colour. `strong` is darker (for nested levels) and `subtle` is lighter (for nested levels or darker surfaces).',
             control: 'select',
             options: variants,
             defaultValue: {
                 summary: defaultProps.variant,
-            },
-        },
-        backgroundColor: {
-            description: 'Set the background colour. `strong` is darker (for nested levels) and `subtle` is lighter (for nested levels or darker surfaces).',
-            control: 'select',
-            options: backgroundColors,
-            defaultValue: {
-                summary: defaultProps.backgroundColor,
             },
         },
         width: {
@@ -56,25 +56,25 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
             control: 'text',
         },
         height: {
-            description: 'Set the height. The accepted formats depend on the variant (absolute, percentage, spacing identifier, typography identifier or `button-*`).',
+            description: 'Set the height. The accepted formats depend on the shape (absolute, percentage, spacing identifier, typography identifier or `button-*`).',
             control: 'text',
         },
         lines: {
-            description: 'Set the number of text lines to draw. Applies to the text variant only. Clamped between 1 and 10.',
+            description: 'Set the number of text lines to draw. Applies to the text shape only. Clamped between 1 and 10.',
             control: { type: 'number', min: 1, max: 10 },
             defaultValue: {
                 summary: defaultProps.lines,
             },
         },
         stars: {
-            description: 'Set the number of stars to draw. Applies to the star variant only. Clamped between 1 and 10.',
+            description: 'Set the number of stars to draw. Applies to the star shape only. Clamped between 1 and 10.',
             control: { type: 'number', min: 1, max: 10 },
             defaultValue: {
                 summary: defaultProps.stars,
             },
         },
         borderRadius: {
-            description: 'Set the corner radius of the box variant as a radius token identifier (e.g. `radius-rounded-b`). Ignored by the other variants.',
+            description: 'Set the corner radius of the box shape as a radius token identifier (e.g. `radius-rounded-b`). Ignored by the other shapes.',
             control: 'select',
             options: borderRadii,
             defaultValue: {
@@ -82,7 +82,7 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
             },
         },
         aspectRatio: {
-            description: 'Set the aspect ratio of the box variant. Ignored when both width and height are set.',
+            description: 'Set the aspect ratio of the box shape. Ignored when both width and height are set.',
             control: 'select',
             options: aspectRatios,
             defaultValue: {
@@ -109,8 +109,8 @@ const skeletonStoryMeta: SkeletonStoryMeta = {
 export default skeletonStoryMeta;
 
 const Template: TemplateFunction<SkeletonStoryArgs> = ({
+    shape,
     variant,
-    backgroundColor,
     width,
     height,
     lines,
@@ -122,8 +122,8 @@ const Template: TemplateFunction<SkeletonStoryArgs> = ({
     <div style="width: 300px;">
         <pie-skeleton
             style="${ifDefined(width ? `width: ${width};` : undefined)}"
+            shape="${ifDefined(shape)}"
             variant="${ifDefined(variant)}"
-            backgroundColor="${ifDefined(backgroundColor)}"
             height="${ifDefined(height)}"
             lines="${ifDefined(lines)}"
             stars="${ifDefined(stars)}"
@@ -135,37 +135,37 @@ const Template: TemplateFunction<SkeletonStoryArgs> = ({
 
 const createSkeletonStory = createStory<SkeletonStoryArgs>(Template, defaultArgs);
 
-// Builds the per-story argTypes for a story that fixes a single variant:
-// - the variant control is disabled and its displayed default is set to that variant
+// Builds the per-story argTypes for a story that fixes a single shape:
+// - the shape control is disabled and its displayed default is set to that shape
 //   (a disabled control shows the argType default rather than the arg value)
-// - the controls for props the variant doesn't support are disabled
-const fixedVariantArgTypes = (variant: typeof variants[number]) => {
+// - the controls for props the shape doesn't support are disabled
+const fixedShapeArgTypes = (shape: typeof shapes[number]) => {
     const argTypes: Record<string, unknown> = {
-        variant: {
-            description: `This story shows the ${variant} variant. To try another variant, view the other stories.`,
+        shape: {
+            description: `This story shows the ${shape} shape. To try another shape, view the other stories.`,
             control: { disable: true },
-            defaultValue: { summary: variant },
+            defaultValue: { summary: shape },
         },
     };
 
-    if (variant !== 'box') {
+    if (shape !== 'box') {
         argTypes.aspectRatio = { control: { disable: true } };
         argTypes.borderRadius = { control: { disable: true } };
     }
 
-    if (variant !== 'pill') {
+    if (shape !== 'pill') {
         argTypes.isResponsive = { control: { disable: true } };
     }
 
-    if (variant !== 'text') {
+    if (shape !== 'text') {
         argTypes.lines = { control: { disable: true } };
     }
 
-    if (variant !== 'star') {
+    if (shape !== 'star') {
         argTypes.stars = { control: { disable: true } };
     }
 
-    if (variant === 'circle' || variant === 'star') {
+    if (shape === 'circle' || shape === 'star') {
         argTypes.width = { control: { disable: true } };
     }
 
@@ -173,22 +173,22 @@ const fixedVariantArgTypes = (variant: typeof variants[number]) => {
 };
 
 export const Box = createSkeletonStory({}, {
-    argTypes: fixedVariantArgTypes('box'),
+    argTypes: fixedShapeArgTypes('box'),
 });
 
 export const Circle = createSkeletonStory({
-    variant: 'circle',
+    shape: 'circle',
     height: 'spacing-i',
 }, {
-    argTypes: fixedVariantArgTypes('circle'),
+    argTypes: fixedShapeArgTypes('circle'),
 });
 
 export const Pill = createSkeletonStory({
-    variant: 'pill',
+    shape: 'pill',
     height: 'button-medium',
 }, {
     argTypes: {
-        ...fixedVariantArgTypes('pill'),
+        ...fixedShapeArgTypes('pill'),
         height: {
             description: 'Set the height as a pie-button size (a spacing identifier or an absolute value are also accepted).',
             control: 'select',
@@ -198,12 +198,12 @@ export const Pill = createSkeletonStory({
 });
 
 export const Text = createSkeletonStory({
-    variant: 'text',
+    shape: 'text',
     height: 'font-body-l',
     lines: 3,
 }, {
     argTypes: {
-        ...fixedVariantArgTypes('text'),
+        ...fixedShapeArgTypes('text'),
         height: {
             description: 'Set the height as a typography identifier (the token name without the --dt- prefix and -size suffix).',
             control: 'select',
@@ -213,30 +213,30 @@ export const Text = createSkeletonStory({
 });
 
 export const Star = createSkeletonStory({
-    variant: 'star',
+    shape: 'star',
     stars: 5,
 }, {
-    argTypes: fixedVariantArgTypes('star'),
+    argTypes: fixedShapeArgTypes('star'),
 });
 
 // A single list row: an avatar, two lines of text, a rating and a trailing value that lines up
 // with the first line of text, like a list of items and their values.
 const listRow = () => html`
     <div style="display: flex; align-items: flex-start; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--dt-color-divider-default);">
-        <pie-skeleton variant="circle" height="40px"></pie-skeleton>
+        <pie-skeleton shape="circle" height="40px"></pie-skeleton>
         <div style="flex: 1; display: grid; gap: 8px;">
-            <pie-skeleton variant="text" height="font-body-l" lines="2"></pie-skeleton>
+            <pie-skeleton shape="text" height="font-body-l" lines="2"></pie-skeleton>
             <div style="display: flex;">
-              <pie-skeleton variant="star" stars="5"></pie-skeleton>
+              <pie-skeleton shape="star" stars="5"></pie-skeleton>
             </div>
         </div>
-        <pie-skeleton variant="text" height="font-body-l" lines="1" style="width: 64px;"></pie-skeleton>
+        <pie-skeleton shape="text" height="font-body-l" lines="1" style="width: 64px;"></pie-skeleton>
     </div>`;
 
-// A composed list of skeleton rows, showing how the variants combine to stand in for a real list.
+// A composed list of skeleton rows, showing how the shapes combine to stand in for a real list.
 const ListTemplate: TemplateFunction<SkeletonStoryArgs> = () => html`
     <div style="width: 360px; padding: 16px; background-color: var(--dt-color-container-default); border-radius: 12px;">
-        <pie-skeleton variant="box" height="56px" style="width: 100%;"></pie-skeleton>
+        <pie-skeleton shape="box" height="56px" style="width: 100%;"></pie-skeleton>
         <div style="margin-block-start: 8px;">
             ${Array.from({ length: 24 }, () => listRow())}
         </div>

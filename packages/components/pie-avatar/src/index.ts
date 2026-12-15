@@ -13,6 +13,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import styles from './avatar.scss?inline';
 import {
     type AvatarProps, defaultProps, tags, sizes, type Initials,
+    variants,
 } from './defs';
 
 // Valid values available to consumers
@@ -45,6 +46,25 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
 
     @property({ type: Boolean })
     public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
+
+    @property({ type: Boolean })
+    public hasOutline: AvatarProps['hasOutline'] = defaultProps.hasOutline;
+
+    @property({ type: String, reflect: true })
+    public href: AvatarProps['href'];
+
+    @property({ type: String, reflect: true })
+    public target: AvatarProps['target'];
+
+    @property({ type: String, reflect: true })
+    public rel: AvatarProps['rel'];
+
+    @property({ type: Boolean })
+    public isSubtle: AvatarProps['isSubtle'] = defaultProps.isSubtle;
+
+    @property({ type: String })
+    @validPropertyValues(componentSelector, variants, defaultProps.variant)
+    public variant = defaultProps.variant;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -151,7 +171,11 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
     */
     private renderImage (imgSrc: string): TemplateResult {
-        return html`<img class="c-avatar--image" src="${imgSrc}" data-test-id="pie-avatar-image" alt="" @error=${this._handleImageError}/>`;
+        const imageClasses = {
+            'c-avatar--image': true,
+            'c-avatar--outline': this.hasOutline === true,
+        };
+        return html`<img class="${classMap(imageClasses)}" src="${imgSrc}" data-test-id="pie-avatar-image" alt="" @error=${this._handleImageError}/>`;
     }
 
     /**
@@ -189,10 +213,14 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private renderAvatarWrapper (content: TemplateResult): TemplateResult {
-        const { tag, aria } = this;
+        const {
+            tag, aria, href, target, rel,
+        } = this;
         const classes = {
             'c-avatar': true,
             [`c-avatar--${this.size}`]: true,
+            [`c-avatar--${this.variant}`]: true,
+            'c-avatar--subtle': this.isSubtle === true,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
         };
@@ -202,7 +230,13 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         }
 
         if (tag === 'a') {
-            return html`<a data-test-id="pie-avatar-anchor" class="${classMap(classes)}">${content}</a>`;
+            return html`<a
+                data-test-id="pie-avatar-anchor"
+                class="${classMap(classes)}"
+                href=${ifDefined(href)}
+                target=${ifDefined(target)}
+                rel=${ifDefined(rel)}
+                aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 
         return html`<div class="${classMap(classes)}" data-test-id="pie-avatar-div" ?aria-hidden="${this.src}">${content}</div>`;

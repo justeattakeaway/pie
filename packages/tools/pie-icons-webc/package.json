@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-icons-webc",
-  "version": "1.32.1",
+  "version": "1.32.2",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -49,11 +49,11 @@
     "extends @justeattakeaway/browserslist-config-pie"
   ],
   "dependencies": {
-    "@justeattakeaway/pie-webc-core": "22.1.1"
+    "@justeattakeaway/pie-webc-core": "22.1.2"
   },
   "devDependencies": {
-    "@justeattakeaway/pie-components-config": "0.21.7",
-    "@justeattakeaway/pie-icons": "5.35.0",
+    "@justeattakeaway/pie-components-config": "0.21.8",
+    "@justeattakeaway/pie-icons": "5.35.1",
     "@justeattakeaway/pie-icons-configs": "5.21.0",
     "@rollup/plugin-typescript": "12.3.0",
     "just-kebab-case": "4.2.0",

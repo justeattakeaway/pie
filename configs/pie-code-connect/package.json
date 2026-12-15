@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-code-connect",
-  "version": "1.0.1",
+  "version": "1.1.1",
   "description": "Figma Code Connect templates and configuration files for PIE web components",
   "repository": {
     "type": "git",
@@ -35,6 +35,6 @@
   "license": "Apache-2.0",
   "type": "commonjs",
   "devDependencies": {
-    "@figma/code-connect": "2.1.1"
+    "@figma/code-connect": "2.2.0"
   }
 }

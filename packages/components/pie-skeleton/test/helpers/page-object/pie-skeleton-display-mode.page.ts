@@ -7,24 +7,24 @@ export class PieSkeletonDisplayModePage extends BasePage {
     }
 
     /**
-     * Returns the container using the display mode for the given variant.
+     * Returns the container using the display mode for the given shape.
      */
-    containerFor (variant: string): Locator {
-        return this.page.locator(`[data-mode-container="${variant}"]`);
+    containerFor (shape: string): Locator {
+        return this.page.locator(`[data-mode-container="${shape}"]`);
     }
 
     /**
-     * Returns a skeleton host for the given variant. `kind` is `fixed` or `percent` for the box,
-     * text and pill variants; omit it for the circle and star shapes.
+     * Returns a skeleton host for the given shape. `kind` is `fixed` or `percent` for the box,
+     * text and pill shapes; omit it for the circle and star shapes.
      */
-    hostFor (variant: string, kind?: string): Locator {
-        return this.page.locator(`[data-mode-shape="${kind ? `${variant}-${kind}` : variant}"]`);
+    hostFor (shape: string, kind?: string): Locator {
+        return this.page.locator(`[data-mode-shape="${kind ? `${shape}-${kind}` : shape}"]`);
     }
 
     /**
-     * Returns a skeleton's inner shape element for the given variant.
+     * Returns a skeleton's inner shape element for the given shape.
      */
-    innerFor (variant: string, kind?: string): Locator {
-        return this.hostFor(variant, kind).locator('[data-test-id="pie-skeleton"]');
+    innerFor (shape: string, kind?: string): Locator {
+        return this.hostFor(shape, kind).locator('[data-test-id="pie-skeleton"]');
     }
 }

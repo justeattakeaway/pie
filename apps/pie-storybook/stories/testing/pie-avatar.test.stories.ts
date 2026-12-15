@@ -2,7 +2,9 @@ import { html } from 'lit';
 import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/avatar';
-import { type AvatarProps, tags, sizes } from '@justeattakeaway/pie-webc/components/avatar';
+import {
+    type AvatarProps, tags, sizes, variants,
+} from '@justeattakeaway/pie-webc/components/avatar';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { createStory, createVariantStory, type TemplateFunction } from '../../utilities';
 
@@ -39,21 +41,52 @@ const avatarStoryMeta: AvatarStoryMeta = {
             description: 'Sets the default icon when true, even if `label` and `src` are provided.',
             control: 'boolean',
         },
+        href: {
+            description: 'The URL the avatar links to. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        target: {
+            description: 'Where to display the linked URL. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        rel: {
+            description: 'The relationship of the linked URL. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        variant: {
+            description: 'The colour variant of the avatar.',
+            control: 'select',
+            options: variants,
+        },
+        isSubtle: {
+            description: 'When true, applies the subtle colour treatment.',
+            control: 'boolean',
+        },
+        hasOutline: {
+            description: ' When set to true, applies border on the image variant of the pie-avatar.',
+            control: 'boolean',
+        },
     },
 };
 
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria, isIcon, size,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
     ?isIcon="${isIcon}"
+    ?isSubtle="${isSubtle}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
     size="${ifDefined(size)}"
-    .aria="${aria}">
+    href="${ifDefined(href)}"
+    target="${ifDefined(target)}"
+    rel="${ifDefined(rel)}"
+    variant="${ifDefined(variant)}"
+    .aria="${aria}"
+    ?hasOutline="${hasOutline}">
     </pie-avatar>
 `;
 
@@ -84,6 +117,31 @@ export const WithButtonAsIcon = createStory<OptionalAvatarProps>(Template, {
     aria: { label: 'Accessible button' },
 })();
 
+export const WithAnchorAsLabel = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    label: 'Alice Johnson',
+    href: 'https://pie.design',
+})();
+
+export const WithAnchorAsImage = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    src: './static/images/pie-avatar--static-image.jpg',
+    href: 'https://pie.design',
+})();
+
+export const WithAnchorAsImageAndOutline = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    src: './static/images/pie-avatar--static-image.jpg',
+    href: 'https://pie.design',
+    hasOutline: true,
+})();
+
+export const WithAnchorAsIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    aria: { label: 'Test label' },
+    href: 'https://pie.design',
+})();
+
 export const WithIcon = createStory<OptionalAvatarProps>(Template, {
     tag: 'div',
     label: 'Alice Johnson',
@@ -98,4 +156,15 @@ const sizePropOptions = {
 export const SizeVariations = createVariantStory<AvatarProps>(
     ({ size }) => html`<pie-avatar size="${ifDefined(size)}" label="Alice Johnson"></pie-avatar>`,
     sizePropOptions,
+);
+
+const variantPropOptions = {
+    variant: [...variants],
+    isSubtle: [false, true],
+};
+
+export const VariantVariations = createVariantStory<AvatarProps>(
+    ({ variant, isSubtle }) => html`<pie-avatar variant="${ifDefined(variant)}" ?isSubtle="${isSubtle}" label="Alice Johnson"></pie-avatar>`,
+    variantPropOptions,
+    { multiColumn: true },
 );

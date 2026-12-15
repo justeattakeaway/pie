@@ -1,5 +1,14 @@
 # @justeattakeaway/pie-monorepo-utils
 
+## 0.9.15
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/eslint-plugin-snacks-pie-migration@0.16.1
+
 ## 0.9.14
 
 ### Patch Changes

@@ -57,6 +57,28 @@ test.describe('PieAvatar - Visual tests`', () => {
         await percySnapshot(page, 'PieAvatar - Button With Image Test');
     });
 
+    test('should display the PieAvatar as a link when tag is a', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarAnchor = page.getByTestId(avatar.selectors.anchor.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarAnchor).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - Link With Image Test');
+    });
+
+    test('should display the PieAvatar outline when hasOutline is true', async ({ page }) => {
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-outline');
+        const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
+        const avatarImg = page.getByTestId(avatar.selectors.image.dataTestId);
+        await avatarPage.load();
+
+        await expect.soft(avatarComponent).toBeVisible();
+        await expect.soft(avatarImg).toBeVisible();
+        await percySnapshot(page, 'PieAvatar - hasOutline Test');
+    });
+
     test('should display the PieAvatar user icon when isIcon is true', async ({ page }) => {
         const avatarPage = new BasePage(page, 'avatar--with-icon');
         const avatarComponent = page.locator(avatar.selectors.container.dataTestId);
@@ -75,6 +97,15 @@ test.describe('PieAvatar - Visual tests`', () => {
 
         // Assert
         await percySnapshot(page, 'PieAvatar - Size variations', percyWidths);
+    });
+
+    test('should render all variant and subtle variations', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--variant-variations');
+        await avatarPage.load();
+
+        // Assert
+        await percySnapshot(page, 'PieAvatar - Variant variations', percyWidths);
     });
 });
 

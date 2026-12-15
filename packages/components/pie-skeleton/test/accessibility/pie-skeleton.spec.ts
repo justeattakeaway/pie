@@ -1,17 +1,17 @@
 import { test, expect } from '@justeattakeaway/pie-webc-testing/src/playwright/playwright-fixtures.ts';
 import { PieSkeletonDefaultPage } from '../helpers/page-object/pie-skeleton-default.page.ts';
 import { PieSkeletonAccessibleLoadingRegionPage } from '../helpers/page-object/pie-skeleton-accessible-loading-region.page.ts';
-import { backgroundColors, variants } from '../../src/defs.ts';
+import { shapes, variants } from '../../src/defs.ts';
 
 test.describe('PieSkeleton - Accessibility tests', () => {
-    variants.forEach((variant) => {
-        backgroundColors.forEach((backgroundColor) => {
-            test(`a11y - should pass for the ${variant} variant with a ${backgroundColor} background`, async ({ page, makeAxeBuilder }) => {
+    shapes.forEach((shape) => {
+        variants.forEach((variant) => {
+            test(`a11y - should pass for the ${shape} shape with a ${variant} background`, async ({ page, makeAxeBuilder }) => {
                 // Arrange
                 const skeletonPage = new PieSkeletonDefaultPage(page);
 
                 await skeletonPage.load({
-                    variant, backgroundColor, width: '200px', height: '48px',
+                    shape, variant, width: '200px', height: '48px',
                 });
 
                 // Act

@@ -1,5 +1,22 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.1.5
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-assistive-text@1.0.22
+  - @justeattakeaway/pie-checkbox@1.4.16
+  - @justeattakeaway/pie-checkbox-group@1.2.18
+  - @justeattakeaway/pie-chip@1.0.23
+  - @justeattakeaway/pie-form-label@1.0.4
+  - @justeattakeaway/pie-list@1.1.2
+  - @justeattakeaway/pie-spinner@1.5.14
+  - @justeattakeaway/pie-webc-core@22.1.2
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
 ## 0.1.4
 
 ### Patch Changes

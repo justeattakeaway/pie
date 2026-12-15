@@ -4,6 +4,8 @@ import changesetFormat from './changeset-format.js';
 import prCheckboxes from './pr-checkboxes.js';
 import readmeStructure from './readme-structure.js';
 import copilotInstructionsDrift from './copilot-instructions-drift.js';
+import newPackageNpmSetup from './new-package-npm-setup.js';
+import firstReleaseNpmSetup from './first-release-npm-setup.js';
 
 export const checks = [
     prTitle,
@@ -12,4 +14,6 @@ export const checks = [
     prCheckboxes,
     readmeStructure,
     copilotInstructionsDrift,
+    newPackageNpmSetup,
+    firstReleaseNpmSetup,
 ];

@@ -1,5 +1,20 @@
 # @justeattakeaway/pie-skeleton
 
+## 0.5.1
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-webc-core@22.1.2
+
+## 0.5.0
+
+### Minor Changes
+
+- [Changed] - Renamed the `variant` prop to `shape` and the `backgroundColor` prop to `variant` ([#3385](https://github.com/justeattakeaway/pie/pull/3385)) by [@fernandofranca](https://github.com/fernandofranca)
+
 ## 0.4.0
 
 ### Minor Changes
