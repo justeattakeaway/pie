@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-icon-with-background
 
+## 0.4.10
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+
 ## 0.4.9
 
 ### Patch Changes
