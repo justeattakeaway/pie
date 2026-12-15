@@ -86,6 +86,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
                 summary: defaultProps.isUnauthenticated,
             },
         },
+        disabled: {
+            description: 'When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`) are not focusable or clickable and the disabled colour treatment is applied.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.disabled,
+            },
+        },
         hasOutline: {
             description: ' When set to true, applies border on the image variant of the pie-avatar.',
             control: 'boolean',
@@ -104,12 +111,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, hasOutline,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, disabled, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
         ?isIcon="${isIcon}"
         ?isSubtle="${isSubtle}"
         ?isUnauthenticated="${isUnauthenticated}"
+        ?disabled="${disabled}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"
