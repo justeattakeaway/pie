@@ -6,14 +6,13 @@ eleventyNavigation:
 shouldShowContents: true
 ---
 
-## Dos and don'ts
+## Dos and Don'ts
 
 {% usage {
     do: {
         type: usageTypes.text,
         items: [
             "Use them mainly to perform actions, and for searching or filtering content.",
-            "Use them sparingly when placed in forms, and only when you need search or filtering functionalities.",
             "Use them when screen real estate is limited.",
             "Use clear labels."
         ]
@@ -21,9 +20,8 @@ shouldShowContents: true
     dont: {
         type: usageTypes.text,
         items: [
-            "If most of your experience is form-based or frequently used on mobile platforms, use Select Input instead.",
-            "Don't use Dropdowns when there are fewer than three options. Use Radio Buttons instead.",
-            "Don't add more than 7 options visible at the same time inside the popover as it will become overwhelming for the user."
+            "If most of your experience is form-based or frequently used on mobile platforms, use [Select Input](/components/select-input/) instead.",
+            "Don't use Dropdowns when there are fewer than three options. Use [Radio Buttons](/components/radio/) instead."
         ]
     }
 } %}
@@ -33,33 +31,34 @@ shouldShowContents: true
 ## Anatomy
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/anatomy.svg",
-    alt: "Annotated diagram of a dropdown component showing its main parts: form label, dropdown field, placeholder text, chevron icon, clear icon, and assistive text.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/anatomy-field.svg",
+    alt: "Annotated diagram of a dropdown component showing its main parts: form label, dropdown field, leading icon, placeholder/selection, chevron icon, clear icon, and assistive text.",
+    width: 480
 } %}
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/anatomy-2.svg",
-    alt: "Annotated diagram showing two open dropdown variants side by side: a single-select dropdown with a check mark on the selected option, and a multi-select dropdown with a chip, checkboxes, and a scrollbar. Numbers 7 to 13 indicate the focus ring, chip, dropdown popover, option, checkbox, check icon, and scrollbar.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/anatomy-popover.svg",
+    alt: "Annotated diagram showing a single select dropdown with a check icon on the selected option, and a multi select dropdown with a chip, checkboxes, and a scrollbar. Numbers 8 to 14 indicate the placeholder/selection, multi-select chip, dropdown popover, option, checkbox, check icon, and scrollbar.",
+    width: 817
 } %}
 
 {% list {
     type: listTypes.ordered,
     items: [
-        "**Form label (optional)** : The Form Label provides a clear and concise information to describe the contents of the field.",
-        "**Dropdown field**: Acts as the main interactive area of the component, where the user's selection and controls for the Dropdown live.",
-        "**Placeholder/Selection**: Indicates the placeholder text or option selected by the user.",
-        "**Chevron icon**: Used to indicate there is additional content revealed when interacting with the dropdown.",
-        "**Clear icon (optional)**: Clears the user's selection when clicked.",
-        "**Assistive text (optional)**: The Assistive Text provides additional instructional information, as well as error and success messages.",
-        "**Focus ring**: Used to indicate the user is currently interacting with the Dropdown.",
-        "**Chip (optional)**: Our Chip component is used to indicate the number of selected items in all multiple selection variants of the Dropdown.",
-        "**Dropdown popover**: Contains a list of selectable options for the user to choose from.",
-        "**Option**: These represent the available selections that the user can choose from.",
-        "**Checkbox (optional)**: The Checkbox component acts as a visual cue to indicate the user has selected an option.",
-        "**Check icon (optional)**: Used to indicate that an option has been selected more clearly.",
-        "**Scrollbar (optional)**: Allows users to scroll through the content when there are more options than can be displayed in a single view."
+        "**Form label (Optional):** The [form label](/components/form-label/) provides a clear and concise information to describe the contents of the field.",
+        "**Dropdown field:** Acts as the main interactive area of the component, where the user's selection and controls for the Dropdown live.",
+        "**Leading icon:** Visually supports the options.",
+        "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
+        "**Chevron icon:** Used to indicate there is additional content revealed when interacting with the dropdown.",
+        "**Clear icon (Optional):** Appears upon user selection, and clears the selection when clicked.",
+        "**Assistive text (Optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages.",
+        "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
+        "**Multi-select chip:** Used to indicate the number of selected items in all multiple selection variants.",
+        "**Dropdown popover:** Contains a list of selectable options for the user to choose from.",
+        "**Option:** These represent the available selections that the user can choose from.",
+        "**Checkbox (Optional):** Allows users to select options in all multiple selection variants, and used to indicate that an option has been selected.",
+        "**Check icon:** Used to indicate that an option has been selected for single selection variants.",
+        "**Scrollbar (Optional):** Allows users to scroll through the content when there are more options than can be displayed in a single view."
     ]
 } %}
 
@@ -67,77 +66,63 @@ shouldShowContents: true
 
 ## Variants
 
-### Default dropdown
+### Single select
 
-Use our default Dropdown variant when you need to present a list of options or choices to the user, so they can select one or more of them.
+The single select variant allows users to select a single option from a list.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/variants-default.svg",
-    alt: "A default dropdown component in its closed state, showing a label, placeholder text, and a chevron icon.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/variants-single-select.svg",
+    alt: "A single select dropdown with its popover open, showing Option 1 selected with a check icon.",
+    width: 280
 } %}
 
-### Multi-select dropdown
+### Multi select
 
-Use multi select dropdown variant when you need to present a list of options or choices to the user, so they can select multiple options.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/variants-multiselect.svg",
-    alt: "A multi-select dropdown component showing a selected chip inside the dropdown for filtering options.",
-    width: "200"
-} %}
-
-### Search dropdown
-
-This variant allows our users to type and search for specific options by providing a text input field within the dropdown. This enables users to filter the available options based on their input.
+The multi select variant allows users to select one or more options from a list.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/variants-search.svg",
-    alt: "A search dropdown component showing a text input field inside the dropdown for filtering options.",
-    width: "200"
-} %}
-
-### Search multi-select dropdown
-
-This variant allows our users to type and search for specific options by providing a text input field within the dropdown. This enables users to filter the available options based on their input and select multiple options.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/variants-search-multiselect.svg",
-    alt: "A search dropdown component showing a text input field and a selected chip inside the dropdown for filtering options.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/variants-multi-select.svg",
+    alt: "A multi select dropdown with its popover open, showing a chip reading '1 selected' and Option 1 checked.",
+    width: 280
 } %}
 
 ---
 
 ## Modifiers
 
-### General modifiers
+### Field
 
-#### Expanded
+#### Type
 
-Use this modifier when you want to show the options the user can select after interacting with the Dropdown.
+**Placeholder**
 
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-general-expanded.svg",
-    alt: "A dropdown component in its expanded state, showing a popover with a list of selectable options.",
-    width: "200"
-} %}
-
-#### Content
-
-Use this modifier when you want to show a Dropdown where the user has already selected an option.
+Placeholder text should not contain crucial information, and should only be displayed if beneficial to the user. Placeholder text disappears after the user has selected an option.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-general-content.svg",
-    alt: "A dropdown component displaying a previously selected option in the field.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/modifiers-type-placeholder.svg",
+    alt: "An expanded dropdown showing placeholder text in the field and a list of options in the popover.",
+    width: 880
 } %}
 
-### Field modifiers
+**Filled**
 
-#### Label
+The user's selection is always displayed in the field for both single and multi select.
 
-You can remove the label in situations where the dropdown's purpose is already clear and there are contextual clues, or when space needs to be conserved.
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/modifiers-type-filled-1.svg",
+    alt: "A single select dropdown with the selected option displayed in the field.",
+    width: 580
+} %}
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/modifiers-type-filled-2.svg",
+    alt: "A multi select dropdown with a chip reading '1 selected' in the field, alongside the same dropdown expanded with Option 1 checked.",
+    width: 580
+} %}
+
+#### Form label
+
+You can remove the label in situations where the dropdown's purpose is already clear and there are contextual clues.
 
 {% notification {
     type: "warning",
@@ -145,173 +130,227 @@ You can remove the label in situations where the dropdown's purpose is already c
 } %}
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-field-label.svg",
-    alt: "Two dropdown components side by side: one with a visible label and one without.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/modifiers-field-form-label.svg",
+    alt: "Two dropdown components side by side: one with a visible form label and one without.",
+    width: 256
 } %}
 
 #### Assistive text
 
 Use the assistive text modifier to provide additional information which can help the user figure out the option they need to select.
 
+{% notification {
+    type: "information",
+    message: "The assistive text is always provided in the error state to inform the user how to fix the error."
+} %}
+
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/ios/modifiers-field-assistive-text.svg",
     alt: "A dropdown component with assistive text displayed below the field.",
-    width: "200"
+    width: 256
 } %}
 
-#### Label details
+#### Leading icon
 
-Use label details to provide additional information, such as marking the dropdown as optional.
+A leading icon can be added to visually support the input, and is persistent.
 
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-field-label-details.svg",
-    alt: "A dropdown component with label details showing additional text next to the label, such as 'Optional'.",
-    width: "200"
+{% notification {
+    type: "warning",
+    message: "The use of leading icons should be carefully considered due to the available space within the component and the complexity."
 } %}
 
-### Popover modifiers
-
-#### Multi-select
-
-Use this modifier when you want to allow users to make multiple selections from a list of options simultaneously.
-
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-popover-multiselect.svg",
-    alt: "A dropdown popover showing multiple options with checkboxes, allowing multi-selection.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/modifiers-field-leading-icon.svg",
+    alt: "A dropdown component with a leading icon displayed before the selection.",
+    width: 696
 } %}
 
-#### Scrollable
+### Popover
 
-When the number of options exceeds the available space within the popover, use the Scroll modifier to indicate that there are additional options available.
+#### Secondary text
+
+Supporting secondary text is available for additional information that provides value to the user. If secondary text is used, it will be applied to all option items.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-popover-scrollable.svg",
-    alt: "A dropdown popover with a scrollbar on the right side, indicating more options are available below.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/modifiers-popover-secondary-text.svg",
+    alt: "A dropdown popover where each option displays primary and secondary text.",
+    width: 892
 } %}
 
-#### Loading
+#### Leading icon
 
-Use this modifier to reflect the Dropdown is retrieving or processing information based on the user input. This helps manage the user's expectations, improving responsiveness and maintaining visual continuity.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-popover-loading.svg",
-    alt: "A dropdown popover in a loading state, showing a spinner to indicate content is being retrieved.",
-    width: "200"
-} %}
-
-### Option modifiers
-
-#### Multi-select
-
-In the single-selection version, you can visually indicate a selected option with a check mark symbol. This helps the user understand which selection is active.
+A leading icon can be added to visually support the options, and is persistent.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-option-multiselect.svg",
-    alt: "Dropdown options with checkboxes shown next to each item, indicating multi-select is enabled.",
-    width: "200"
-} %}
-
-#### Selected
-
-Use this modifier to indicate one or more options have been selected.
-
-In the single-selection version, the selected option's text is bold and is followed by a check mark icon.
-
-For the multiple-selection version, the selected option's text is bold and the checkbox's state becomes selected.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/modifiers-option-selected.svg",
-    alt: "Dropdown options showing a selected state: in single-select with a check mark icon, and in multi-select with a checked checkbox.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/modifiers-popover-leading-icon.svg",
+    alt: "A dropdown popover where each option displays a leading icon.",
+    width: 892
 } %}
 
 ---
 
 ## Sizes
 
-### Small
+### Height
 
-Field height of 40px.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/sizes-small.svg",
-    alt: "A small dropdown component with a field height of 40px.",
-    width: "200"
-} %}
-
-### Medium
-
-Field height of 48px.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/sizes-medium.svg",
-    alt: "A medium dropdown component with a field height of 48px.",
-    width: "200"
-} %}
-
-### Large
-
-Field height of 56px.
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/sizes-large.svg",
-    alt: "A large dropdown component with a field height of 56px.",
-    width: "200"
-} %}
-
----
-
-## Interactive states
-
-### Field states
+Use a consistent dropdown height when it is being used alongside other components on the same page.
 
 {% contentLayout %}
   {% contentItem %}
-    <h4>Default</h4>
+    <h3>Small</h3>
+    <p>Use when there isn't enough vertical space for the default dropdown size.</p>
     {% contentPageImage {
-        src:"../../../assets/img/components/dropdown/ios/interactive-states-default.svg",
-        alt: "A dropdown component in its default resting state.",
-        width: "200"
+      src: "../../../assets/img/components/dropdown/ios/sizes-height-small.svg",
+      width: 256,
+      alt: "A small dropdown component with a label and placeholder text."
     } %}
   {% endcontentItem %}
   {% contentItem %}
-    <h4>Error</h4>
+    <h3>Medium</h3>
+    <p>Default size and should be used whenever possible.</p>
     {% contentPageImage {
-        src:"../../../assets/img/components/dropdown/ios/interactive-states-error.svg",
-        alt: "A dropdown component in its error state, with an error colour applied to the border and assistive text.",
-        width: "200"
-    } %}
-  {% endcontentItem %}
-  {% contentItem %}
-    <h4>Disabled</h4>
-    {% contentPageImage {
-        src:"../../../assets/img/components/dropdown/ios/interactive-states-disabled.svg",
-        alt: "A dropdown component in its disabled state, appearing greyed out and non-interactive.",
-        width: "200"
+      src: "../../../assets/img/components/dropdown/ios/sizes-height-medium.svg",
+      width: 256,
+      alt: "A medium dropdown component with a label and placeholder text."
     } %}
   {% endcontentItem %}
 {% endcontentLayout %}
 
-### Option states
+### Large
+
+Choose this size when there is a lot of space to work with.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/sizes-height-large.svg",
+    alt: "A large dropdown component with a label and placeholder text.",
+    width: 320
+} %}
+
+### Width
+
+The dropdown width is flexible, and the options popover matches the width of the field.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/sizes-width.svg",
+    alt: "A wide dropdown component with its popover open, showing the popover matching the width of the field.",
+    width: 504
+} %}
+
+---
+
+## Content
+
+### Placeholder
+
+Use clear placeholder text for the dropdown so that users understand the purpose.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/content-placeholder.svg",
+    alt: "A dropdown component with the label 'Restaurant locations', the placeholder 'Select countries', and an open popover listing countries.",
+    width: 256
+} %}
+
+### Options
+
+#### Primary text
+
+Describe the dropdown option succinctly, ideally within one line of text.
+
+We recommend presenting the options in alphabetical order.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/content-options-primary-text.svg",
+    alt: "A dropdown popover listing options in alphabetical order, each described within one line of text.",
+    width: 280
+} %}
+
+#### Secondary text
+
+Provides additional detail if required, aiming to be contained within two lines.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/content-options-secondary-text.svg",
+    alt: "A dropdown popover where each option shows primary text with secondary text below it.",
+    width: 280
+} %}
+
+---
+
+## Overflow
+
+### Field
+
+#### String
+
+If the placeholder string or single selection string exceeds the available horizontal width of the field, the string will truncate.
 
 {% contentLayout %}
   {% contentItem %}
-    <h4>Default</h4>
     {% contentPageImage {
-        src:"../../../assets/img/components/dropdown/ios/interactive-states-option-default.svg",
-        alt: "Dropdown options in their default state, showing unselected items in the popover.",
-        width: "200"
+      src: "../../../assets/img/components/dropdown/ios/overflow-field-string-1.svg",
+      width: 256,
+      alt: "A dropdown field with truncated placeholder text."
     } %}
   {% endcontentItem %}
   {% contentItem %}
-    <h4>Active</h4>
     {% contentPageImage {
-        src:"../../../assets/img/components/dropdown/ios/interactive-states-option-active.svg",
-        alt: "A dropdown option in its active state, showing the pressed visual feedback.",
-        width: "200"
+      src: "../../../assets/img/components/dropdown/ios/overflow-field-string-2.svg",
+      width: 256,
+      alt: "A dropdown field with truncated selection text."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
+
+#### Chip
+
+If the chip's label exceeds the available width, the clear icon is given priority and the label is truncated.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/overflow-field-chip.svg",
+    alt: "A multi select dropdown field where the chip label is truncated and the clear icon is prioritised.",
+    width: 256
+} %}
+
+### Popover
+
+#### String
+
+If the primary or secondary option string exceeds the available horizontal width of the popover, the string will wrap onto a new line.
+
+{% contentLayout %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/overflow-popover-string-1.svg",
+      width: 280,
+      alt: "A dropdown popover where a long primary option label wraps onto a second line."
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/overflow-popover-string-2.svg",
+      width: 280,
+      alt: "A dropdown popover where a long secondary option label wraps onto a second line."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
+
+#### Option quantity
+
+If the quantity of options exceeds 5, the popover will increase in height to show the first 5 1/2 options, with the height being depicted by the content.
+
+{% contentLayout %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/overflow-popover-option-quantity-1.svg",
+      width: 280,
+      alt: "A dropdown popover showing the first five and a half options with a scrollbar."
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/overflow-popover-option-quantity-2.svg",
+      width: 280,
+      alt: "A multi select dropdown popover showing the first five and a half options with a scrollbar."
     } %}
   {% endcontentItem %}
 {% endcontentLayout %}
@@ -320,112 +359,296 @@ Field height of 56px.
 
 ## Behaviours
 
-### Expand
+### Universal
 
-This will expand the Dropdown by clicking or tapping on its field. This will open or close the dropdown, revealing or hiding the options in a popover.
+#### Loading
 
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/behaviour-expand.svg",
-    alt: "A dropdown component expanded.",
-    width: "200"
-} %}
-
-### Selection
-
-When the user selects an option, it will be displayed in the field, replacing the initial placeholder text.
+If the options list doesn't populate automatically, the loading state can be applied whilst the options are populating.
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/behaviour-selection.svg",
-    alt: "A dropdown showing a selected option displayed in the field after the user has made a choice.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/behaviours-loading.svg",
+    alt: "Two dropdown fields side by side: one expanded showing a spinner with 'Loading results...', and one expanded showing a list of options.",
+    width: 592
 } %}
 
-### Search
+### Single select
 
-As the user types in the search field, the options are dynamically updated to display matching results.
+#### Making a selection
+
+Users can select a single option from the popover list and the popover will close once the user has made a selection. The selected option will be indicated within the popover, and the selection displayed within the field.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/behaviours-single-select-making-a-selection.svg",
+    alt: "A single select dropdown expanded, showing the selected option indicated with a check icon in the popover and displayed in the field.",
+    width: 904
+} %}
+
+#### Removing selections
+
+The user can remove the selection by tapping the clear icon within the field.
 
 {% notification {
-    type: "warning",
-    message: "Options that match the criteria should be highlighted by bolding and underlining the characters typed by the user."
+    type: "information",
+    message: "The current selection cannot be removed by tapping on the selected option within the popover."
 } %}
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/behaviour-search.svg",
-    alt: "A search dropdown with a user typing in the input field, with matching option text bolded and underlined in the filtered results.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/behaviours-single-select-removing-selections.svg",
+    alt: "A single select dropdown where the selection is removed using the clear icon in the field.",
+    width: 592
+} %}
+
+#### Preselection
+
+A preselection can be made by default if the dropdown always requires an input. In this case, the first option is preselected by default and remains selected until the user manually chooses a different option. The clear functionality is additionally removed to ensure a selection is always present.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/behaviours-single-select-preselection.svg",
+    alt: "Two single select dropdowns: one closed showing the preselected first option, and one expanded with the first option selected.",
+    width: 580
+} %}
+
+### Multi select
+
+#### Making a selection
+
+Users can select one or more options from the popover list and the popover will remain open whilst the user is making selections. All selected options will be indicated within the popover, and the chip will dynamically display the number of selections.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/behaviours-multi-select-making-a-selection-1.svg",
+    alt: "A multi select dropdown expanded, showing multiple options selected with checkboxes and a chip displaying the number of selections.",
+    width: 904
+} %}
+
+Selected options shift to the top of the popover list in alphanumeric order if the popover is reopened post selection.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/behaviours-multi-select-making-a-selection-2.svg",
+    alt: "A multi select dropdown expanded, showing selected options shifted to the top of the popover list.",
+    width: 904
+} %}
+
+#### Removing selections
+
+The user has two options to remove selections. They can either deselect individual options via the popover by tapping on the desired option, or batch remove all selections using the chip in the field.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/behaviours-multi-select-removing-selections.svg",
+    alt: "A multi select dropdown showing individual options deselected and all selections removed using the chip.",
+    width: 592
 } %}
 
 ---
 
 ## Interactions
 
+### Collapsed
+
+The interactions for both the single and multi select are the same in the collapsed state.
+
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/interactions.svg",
-    alt: "A dropdown component with interaction areas highlighted: the clear selection area and the open/expand area.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/interactions-collapsed.svg",
+    alt: "A collapsed dropdown with the chevron icon highlighted to show where the popover is opened.",
+    width: 336
 } %}
 
 {% list {
     type: listTypes.ordered,
     items: [
-        "**Clear selection**: Clicking or tapping on this area will remove any selected options.",
-        "**Open/Expand the dropdown**: Represents the placeholder text or value selected by the user."
+        "**Opens the popover:** A popover list will appear underneath."
+    ]
+} %}
+
+### Expanded - single select
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/interactions-expanded-single-select.svg",
+    alt: "An expanded single select dropdown with the chevron, clear icon, and popover highlighted and numbered.",
+    width: 1032
+} %}
+
+{% list {
+    type: listTypes.ordered,
+    items: [
+        "**Close the popover:** A popover list will disappear from underneath.",
+        "**Selects option and closes the popover:** Selection made, and the popover list will disappear from underneath.",
+        "**Deselects option:** Selection removed."
+    ]
+} %}
+
+### Expanded - multi select
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/interactions-expanded-multi-select.svg",
+    alt: "An expanded multi select dropdown with the chip and popover highlighted and numbered.",
+    width: 1032
+} %}
+
+{% list {
+    type: listTypes.ordered,
+    items: [
+        "**Selects or deselects option:** Selection made.",
+        "**Deselects all options:** All selections removed."
     ]
 } %}
 
 ---
 
-## Contents
+## States
 
-Below you can find some do's and don'ts which can help you write better dropdown labels, placeholder text and selectable options:
+### Popover
 
-{% usage {
-    do: {
-        type: usageTypes.text,
-        items: [
-            "Use clear and concise labels that accurately describe the purpose or content of the dropdown.",
-            "Provide informative placeholder text that guides users on the expected input or selection.",
-            "Use meaningful and descriptive option labels that accurately represent the available choices.",
-            "Organise options in a logical and intuitive order, such as alphabetical or hierarchical grouping, to facilitate easy scanning and selection.",
-            "Consider user context and language preferences when writing labels and option text to ensure inclusivity and localisation."
-        ]
-    },
-    dont: {
-        type: usageTypes.text,
-        items: [
-            "Don't use vague or ambiguous labels that can confuse users about the purpose or expected input of the dropdown.",
-            "Don't leave the placeholder text empty or provide placeholder text that doesn't provide any meaningful guidance.",
-            "Don't use lengthy or excessive option labels that can create visual clutter and make it harder for users to scan and select options quickly."
-        ]
-    }
-} %}
+#### Unselected
+
+By default all options are unselected.
+
+{% contentLayout %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/states-unselected-1.svg",
+      width: 280,
+      alt: "A single select dropdown popover with two unselected options."
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/states-unselected-2.svg",
+      width: 280,
+      alt: "A multi select dropdown popover with two unselected options, each with an empty checkbox."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
+
+#### Selected
+
+How many options that can be selected by the user is determined by whether the single or multi select variant is in use.
+
+{% contentLayout %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/states-selected-1.svg",
+      width: 280,
+      alt: "A single select dropdown popover with the selected option in bold and marked with a check icon."
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/states-selected-2.svg",
+      width: 280,
+      alt: "A multi select dropdown popover with one option checked and one unchecked."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
 
 ---
 
-## Using the Dropdown in form layouts
+## Interactive states
 
-When you place a Dropdown in a form using auto layout, you'll sometimes need to show the expanded version of the component in context. Unfortunately, this will push down all your contents.
+### Field
 
-In order to prevent this, please follow these steps:
+{% contentLayout %}
+  {% contentItem %}
+    <h4>Default</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-field-default.svg",
+      width: 256,
+      alt: "A dropdown field in its default state."
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    <h4>Active</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-field-active.svg",
+      width: 256,
+      alt: "A dropdown field in its active state."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
 
-1. Toggle the 'Expanded' property in Figma's design panel (right hand panel).
-2. Add the contents you need in the popover.
-3. Detach the component (don't worry, you'll still have editing capabilities).
-4. Select the popover and assign it an absolute position.
+{% contentLayout %}
+  {% contentItem %}
+    <h4>Disabled</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-field-disabled.svg",
+      width: 256,
+      alt: "A dropdown field in its disabled state.",
+      variant: "secondary"
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    <h4>Error</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-field-error.svg",
+      width: 256,
+      alt: "A dropdown field in its error state with error assistive text."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
+
+### Popover
+
+{% contentLayout %}
+  {% contentItem %}
+    <h4>Default</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-popover-default.svg",
+      width: 448,
+      alt: "Single select and multi select dropdown popovers in their default state."
+    } %}
+  {% endcontentItem %}
+  {% contentItem %}
+    <h4>Active</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-popover-active.svg",
+      width: 448,
+      alt: "Single select and multi select dropdown popovers with the first option highlighted."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
+
+{% contentLayout %}
+  {% contentItem %}
+    <h4>Disabled</h4>
+    {% contentPageImage {
+      src: "../../../assets/img/components/dropdown/ios/interactive-states-popover-disabled.svg",
+      width: 448,
+      alt: "Single select and multi select dropdown popovers with the first option disabled."
+    } %}
+  {% endcontentItem %}
+{% endcontentLayout %}
 
 ---
 
-## RTL
+## Examples
 
-For right-to-left (RTL) languages, the layout of the Dropdown is mirrored. The chevron icon is left-aligned and the label and placeholder text are right-aligned.
+### LTR examples
+
+Here are some examples of dropdowns in left-to-right context:
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/ios/example-rtl.svg",
-    alt: "A dropdown component displayed in a right-to-left layout, with the chevron icon on the left and text aligned to the right.",
-    width: "200"
+    src:"../../../assets/img/components/dropdown/ios/examples-ltr-1.svg",
+    alt: "A closed multi select dropdown labelled 'Delivery areas' with a leading pin icon and a chip reading '5 selected'.",
+    width: 320
 } %}
 
-{% notification {
-    type: "information",
-    message: "If you need more support or examples to implement RTL for this component, please reach out to us."
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/examples-ltr-2.svg",
+    alt: "A closed single select dropdown labelled 'Sort by' showing the selection 'Best match', and the same dropdown expanded with a list of sort options.",
+    width: 280
+} %}
+
+### RTL examples
+
+Here are some examples of dropdowns in right-to-left context:
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/examples-rtl-1.svg",
+    alt: "A closed multi select dropdown in right-to-left layout with a chip reading '5 selected' and a leading pin icon.",
+    width: 320
+} %}
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/ios/examples-rtl-2.svg",
+    alt: "A closed single select dropdown in right-to-left layout showing a Hebrew selection, and the same dropdown expanded with Hebrew sort options.",
+    width: 276
 } %}
