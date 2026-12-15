@@ -119,22 +119,3 @@ const Template = ({
 `;
 
 export const Default = createStory<PopoverStoryProps>(Template, defaultStoryArgs)();
-
-const ConstrainedContentTemplate = () => html`
-    <div dir="rtl" style="position: relative; padding-block-start: 160px;">
-        <pie-button id="popover-long-trigger" type="button">Open popover</pie-button>
-        <pie-popover
-            id="popover-long-panel"
-            trigger="popover-long-trigger"
-            position="top-end"
-            style="--popover-inline-size: 220px; --popover-max-inline-size: 100%; --popover-max-block-size: 120px;"
-            @pie-popover-open="${handleOpen}"
-            @pie-popover-close="${handleClose}">
-            <div style="display: flex; flex-direction: column; gap: var(--dt-spacing-b);">
-                ${Array.from({ length: 10 }, (_, i) => html`<pie-button type="button" size="xsmall" variant="secondary">Action ${i + 1}</pie-button>`)}
-            </div>
-        </pie-popover>
-    </div>
-`;
-
-export const ConstrainedContent = createStory<PopoverStoryProps>(ConstrainedContentTemplate, defaultStoryArgs)();

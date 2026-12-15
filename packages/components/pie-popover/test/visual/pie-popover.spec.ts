@@ -16,7 +16,6 @@ const loadVisual = async (
     await basePage.load(args, { writingDirection: direction });
     await page.evaluate((colorMode) => {
         document.documentElement.setAttribute('data-color-mode', colorMode);
-        document.body.style.setProperty('background-color', 'var(--dt-color-background-default)', 'important');
     }, mode);
 
     const panel = page.locator('#visual-panel');

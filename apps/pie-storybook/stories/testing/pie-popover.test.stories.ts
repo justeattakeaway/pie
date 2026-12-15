@@ -164,7 +164,6 @@ const VisualTemplate = ({
                 box-sizing: border-box;
                 width: min(480px, calc(100vw - 32px));
                 padding: 16px;
-                background: var(--dt-color-background-default);
                 color: var(--dt-color-content-default);
             }
             .popoverVisual-anchor {
@@ -211,4 +210,4 @@ export const Visual = createStory<PopoverVisualStoryProps>(VisualTemplate, {
     ...defaultArgs,
     isOpen: true,
     scenario: 'default',
-})();
+})({}, { bgColor: 'background-subtle' });
