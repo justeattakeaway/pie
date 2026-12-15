@@ -636,3 +636,48 @@ test.describe('PieAvatar - hasOutline', () => {
         await expect(avatarImage).not.toHaveClass(/c-avatar--outline/);
     });
 });
+
+test.describe('PieAvatar - disabled', () => {
+    test('should apply the is-disabled class when disabled is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-label-and-disabled');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/is-disabled/);
+    });
+
+    test('should forward the native disabled attribute to the internal button when tag is button', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-button-as-image-and-disabled');
+        await avatarPage.load();
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-button')).toBeDisabled();
+    });
+
+    test('should set aria-disabled and remove the anchor from the tab order when disabled and tag is a', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
+        await avatarPage.load();
+
+        // Act
+        const avatarAnchor = page.getByTestId('pie-avatar-anchor');
+
+        // Assert
+        await expect(avatarAnchor).toHaveAttribute('aria-disabled', 'true');
+        await expect(avatarAnchor).toHaveAttribute('tabindex', '-1');
+    });
+
+    test('should disable pointer events on the anchor when disabled and tag is a', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
+        await avatarPage.load();
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-anchor')).toHaveCSS('pointer-events', 'none');
+    });
+});
