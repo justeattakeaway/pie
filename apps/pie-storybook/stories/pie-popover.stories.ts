@@ -5,7 +5,7 @@ import '@justeattakeaway/pie-webc/components/popover';
 import '@justeattakeaway/pie-webc/components/button';
 import '@justeattakeaway/pie-webc/components/icon-button';
 import '@justeattakeaway/pie-icons-webc/dist/IconInfoCircle.js';
-import { focusManagementModes, type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
+import { focusManagementModes, positions, type PopoverProps } from '@justeattakeaway/pie-webc/components/popover';
 
 import { createStory } from '../utilities';
 
@@ -16,6 +16,7 @@ const defaultArgs: PopoverProps = {
     trigger: 'popover-default-trigger',
     isOpen: true,
     focusManagement: 'auto',
+    position: 'bottom-start',
 };
 
 const popoverStoryMeta: PopoverStoryMeta = {
@@ -36,6 +37,11 @@ const popoverStoryMeta: PopoverStoryMeta = {
             control: 'radio',
             options: focusManagementModes,
             description: 'In auto mode, Escape returns focus to the trigger. In manual mode, the consumer manages focus.',
+        },
+        position: {
+            control: 'select',
+            options: positions,
+            description: 'Placement relative to the trigger; start and end follow the writing direction.',
         },
     },
     args: defaultArgs,
@@ -92,7 +98,7 @@ const renderTrigger = (
 };
 
 const Template = ({
-    id, trigger, isOpen, focusManagement, respondToRequests, triggerType,
+    id, trigger, isOpen, focusManagement, position, respondToRequests, triggerType,
 }: PopoverStoryProps) => html`
     <div style="position: relative; min-block-size: 200px;">
         ${renderTrigger(trigger, isOpen, triggerType)}
@@ -100,15 +106,35 @@ const Template = ({
             id="${id}"
             trigger="${trigger}"
             focusManagement=${focusManagement}
+            position=${position}
             ?isOpen="${isOpen}"
             @pie-popover-open="${respondToRequests ? handleOpen : nothing}"
             @pie-popover-close="${respondToRequests ? handleClose : nothing}">
             <div>
                 <p>Popover content can include any consumer-provided content.</p>
-                <pie-button type="button" size="small-productive">Popover action</pie-button>
+                <pie-button type="button" size="xsmall">Popover action</pie-button>
             </div>
         </pie-popover>
     </div>
 `;
 
 export const Default = createStory<PopoverStoryProps>(Template, defaultStoryArgs)();
+
+const ConstrainedContentTemplate = () => html`
+    <div dir="rtl" style="position: relative; padding-block-start: 160px;">
+        <pie-button id="popover-long-trigger" type="button">Open popover</pie-button>
+        <pie-popover
+            id="popover-long-panel"
+            trigger="popover-long-trigger"
+            position="top-end"
+            style="--popover-inline-size: 220px; --popover-max-inline-size: 100%; --popover-max-block-size: 120px;"
+            @pie-popover-open="${handleOpen}"
+            @pie-popover-close="${handleClose}">
+            <div style="display: flex; flex-direction: column; gap: var(--dt-spacing-b);">
+                ${Array.from({ length: 10 }, (_, i) => html`<pie-button type="button" size="xsmall" variant="secondary">Action ${i + 1}</pie-button>`)}
+            </div>
+        </pie-popover>
+    </div>
+`;
+
+export const ConstrainedContent = createStory<PopoverStoryProps>(ConstrainedContentTemplate, defaultStoryArgs)();

@@ -9,14 +9,21 @@
 
     position: absolute;
     z-index: 1;
-    inset-block-start: calc(var(--popover-block-start, 0) + var(--popover-offset));
-    inset-inline-start: var(--popover-inline-start, 0);
+    top: calc(var(--popover-top, 0) + var(--popover-offset) * var(--popover-offset-direction, 1));
+    left: var(--popover-left, 0);
+    transform: translate(var(--popover-translate-inline, 0%), var(--popover-translate-block, 0%));
     display: block;
+    box-sizing: border-box;
+    inline-size: var(--popover-inline-size, max-content);
+    min-inline-size: var(--popover-min-inline-size, 160px);
+    max-inline-size: var(--popover-max-inline-size, none);
 }
 
 .c-popover {
     box-sizing: border-box;
-    min-inline-size: 160px;
+    max-block-size: var(--popover-max-block-size, none);
+    overflow: auto;
+    scroll-padding: var(--popover-padding);
     padding: var(--popover-padding);
     border-radius: var(--popover-border-radius);
     background-color: var(--popover-background-color);

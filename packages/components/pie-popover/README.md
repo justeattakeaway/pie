@@ -37,8 +37,9 @@ The recommended package is **`@justeattakeaway/pie-webc`**, which contains the f
 | `trigger` | `string` | ID of the interactive trigger in the same document or shadow root. Supports `pie-button`, `pie-icon-button` and native interactive elements. | `undefined` |
 | `isOpen` | `true`, `false` | Controlled visibility. The consumer updates this in response to the open and close request events. | `false` |
 | `focusManagement` | `"auto"`, `"manual"` | In `"auto"` mode, Escape returns focus to the trigger. `"manual"` leaves focus handling to the consumer. Opening does not move focus automatically. | `"auto"` |
+| `position` | `"bottom-start"`, `"bottom-end"`, `"top-start"`, `"top-end"` | Places the surface above or below the trigger and aligns its start or end edge with the corresponding trigger edge. Start and end respect the popover's text direction. | `"bottom-start"` |
 
-Place the trigger and popover inside a relatively positioned wrapper. The popover opens below the trigger, aligned to its inline-start edge. Use a keyboard-operable trigger with an accessible name. The popover does not impose menu, listbox or dialog semantics; choose semantics appropriate to the slotted content.
+Place the trigger and popover inside a relatively positioned wrapper. By default the popover opens below the trigger, aligned to its inline-start edge. The popover does not automatically flip or escape clipping and scrolling containers: leave enough room for the selected placement. Use a keyboard-operable trigger with an accessible name. The popover does not impose menu, listbox or dialog semantics; choose semantics appropriate to the slotted content.
 
 Each trigger can belong to only one popover. If multiple popovers reference the same trigger, the first retains ownership and a warning is logged. Waiting popovers can take ownership when it is released. Give each trigger a unique ID in its document or shadow root, and render the trigger before its popover.
 
@@ -68,8 +69,12 @@ Interacting with a popover or its trigger does not request closure of other popo
 | `--popover-border-radius` | Surface corner radius. | `var(--dt-radius-rounded-c)` |
 | `--popover-box-shadow` | Surface elevation. | `var(--dt-elevation-below-10)` |
 | `--popover-offset` | Gap from the trigger. | `var(--dt-spacing-b)` |
+| `--popover-inline-size` | Surface width. | Content-sized |
+| `--popover-min-inline-size` | Minimum surface width. | `160px` |
+| `--popover-max-inline-size` | Maximum surface width. | `none` |
+| `--popover-max-block-size` | Maximum surface height; overflowing content scrolls within the surface. | `none` |
 
-The surface is content-sized with a minimum inline size of `160px`. Placement and sizing overrides are covered by a separate follow-up API.
+Sizing includes surface padding. To constrain a narrow layout, set `--popover-max-inline-size` and, if necessary, reduce `--popover-min-inline-size` as well. Keyboard focus follows normal tab order and focused controls scroll into view.
 
 ## Usage Examples
 
@@ -91,9 +96,12 @@ popover.addEventListener('pie-popover-close', (event) => {
 ```html
 <div style="position: relative">
     <pie-button id="filter-trigger" type="button">Filters</pie-button>
-    <pie-popover id="filter-popover" trigger="filter-trigger">
-        <button type="button">Vegetarian</button>
-        <button type="button">Under 30 minutes</button>
+    <pie-popover id="filter-popover" trigger="filter-trigger" position="bottom-end"
+        style="--popover-max-inline-size: 18rem; --popover-max-block-size: 15rem">
+        <div style="display: flex; flex-direction: column; gap: var(--dt-spacing-b)">
+            <pie-button type="button" size="xsmall">Vegetarian</pie-button>
+            <pie-button type="button" size="xsmall">Under 30 minutes</pie-button>
+        </div>
     </pie-popover>
 </div>
 ```
@@ -119,7 +127,7 @@ function Filters() {
                 isOpen={isOpen}
                 onPiePopoverOpen={(event) => { if (event.target === event.currentTarget) setIsOpen(true); }}
                 onPiePopoverClose={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
-                <button type="button">Vegetarian</button>
+                <PieButton type="button" size="xsmall">Vegetarian</PieButton>
             </PiePopover>
         </div>
     );

@@ -36,8 +36,8 @@ test.describe('PiePopover - Component tests', () => {
         await expect(popover).toBeHidden();
         await expect(popover).toHaveAttribute('aria-hidden', 'true');
         await expect(page.getByTestId('popover-content-button')).not.toBeVisible();
-        await page.getByTestId('popover-content-button').focus();
-        await expect(page.getByTestId('popover-content-button')).not.toBeFocused();
+        await page.getByTestId('popover-content-button').locator('button').focus();
+        await expect(page.getByTestId('popover-content-button').locator('button')).not.toBeFocused();
     });
 
     test('should render visible content when isOpen is true and keep focus on the PIE trigger', async ({ page }) => {
@@ -152,7 +152,7 @@ test.describe('PiePopover - Component tests', () => {
     test('should ignore Escape on a closed trigger when another popover is open', async ({ page }) => {
         const basePage = await loadPopover(page, { isOpen: false, respondToRequests: false });
         await page.evaluate(async () => {
-            const trigger = document.createElement('button');
+            const trigger = document.createElement('pie-button');
             trigger.id = 'other-trigger';
             document.body.append(trigger);
             const popover = document.createElement('pie-popover');
@@ -175,7 +175,7 @@ test.describe('PiePopover - Component tests', () => {
     test('should ignore Escape as soon as the consumer closes the popover', async ({ page }) => {
         const basePage = await loadPopover(page, { isOpen: true, respondToRequests: false });
         await basePage.listenForEvent('pie-popover-close');
-        const contentButton = page.getByTestId('popover-content-button');
+        const contentButton = page.getByTestId('popover-content-button').locator('button');
         await contentButton.focus();
 
         await page.evaluate(() => {
@@ -204,7 +204,7 @@ test.describe('PiePopover - Component tests', () => {
     test('should ignore Escape when focus is outside an open popover and its trigger', async ({ page }) => {
         const basePage = await loadPopover(page, { isOpen: true, respondToRequests: false });
         await basePage.listenForEvent('pie-popover-close');
-        const outside = page.getByTestId('outside-focus-target');
+        const outside = page.getByTestId('outside-focus-target').locator('button');
         await outside.focus();
         await page.keyboard.press('Escape');
 
@@ -218,7 +218,7 @@ test.describe('PiePopover - Component tests', () => {
 
         await page.getByTestId('popover-trigger').focus();
         await page.keyboard.press('Tab');
-        await expect(page.getByTestId('popover-content-button')).toBeFocused();
+        await expect(page.getByTestId('popover-content-button').locator('button')).toBeFocused();
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => window.__eventsArray.length > 0);
 
@@ -234,12 +234,12 @@ test.describe('PiePopover - Component tests', () => {
 
         await page.getByTestId('popover-trigger').focus();
         await page.keyboard.press('Tab');
-        await expect(page.getByTestId('popover-content-button')).toBeFocused();
+        await expect(page.getByTestId('popover-content-button').locator('button')).toBeFocused();
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => window.__eventsArray.length > 0);
 
         expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
-        await expect(page.getByTestId('popover-content-button')).toBeFocused();
+        await expect(page.getByTestId('popover-content-button').locator('button')).toBeFocused();
     });
 
     test('should not request close when focus moves outside', async ({ page }) => {
@@ -250,7 +250,7 @@ test.describe('PiePopover - Component tests', () => {
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
         await expect.poll(() => basePage.getCapturedEvents()).toEqual([]);
-        await expect(page.getByTestId('outside-focus-target')).toBeFocused();
+        await expect(page.getByTestId('outside-focus-target').locator('button')).toBeFocused();
         await expect(page.locator('pie-popover').locator('[data-test-id="pie-popover"]')).toBeVisible();
     });
 
@@ -276,8 +276,8 @@ test.describe('PiePopover - Component tests', () => {
         expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
 
         await page.evaluate(() => { window.__eventsArray = []; });
-        await page.getByTestId('popover-content-button').focus();
-        await expect(page.getByTestId('popover-content-button')).toBeFocused();
+        await page.getByTestId('popover-content-button').locator('button').focus();
+        await expect(page.getByTestId('popover-content-button').locator('button')).toBeFocused();
         await page.keyboard.press('Escape');
         await page.waitForFunction(() => window.__eventsArray.length > 0);
         expect(await basePage.getCapturedEvents()).toEqual(['pie-popover-close']);
@@ -298,11 +298,13 @@ test.describe('PiePopover - Component tests', () => {
     test('should use an ID reference for a native trigger', async ({ page }) => {
         await loadPopover(page, { respondToRequests: false });
         await page.evaluate(async () => {
-            const button = document.createElement('button');
-            button.id = 'native-trigger';
-            document.body.append(button);
+            const link = document.createElement('a');
+            link.id = 'native-trigger';
+            link.href = '#native';
+            link.textContent = 'Native trigger';
+            document.body.append(link);
             const popover = document.querySelector('pie-popover') as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
-            popover.trigger = button.id;
+            popover.trigger = link.id;
             await popover.updateComplete;
         });
 
@@ -370,12 +372,12 @@ test.describe('PiePopover - Component tests', () => {
             const host = document.createElement('div');
             host.id = 'shadow-host';
             const root = host.attachShadow({ mode: 'open' });
-            root.innerHTML = '<div style="position: relative"><pie-button id="shadow-trigger" type="button">Open</pie-button><pie-popover id="shadow-panel" trigger="shadow-trigger" isopen><button>Action</button></pie-popover></div>';
+            root.innerHTML = '<div style="position: relative"><pie-button id="shadow-trigger" type="button">Open</pie-button><pie-popover id="shadow-panel" trigger="shadow-trigger" isopen><pie-button type="button">Action</pie-button></pie-popover></div>';
             document.body.append(host);
             await Promise.all(Array.from(root.querySelectorAll<HTMLElement>('*')).map((element) => (element as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete));
         });
 
-        const shadowButton = page.locator('#shadow-host').locator('pie-button');
+        const shadowButton = page.locator('#shadow-host').locator('#shadow-trigger');
         await expect.poll(() => shadowButton.locator('button').evaluate((element) => element.ariaControlsElements?.[0]?.id)).toBe('shadow-panel');
         await expect(shadowButton.locator('button')).toHaveAttribute('aria-expanded', 'true');
 
@@ -400,7 +402,7 @@ test.describe('PiePopover - Component tests', () => {
                 const trigger = page.getByTestId('popover-trigger');
                 const internalTrigger = trigger.locator('button');
                 const popover = page.locator('pie-popover');
-                const contentButton = page.getByTestId('popover-content-button');
+                const contentButton = page.getByTestId('popover-content-button').locator('button');
 
                 await expect.poll(() => trigger.evaluate((element) => element.shadowRoot?.delegatesFocus)).toBe(false);
                 await basePage.freezeAnimations();

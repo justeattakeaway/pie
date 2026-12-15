@@ -31,4 +31,12 @@ test.describe('PiePopover - Accessibility tests', () => {
         const results = await makeAxeBuilder().analyze();
         expect(results.violations).toEqual([]);
     });
+
+    test('a11y - should test constrained interactive content', async ({ page, makeAxeBuilder }) => {
+        const basePage = new BasePage(page, 'popover--placement');
+        await basePage.load({ position: 'top-end' });
+        await page.getByTestId('long-content-9').locator('button').focus();
+        const results = await makeAxeBuilder().analyze();
+        expect(results.violations).toEqual([]);
+    });
 });

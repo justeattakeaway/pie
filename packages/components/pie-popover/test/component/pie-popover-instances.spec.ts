@@ -7,8 +7,11 @@ const setup = async (page: Page, nested = false, focusManagement: 'auto' | 'manu
         const fixture = document.createElement('div');
         fixture.id = 'instance-fixture';
         fixture.innerHTML = isNested
-            ? '<button id="trigger-a">A</button><pie-popover id="panel-a" trigger="trigger-a"><button id="trigger-b">B</button><pie-popover id="panel-b" trigger="trigger-b"><button id="content-b">Content B</button></pie-popover><button id="content-a">Content A</button></pie-popover><button id="outside">Outside</button>'
-            : '<button id="trigger-a">A</button><pie-popover id="panel-a" trigger="trigger-a"><button id="content-a">Content A</button></pie-popover><button id="trigger-b">B</button><pie-popover id="panel-b" trigger="trigger-b"><button id="content-b">Content B</button></pie-popover><button id="outside">Outside</button>';
+            ? '<a id="trigger-a" href="#a">A</a><pie-popover id="panel-a" trigger="trigger-a"><a id="trigger-b" href="#b">B</a><pie-popover id="panel-b" trigger="trigger-b"><pie-button id="content-b" type="button">Content B</pie-button></pie-popover><pie-button id="content-a" type="button">Content A</pie-button></pie-popover><pie-button id="outside" type="button">Outside</pie-button>'
+            : '<a id="trigger-a" href="#a">A</a><pie-popover id="panel-a" trigger="trigger-a"><pie-button id="content-a" type="button">Content A</pie-button></pie-popover><a id="trigger-b" href="#b">B</a><pie-popover id="panel-b" trigger="trigger-b"><pie-button id="content-b" type="button">Content B</pie-button></pie-popover><pie-button id="outside" type="button">Outside</pie-button>';
+        fixture.addEventListener('click', (event) => {
+            if (event.target instanceof HTMLAnchorElement) event.preventDefault();
+        });
         document.body.append(fixture);
         const popovers = Array.from(fixture.querySelectorAll('pie-popover'));
         popovers.forEach((popover) => {
@@ -43,11 +46,11 @@ test.describe('PiePopover - instance isolation', () => {
     (['auto', 'manual'] as const).forEach((mode) => {
         test(`should only request closure of the innermost nested popover on Escape in ${mode} mode`, async ({ page }) => {
             await setup(page, true, mode);
-            await page.locator('#content-b').focus();
+            await page.locator('#content-b button').focus();
             await page.keyboard.press('Escape');
             expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
             if (mode === 'auto') await expect(page.locator('#trigger-b')).toBeFocused();
-            else await expect(page.locator('#content-b')).toBeFocused();
+            else await expect(page.locator('#content-b button')).toBeFocused();
             await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
         });
     });
@@ -83,7 +86,10 @@ test.describe('PiePopover - instance isolation', () => {
             const host = document.createElement('div');
             host.id = 'shadow-instance';
             const root = host.attachShadow({ mode: 'open' });
-            root.innerHTML = '<button id="shadow-trigger">Shadow trigger</button><pie-popover id="shadow-panel" trigger="shadow-trigger"><button id="shadow-content">Shadow content</button></pie-popover>';
+            root.innerHTML = '<a id="shadow-trigger" href="#shadow">Shadow trigger</a><pie-popover id="shadow-panel" trigger="shadow-trigger"><pie-button id="shadow-content" type="button">Shadow content</pie-button></pie-popover>';
+            root.addEventListener('click', (event) => {
+                if (event.target instanceof HTMLAnchorElement) event.preventDefault();
+            });
             document.body.append(host);
             const popover = root.querySelector('pie-popover');
             if (!popover) throw new Error('Expected shadow popover');
