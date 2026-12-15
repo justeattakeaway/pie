@@ -1,5 +1,61 @@
 # @justeattakeaway/pie-webc
 
+## 1.3.0
+
+### Minor Changes
+
+- [Added] - Added a controlled popover with PIE trigger support, accessible dismissal behaviour and a token-based surface. ([#3388](https://github.com/justeattakeaway/pie/pull/3388)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - Added `aria.controls` support to `pie-button`.
+  [Added] - Added `aria.controlsElement` to PIE button and icon button for cross-shadow ARIA relationships.
+  [Added] - Added a shared `syncAriaControls` utility for interactive elements.
+  [Fixed] - PIE button and icon-button hosts now forward programmatic focus to their internal interactive elements when shadow-root focus delegation is unavailable.
+  [Fixed] - Connected PIE popover triggers to their controlled surface without invalid cross-shadow ID references.
+  [Fixed] - Prevented closed or unrelated popovers from moving focus when Escape is pressed.
+  [Fixed] - Isolated popover interactions and protected shared trigger ownership.
+  [Changed] - Improved popover trigger lookup on pages with many elements.
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`f0cd1ab`](https://github.com/justeattakeaway/pie/commit/f0cd1ab5597b340b8e317c7cd06b17e7e0e9c3cb), [`f81f4ca`](https://github.com/justeattakeaway/pie/commit/f81f4cae1fd1165e95a51f1deefabaa6ce48f42c), [`49965a2`](https://github.com/justeattakeaway/pie/commit/49965a23867d5235edabb66770d652a4a6fb9f9b)]:
+  - @justeattakeaway/pie-popover@0.2.0
+  - @justeattakeaway/pie-button@1.17.0
+  - @justeattakeaway/pie-icon-button@2.9.0
+  - @justeattakeaway/pie-avatar@0.11.0
+  - @justeattakeaway/pie-cookie-banner@1.12.8
+  - @justeattakeaway/pie-modal@1.27.23
+  - @justeattakeaway/pie-pagination@0.3.3
+  - @justeattakeaway/pie-toast@1.2.14
+  - @justeattakeaway/pie-notification@1.0.9
+  - @justeattakeaway/pie-tooltip@0.8.6
+  - @justeattakeaway/pie-accordion@1.0.8
+  - @justeattakeaway/pie-assistive-text@1.0.23
+  - @justeattakeaway/pie-breadcrumb@1.0.25
+  - @justeattakeaway/pie-card@2.0.4
+  - @justeattakeaway/pie-checkbox@1.4.17
+  - @justeattakeaway/pie-checkbox-group@1.2.19
+  - @justeattakeaway/pie-chip@1.0.24
+  - @justeattakeaway/pie-data-table@0.4.5
+  - @justeattakeaway/pie-divider@1.5.42
+  - @justeattakeaway/pie-dropdown@0.1.6
+  - @justeattakeaway/pie-form-label@1.0.5
+  - @justeattakeaway/pie-icon-with-background@0.4.10
+  - @justeattakeaway/pie-link@1.5.16
+  - @justeattakeaway/pie-list@1.1.3
+  - @justeattakeaway/pie-lottie-player@1.0.5
+  - @justeattakeaway/pie-radio@1.2.13
+  - @justeattakeaway/pie-radio-group@1.2.20
+  - @justeattakeaway/pie-select@0.10.6
+  - @justeattakeaway/pie-skeleton@0.5.2
+  - @justeattakeaway/pie-spinner@1.5.15
+  - @justeattakeaway/pie-switch@2.7.15
+  - @justeattakeaway/pie-tabs@0.1.42
+  - @justeattakeaway/pie-tag@1.1.10
+  - @justeattakeaway/pie-text-input@0.31.6
+  - @justeattakeaway/pie-textarea@0.23.18
+  - @justeattakeaway/pie-thumbnail@1.0.5
+  - @justeattakeaway/pie-toast-provider@1.3.11
+
 ## 1.2.1
 
 ### Patch Changes
