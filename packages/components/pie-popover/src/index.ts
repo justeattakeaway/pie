@@ -414,11 +414,11 @@ export class PiePopover extends PieElement implements PopoverProps {
     }
 
     private _schedulePosition = (): void => {
-        if (isServer || this._positionFrame || !this.isOpen) return;
+        if (isServer || this._positionFrame || !this.isOpen || !this.isConnected) return;
 
         this._positionFrame = requestAnimationFrame(() => {
             this._positionFrame = 0;
-            this._position();
+            if (this.isOpen && this.isConnected) this._position();
         });
     };
 

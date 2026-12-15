@@ -27,6 +27,12 @@ const expectPlacement = async (page: Page, position: string, direction: string) 
     }).toBe(true);
 };
 
+const expectOpenState = async (page: Page, focusedId = 'long-content-0') => {
+    await expect(page.locator('#placement-panel')).toHaveJSProperty('isOpen', true);
+    await expect(page.getByTestId('placement-trigger').locator('button')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByTestId(focusedId).locator('button')).toBeFocused();
+};
+
 test.describe('PiePopover - placement and sizing', () => {
     test('should default to bottom-start and fall back for an invalid placement', async ({ page }) => {
         await loadPlacement(page);
@@ -82,6 +88,238 @@ test.describe('PiePopover - placement and sizing', () => {
         // A resize or scroll signals a moved trigger to the existing positioning lifecycle.
         await page.evaluate(() => window.dispatchEvent(new Event('resize')));
         await expectPlacement(page, 'top-end', 'rtl');
+    });
+
+    test('should update placement through the property and attribute without changing focus or open state', async ({ page }) => {
+        const basePage = await loadPlacement(page);
+        await basePage.listenForEvent('pie-popover-close');
+        await page.getByTestId('long-content-0').locator('button').focus();
+
+        await page.locator('#placement-panel').evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.position = 'top-end';
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'top-end', 'ltr');
+        await expectOpenState(page);
+
+        await page.locator('#placement-panel').evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.setAttribute('position', 'bottom-end');
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'bottom-end', 'ltr');
+        await expectOpenState(page);
+        expect(await basePage.getCapturedEvents()).toEqual([]);
+    });
+
+    test('should reset to the default placement when the position attribute is removed', async ({ page }) => {
+        await loadPlacement(page, 'top-end');
+        await expectPlacement(page, 'top-end', 'ltr');
+        await page.getByTestId('long-content-0').locator('button').focus();
+
+        const errors = await page.locator('#placement-panel').evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            const messages: string[] = [];
+            const originalError = console.error;
+            console.error = (...args: unknown[]) => { messages.push(args.join(' ')); };
+            try {
+                popover.removeAttribute('position');
+                await popover.updateComplete;
+            } finally {
+                console.error = originalError;
+            }
+            return messages;
+        });
+
+        expect(errors).toHaveLength(1);
+        expect(errors[0]).toContain('Invalid value "null"');
+        await expect(page.locator('#placement-panel')).toHaveJSProperty('position', 'bottom-start');
+        await expectPlacement(page, 'bottom-start', 'ltr');
+        await expectOpenState(page);
+    });
+
+    test('should fall back from an invalid runtime value and report it', async ({ page }) => {
+        await loadPlacement(page, 'top-end');
+        await expectPlacement(page, 'top-end', 'ltr');
+        await page.getByTestId('long-content-0').locator('button').focus();
+
+        const errors = await page.locator('#placement-panel').evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            const messages: string[] = [];
+            const originalError = console.error;
+            console.error = (...args: unknown[]) => { messages.push(args.join(' ')); };
+            try {
+                popover.setAttribute('position', 'invalid');
+                await popover.updateComplete;
+            } finally {
+                console.error = originalError;
+            }
+            return messages;
+        });
+        expect(errors).toHaveLength(1);
+        expect(errors[0]).toContain('Invalid value "invalid"');
+        await expect(page.locator('#placement-panel')).toHaveJSProperty('position', 'bottom-start');
+        await expectPlacement(page, 'bottom-start', 'ltr');
+        await expectOpenState(page);
+    });
+
+    test('should use the final placement when multiple changes are batched', async ({ page }) => {
+        await loadPlacement(page);
+        await page.getByTestId('long-content-0').locator('button').focus();
+        await page.locator('#placement-panel').evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.position = 'top-start';
+            popover.setAttribute('position', 'bottom-end');
+            popover.position = 'top-end';
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'top-end', 'ltr');
+        await expectOpenState(page);
+    });
+
+    test('should use a placement changed while closed when reopened', async ({ page }) => {
+        await loadPlacement(page);
+        const panel = page.locator('#placement-panel');
+        const trigger = page.getByTestId('placement-trigger').locator('button');
+        await trigger.focus();
+        await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.isOpen = false;
+            await popover.updateComplete;
+            popover.position = 'top-end';
+            await popover.updateComplete;
+        });
+        await expect(panel.getByTestId('pie-popover')).toBeHidden();
+        await expect(trigger).toBeFocused();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+        await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.isOpen = true;
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'top-end', 'ltr');
+        await expect(trigger).toBeFocused();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    test('should use a placement changed together with opening', async ({ page }) => {
+        await loadPlacement(page);
+        const panel = page.locator('#placement-panel');
+        const trigger = page.getByTestId('placement-trigger').locator('button');
+        await trigger.focus();
+        await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.isOpen = false;
+            await popover.updateComplete;
+            popover.position = 'top-start';
+            popover.isOpen = true;
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'top-start', 'ltr');
+        await expect(trigger).toBeFocused();
+        await expect(panel).toHaveJSProperty('isOpen', true);
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    test('should use a placement changed together with closing on the next opening', async ({ page }) => {
+        await loadPlacement(page);
+        await expectPlacement(page, 'bottom-start', 'ltr');
+        const panel = page.locator('#placement-panel');
+        const trigger = page.getByTestId('placement-trigger').locator('button');
+        await trigger.focus();
+        await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.position = 'top-start';
+            popover.isOpen = false;
+            await popover.updateComplete;
+        });
+        await expect(panel).toHaveJSProperty('position', 'top-start');
+        await expect(panel.getByTestId('pie-popover')).toBeHidden();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+        await expect(trigger).toBeFocused();
+
+        await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.isOpen = true;
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'top-start', 'ltr');
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+        await expect(trigger).toBeFocused();
+    });
+
+    test('should discard a queued placement when closed and position correctly when reopened', async ({ page }) => {
+        await loadPlacement(page);
+        await expectPlacement(page, 'bottom-start', 'ltr');
+        const panel = page.locator('#placement-panel');
+        const trigger = page.getByTestId('placement-trigger').locator('button');
+        await trigger.focus();
+
+        const result = await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            let positionWrites = 0;
+            const observer = new MutationObserver((mutations) => { positionWrites += mutations.length; });
+            observer.observe(popover, { attributes: true, attributeFilter: ['style'] });
+            popover.position = 'top-end';
+            await popover.updateComplete;
+            observer.takeRecords();
+            positionWrites = 0;
+            popover.isOpen = false;
+            await popover.updateComplete;
+            await new Promise<void>((resolve) => { requestAnimationFrame(() => { requestAnimationFrame(() => resolve()); }); });
+            const writes = positionWrites + observer.takeRecords().length;
+            observer.disconnect();
+            return writes;
+        });
+        expect(result).toBe(0);
+        await expect(panel.getByTestId('pie-popover')).toBeHidden();
+        await expect(trigger).toBeFocused();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+        await panel.evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            popover.isOpen = true;
+            await popover.updateComplete;
+        });
+        await expectPlacement(page, 'top-end', 'ltr');
+        await expect(trigger).toBeFocused();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    test('should discard queued placement on disconnection and use the latest value on reconnection', async ({ page }) => {
+        await loadPlacement(page);
+        await expectPlacement(page, 'bottom-start', 'ltr');
+        const trigger = page.getByTestId('placement-trigger').locator('button');
+        await trigger.focus();
+
+        const writes = await page.locator('#placement-panel').evaluate(async (element) => {
+            const popover = element as HTMLElementTagNameMap['pie-popover'];
+            const parent = popover.parentElement;
+            if (!parent) throw new Error('Expected an anchor');
+            let positionWrites = 0;
+            const observer = new MutationObserver((mutations) => { positionWrites += mutations.length; });
+            observer.observe(popover, { attributes: true, attributeFilter: ['style'] });
+            popover.position = 'top-end';
+            await popover.updateComplete;
+            observer.takeRecords();
+            positionWrites = 0;
+            popover.remove();
+            popover.position = 'bottom-end';
+            await popover.updateComplete;
+            await new Promise<void>((resolve) => { requestAnimationFrame(() => { requestAnimationFrame(() => resolve()); }); });
+            const detachedWrites = positionWrites + observer.takeRecords().length;
+            observer.disconnect();
+            parent.append(popover);
+            await popover.updateComplete;
+            return detachedWrites;
+        });
+        expect(writes).toBe(0);
+        await expectPlacement(page, 'bottom-end', 'ltr');
+        await expect(page.locator('#placement-panel')).toHaveJSProperty('isOpen', true);
+        await expect(trigger).toBeFocused();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     });
 
     test('should reposition when direction is set on the popover style', async ({ page }) => {
