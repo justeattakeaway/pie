@@ -102,15 +102,17 @@ npm removes a new trusted publisher if no publish uses it in 2 days, so do each 
 
 **1. Before you merge the PR that adds the package**
 
-On your branch, up to date with `main`:
+On your branch, up to date with `main`, from the root of the repository:
 
 ```bash
-yarn build
+yarn build --filter=@justeattakeaway/pie-<name>
 npm login
-yarn changeset:publish
+npm publish packages/components/pie-<name> --access public
 npm trust github @justeattakeaway/pie-<name> --repo justeattakeaway/pie --file changeset-snapshot-publish.yml --env npm-publish --allow-publish --yes
 npm logout
 ```
+
+`npm publish` publishes only the new package. If `npm trust` cannot find the package, npm does not list it yet. Wait until `npm view @justeattakeaway/pie-<name> version` prints `0.0.0`, then run `npm trust` again.
 
 Then comment `/snapit` on the PR in the next 2 days.
 
