@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.27.6
+
+### Patch Changes
+
+- [Changed] - Updated dropdown to beta ([#3408](https://github.com/justeattakeaway/pie/pull/3408)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.1
+
 ## 5.27.5
 
 ### Patch Changes

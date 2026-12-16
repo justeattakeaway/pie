@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.92.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.1
+
 ## 1.92.0
 
 ### Minor Changes
