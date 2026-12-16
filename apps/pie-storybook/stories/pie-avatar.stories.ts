@@ -79,6 +79,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
                 summary: defaultProps.isSubtle,
             },
         },
+        isUnauthenticated: {
+            description: 'When true, renders the user icon using the unauthenticated styling, ignoring the colour variant and rendering without a background.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.isUnauthenticated,
+            },
+        },
         hasOutline: {
             description: ' When set to true, applies border on the image variant of the pie-avatar.',
             control: 'boolean',
@@ -97,11 +104,12 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
         ?isIcon="${isIcon}"
         ?isSubtle="${isSubtle}"
+        ?isUnauthenticated="${isUnauthenticated}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"
