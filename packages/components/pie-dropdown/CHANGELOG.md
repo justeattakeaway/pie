@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.2.0
+
+### Minor Changes
+
+- [Changed] - Updated Drodown component to Beta ([#3408](https://github.com/justeattakeaway/pie/pull/3408)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
 ## 0.1.6
 
 ### Patch Changes

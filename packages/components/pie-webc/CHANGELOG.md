@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-webc
 
+## 1.3.1
+
+### Patch Changes
+
+- Updated dependencies [[`386b9c2`](https://github.com/justeattakeaway/pie/commit/386b9c233647f9c8b272d5b5bb538bbcc5372f3a)]:
+  - @justeattakeaway/pie-dropdown@0.2.0
+
 ## 1.3.0
 
 ### Minor Changes
