@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.35.2
+
+### Patch Changes
+
+- Updated dependencies [[`6150ede`](https://github.com/justeattakeaway/pie/commit/6150ede668dd4d5c5acb4f08a9c76e6d280c9fec)]:
+  - @justeattakeaway/pie-monorepo-utils@0.9.16
+
 ## 5.35.1
 
 ### Patch Changes
