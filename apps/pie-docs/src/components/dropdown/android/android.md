@@ -463,8 +463,7 @@ The interactions for both the single and multi select are the same in the collap
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/android/interactions-expanded-single-select.svg",
-    alt: "An expanded single select dropdown with the chevron, clear icon, and popover highlighted and numbered.",
-    width: 1032
+    alt: "An expanded single select dropdown with the chevron, clear icon, and popover highlighted and numbered."
 } %}
 
 {% list {
@@ -480,8 +479,7 @@ The interactions for both the single and multi select are the same in the collap
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/android/interactions-expanded-multi-select.svg",
-    alt: "An expanded multi select dropdown with the chip and popover highlighted and numbered.",
-    width: 1032
+    alt: "An expanded multi select dropdown with the chip and popover highlighted and numbered."
 } %}
 
 {% list {
