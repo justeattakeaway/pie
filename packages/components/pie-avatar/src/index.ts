@@ -222,8 +222,8 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         const classes = {
             'c-avatar': true,
             [`c-avatar--${this.size}`]: true,
-            [`c-avatar--${this.variant}`]: true,
-            'c-avatar--subtle': this.isSubtle === true,
+            [`c-avatar--${this.variant}`]: !this.isUnauthenticated,
+            'c-avatar--subtle': !this.isUnauthenticated && this.isSubtle === true,
             'c-avatar--unauthenticated': this.isUnauthenticated === true,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
