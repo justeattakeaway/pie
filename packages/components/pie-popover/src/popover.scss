@@ -2,7 +2,8 @@
 
 :host {
     --popover-background-color: var(--dt-color-container-default);
-    --popover-padding: var(--dt-spacing-b);
+    --popover-padding-block: var(--dt-spacing-b);
+    --popover-padding-inline: var(--dt-spacing-b);
     --popover-border-radius: var(--dt-radius-rounded-c);
     --popover-box-shadow: var(--dt-elevation-below-10);
     --popover-offset: var(--dt-spacing-b);
@@ -23,8 +24,12 @@
     box-sizing: border-box;
     max-block-size: var(--popover-max-block-size, none);
     overflow: auto;
-    scroll-padding: var(--popover-padding);
-    padding: var(--popover-padding);
+    scroll-padding-block: var(--popover-padding-block);
+    scroll-padding-inline: var(--popover-padding-inline);
+    padding-block-start: var(--popover-padding-block);
+    padding-block-end: var(--popover-padding-block);
+    padding-inline-start: var(--popover-padding-inline);
+    padding-inline-end: var(--popover-padding-inline);
     border-radius: var(--popover-border-radius);
     background-color: var(--popover-background-color);
     box-shadow: var(--popover-box-shadow);

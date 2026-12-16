@@ -65,6 +65,32 @@ test.describe('PiePopover - placement and sizing', () => {
     });
 
     (['ltr', 'rtl'] as const).forEach((direction) => {
+        test(`should independently override block and inline padding in ${direction}`, async ({ page }) => {
+            await loadPlacement(page, 'bottom-start', direction);
+            const panel = page.locator('#placement-panel');
+            const surface = panel.getByTestId('pie-popover');
+
+            await expect(surface).toHaveCSS('padding-block-start', '8px');
+            await expect(surface).toHaveCSS('padding-inline-start', '8px');
+
+            await panel.evaluate((element) => { element.style.setProperty('--popover-padding-block', '16px'); });
+            await expect(surface).toHaveCSS('padding-block-start', '16px');
+            await expect(surface).toHaveCSS('padding-block-end', '16px');
+            await expect(surface).toHaveCSS('padding-inline-start', '8px');
+            await expect(surface).toHaveCSS('scroll-padding-block-start', '16px');
+            await expect(surface).toHaveCSS('scroll-padding-block-end', '16px');
+
+            await panel.evaluate((element) => { element.style.setProperty('--popover-padding-inline', '24px'); });
+            await expect(surface).toHaveCSS('padding-inline-start', '24px');
+            await expect(surface).toHaveCSS('padding-inline-end', '24px');
+            await expect(surface).toHaveCSS('scroll-padding-inline-start', '24px');
+            await expect(surface).toHaveCSS('scroll-padding-inline-end', '24px');
+            await expect(surface).toHaveCSS('padding-block-start', '16px');
+            await expectPlacement(page, 'bottom-start', direction);
+        });
+    });
+
+    (['ltr', 'rtl'] as const).forEach((direction) => {
         positions.forEach((position) => {
             test(`should align ${position} to the trigger in ${direction}`, async ({ page }) => {
                 await loadPlacement(page, position, direction);
@@ -408,6 +434,33 @@ test.describe('PiePopover - placement and sizing', () => {
         if (!surfaceBox || !lastBox) throw new Error('Expected the surface and focused control to be visible');
         expect(lastBox.y).toBeGreaterThanOrEqual(surfaceBox.y + 4);
         expect(lastBox.y + lastBox.height).toBeLessThanOrEqual(surfaceBox.y + surfaceBox.height - 3);
+        await page.keyboard.press('Escape');
+        await expect(page.getByTestId('placement-trigger').locator('button')).toBeFocused();
+    });
+
+    test('should keep focused controls visible when custom block padding is applied', async ({ page }) => {
+        await loadPlacement(page);
+        const panel = page.locator('#placement-panel');
+        const surface = panel.getByTestId('pie-popover');
+        await panel.evaluate((element) => { element.style.setProperty('--popover-padding-block', '16px'); });
+
+        const last = page.getByTestId('long-content-9').locator('button');
+        await page.getByTestId('long-content-0').locator('button').focus();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        await expect(last).toBeFocused();
+        await expect.poll(() => surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+        await expect.poll(async () => {
+            const [surfaceBox, lastBox] = await Promise.all([surface.boundingBox(), last.boundingBox()]);
+            return surfaceBox && lastBox ? surfaceBox.y + surfaceBox.height - lastBox.y - lastBox.height : -1;
+        }).toBeGreaterThanOrEqual(15);
         await page.keyboard.press('Escape');
         await expect(page.getByTestId('placement-trigger').locator('button')).toBeFocused();
     });

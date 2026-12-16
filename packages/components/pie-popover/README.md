@@ -65,7 +65,8 @@ Interacting with a popover or its trigger does not request closure of other popo
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `--popover-background-color` | Surface background. | `var(--dt-color-container-default)` |
-| `--popover-padding` | Surface padding. | `var(--dt-spacing-b)` |
+| `--popover-padding-block` | Surface padding on the block axis. | `var(--dt-spacing-b)` |
+| `--popover-padding-inline` | Surface padding on the inline axis. | `var(--dt-spacing-b)` |
 | `--popover-border-radius` | Surface corner radius. | `var(--dt-radius-rounded-c)` |
 | `--popover-box-shadow` | Surface elevation. | `var(--dt-elevation-below-10)` |
 | `--popover-offset` | Gap from the trigger. | `var(--dt-spacing-b)` |
@@ -74,7 +75,7 @@ Interacting with a popover or its trigger does not request closure of other popo
 | `--popover-max-inline-size` | Maximum surface width. | `none` |
 | `--popover-max-block-size` | Maximum surface height; overflowing content scrolls within the surface. | `none` |
 
-Sizing includes surface padding. To constrain a narrow layout, set `--popover-max-inline-size` and, if necessary, reduce `--popover-min-inline-size` as well. Keyboard focus follows normal tab order and focused controls scroll into view.
+Sizing includes surface padding. The padding variables also control the corresponding scroll padding, helping keep focused controls visible. To constrain a narrow layout, set `--popover-max-inline-size` and, if necessary, reduce `--popover-min-inline-size` as well. Keyboard focus follows normal tab order and focused controls scroll into view.
 
 ## Usage Examples
 

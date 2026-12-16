@@ -138,7 +138,7 @@ const VisualTemplate = ({
         'max-width': '--popover-max-inline-size: 180px;',
         'below-min': '--popover-inline-size: 120px; --popover-min-inline-size: 80px;',
         long: '--popover-inline-size: 220px; --popover-max-block-size: 144px;',
-        custom: '--popover-inline-size: 220px; --popover-background-color: var(--dt-color-container-strong); --popover-padding: 24px; --popover-border-radius: 24px; --popover-box-shadow: none; --popover-offset: 20px;',
+        custom: '--popover-inline-size: 220px; --popover-background-color: var(--dt-color-container-strong); --popover-padding-block: 24px; --popover-padding-inline: 24px; --popover-border-radius: 24px; --popover-box-shadow: none; --popover-offset: 20px;',
         clipped: '--popover-inline-size: 220px;',
         scaled: '',
         narrow: '--popover-inline-size: 200px; --popover-max-inline-size: 100%;',

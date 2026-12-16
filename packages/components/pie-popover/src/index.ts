@@ -45,7 +45,8 @@ const interactionPopover = (path: EventTarget[]): PiePopover | undefined => {
  * @event {Event} pie-popover-close - Requests that the consumer sets `isOpen` to `false` after trigger activation, an outside interaction or Escape.
  * @slot - Default slot for popover content.
  * @cssprop [--popover-background-color=var(--dt-color-container-default)] - Surface background.
- * @cssprop [--popover-padding=var(--dt-spacing-b)] - Surface padding.
+ * @cssprop [--popover-padding-block=var(--dt-spacing-b)] - Surface block-axis padding.
+ * @cssprop [--popover-padding-inline=var(--dt-spacing-b)] - Surface inline-axis padding.
  * @cssprop [--popover-border-radius=var(--dt-radius-rounded-c)] - Surface corner radius.
  * @cssprop [--popover-box-shadow=var(--dt-elevation-below-10)] - Surface elevation.
  * @cssprop [--popover-offset=var(--dt-spacing-b)] - Gap from the trigger.
