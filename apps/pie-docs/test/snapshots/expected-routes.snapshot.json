@@ -291,6 +291,7 @@
     "foundations/typography/tokens/alias/wide",
     "foundations/typography/tokens/global",
     "patterns",
+    "patterns/badges",
     "patterns/cookie-banner",
     "patterns/cookie-banner/code",
     "patterns/errors",
