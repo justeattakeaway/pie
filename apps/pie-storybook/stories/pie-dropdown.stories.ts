@@ -3,8 +3,10 @@ import { type Meta } from '@storybook/web-components';
 import { action } from 'storybook/actions';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
+import '@justeattakeaway/pie-webc/components/button';
 import '@justeattakeaway/pie-webc/components/dropdown';
 import '@justeattakeaway/pie-icons-webc/dist/IconPlaceholder.js';
+import '@justeattakeaway/pie-icons-webc/dist/IconRefresh.js';
 import {
     defaultProps,
     sizes,
@@ -54,6 +56,7 @@ const defaultArgs: DropdownStoryProps = {
     name: 'meals',
     label: 'Meal',
     placeholder: 'Select a meal',
+    isExternallyFiltered: false,
     hasSecondaryText: false,
     showLeadingIcon: false,
     options,
@@ -77,6 +80,7 @@ const dropdownTemplate: TemplateFunction<DropdownStoryProps> = ({
     value,
     isMultiselect,
     isSearchable,
+    isExternallyFiltered,
     isLoading,
     disabled,
     required,
@@ -108,6 +112,7 @@ const dropdownTemplate: TemplateFunction<DropdownStoryProps> = ({
             .aria="${ifDefined(aria)}"
             ?isMultiselect="${isMultiselect}"
             ?isSearchable="${isSearchable}"
+            ?isExternallyFiltered="${isExternallyFiltered}"
             ?isLoading="${isLoading}"
             ?disabled="${disabled}"
             ?required="${required}"
@@ -151,9 +156,14 @@ const dropdownStoryMeta: DropdownStoryMeta = {
             defaultValue: { summary: defaultProps.isMultiselect },
         },
         isSearchable: {
-            description: 'When true, the field becomes a text input that filters the options list.',
+            description: 'When true, the field becomes a search input. By default, primary and secondary text are matched case-insensitively.',
             control: 'boolean',
             defaultValue: { summary: defaultProps.isSearchable },
+        },
+        isExternallyFiltered: {
+            description: 'With isSearchable, show application-supplied results in their original order without internal filtering, including in multi-select. Has no effect on non-searchable dropdowns.',
+            control: 'boolean',
+            defaultValue: { summary: false },
         },
         isLoading: {
             description: 'When true, the popover shows a loading state while options are fetched.',
@@ -236,6 +246,122 @@ export const MultiSelectSearchable = createStory<DropdownStoryProps>(dropdownTem
     value: ['pizza'],
     placeholder: 'Search meals',
 });
+
+const externalOptions: DropdownOption[] = [
+    { value: 'pizza', primaryText: 'Pizza' },
+    { value: 'curry', primaryText: 'Curry' },
+    { value: 'brie', primaryText: 'Brie', secondaryText: '200g' },
+];
+
+const externalFilteringTemplate: TemplateFunction<DropdownStoryProps> = ({ isMultiselect, aria }) => {
+    let requestId = 0;
+
+    const onSearch = async (event: CustomEvent<{ searchText: string }>) => {
+        const dropdown = event.currentTarget as HTMLElement & {
+            options: DropdownOption[];
+            isLoading: boolean;
+            noResultsText?: string;
+            value: string | string[];
+        };
+        const currentRequestId = ++requestId;
+        const query = event.detail.searchText.trim().toLowerCase();
+        dropdown.isLoading = !!query;
+        dropdown.noResultsText = query ? 'No results' : 'Start typing to search';
+        action('pie-dropdown-search')(event);
+
+        if (!query) {
+            dropdown.options = [];
+            return;
+        }
+
+        // Simulate an API response; no options are available before a query is made.
+        await new Promise((resolve) => {
+            setTimeout(() => resolve(undefined), 300);
+        });
+        if (currentRequestId !== requestId) return;
+
+        dropdown.options = query === 'cheese'
+            ? [externalOptions[2]]
+            : externalOptions.filter((option) => option.primaryText.toLowerCase().includes(query));
+        dropdown.isLoading = false;
+    };
+    const onClose = (event: CustomEvent) => {
+        requestId += 1;
+        const dropdown = event.currentTarget as HTMLElement & {
+            options: DropdownOption[];
+            isLoading: boolean;
+            noResultsText?: string;
+        };
+        dropdown.options = [];
+        dropdown.isLoading = false;
+        dropdown.noResultsText = 'Start typing to search';
+        action('pie-dropdown-close')(event);
+    };
+    const onOpen = (event: CustomEvent) => {
+        const dropdown = event.currentTarget as HTMLElement & {
+            options: DropdownOption[];
+            isLoading: boolean;
+            noResultsText?: string;
+            value: string | string[];
+        };
+        const selectedValues = Array.isArray(dropdown.value) ? dropdown.value : [dropdown.value];
+        dropdown.options = externalOptions.filter((option) => selectedValues.includes(option.value));
+        dropdown.isLoading = false;
+        dropdown.noResultsText = 'Start typing to search';
+        action('pie-dropdown-open')(event);
+    };
+    const onReset = (event: Event) => {
+        requestId += 1;
+        const dropdown = (event.currentTarget as HTMLFormElement).querySelector('pie-dropdown');
+        queueMicrotask(() => {
+            if (!event.defaultPrevented && dropdown) {
+                dropdown.options = [];
+                dropdown.isLoading = false;
+                dropdown.noResultsText = 'Start typing to search';
+            }
+        });
+    };
+
+    return html`
+        <style>pie-dropdown { width: min(360px, calc(100vw - 32px)); }</style>
+        <p>Options load after you search. Search for "cheese" to find Brie, or search for "pizza" then "curry".</p>
+        <form @reset=${onReset} style="display:flex; flex-direction:row; align-items:flex-end; gap:var(--dt-spacing-d);">
+            <pie-dropdown
+                label="Meal"
+                name="meals"
+                placeholder="Search meals"
+                loadingText="Loading results..."
+                noResultsText="Start typing to search"
+                optionsAvailableText="Options available: {count}"
+                selectedCountText="{count} selected"
+                .options=${[]}
+                .aria=${aria}
+                ?isMultiselect=${isMultiselect}
+                isSearchable
+                isExternallyFiltered
+                @change=${action('change')}
+                @pie-dropdown-open=${onOpen}
+                @pie-dropdown-close=${onClose}
+                @pie-dropdown-search=${onSearch}>
+            </pie-dropdown>
+            <pie-button type="reset" variant="secondary">
+                <icon-refresh slot="icon"></icon-refresh>
+                Reset
+            </pie-button>
+        </form>
+    `;
+};
+
+export const ExternalFiltering = createStory<DropdownStoryProps>(externalFilteringTemplate, defaultArgs)({
+    isSearchable: true,
+    isExternallyFiltered: true,
+}, { controls: { disable: true } });
+
+export const ExternalFilteringMultiSelect = createStory<DropdownStoryProps>(externalFilteringTemplate, defaultArgs)({
+    isMultiselect: true,
+    isSearchable: true,
+    isExternallyFiltered: true,
+}, { controls: { disable: true } });
 
 export const Loading = createStory<DropdownStoryProps>(dropdownTemplate, defaultArgs)({ isLoading: true });
 
