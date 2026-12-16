@@ -823,7 +823,7 @@ const rows = [
         },
         {
             resource: resourceTypes.WEB_COMPONENTS,
-            status: statusTypes.PLANNED,
+            status: webComponentStatuses['pie-dropdown'],
         },
         {
             resource: resourceTypes.VUE,
