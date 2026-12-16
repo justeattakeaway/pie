@@ -121,10 +121,11 @@ export const Placement = createStory<PopoverStoryProps>(PlacementTemplate, { ...
 
 type PopoverVisualStoryProps = PopoverStoryProps & {
     scenario: 'default' | 'short' | 'wide' | 'fixed' | 'min-width' | 'max-width' | 'below-min' | 'long' | 'custom' | 'clipped' | 'scaled' | 'narrow';
+    caption?: string;
 };
 
 const VisualTemplate = ({
-    position, isOpen, triggerType, scenario,
+    position, isOpen, triggerType, scenario, caption,
 }: PopoverVisualStoryProps) => {
     const isLong = scenario === 'long';
     const isClipped = scenario === 'clipped';
@@ -194,8 +195,13 @@ const VisualTemplate = ({
                 margin: 0;
                 overflow-wrap: anywhere;
             }
+            .popoverVisual-caption {
+                margin: 0 0 var(--dt-spacing-b);
+                color: var(--dt-color-content-subdued);
+            }
         </style>
         <div class="popoverVisual">
+            ${caption ? html`<p class="popoverVisual-caption" data-test-id="visual-caption">${caption}</p>` : nothing}
             <div class="popoverVisual-anchor ${isClipped ? 'is-clipped' : ''} ${scenario === 'scaled' ? 'is-scaled' : ''}" data-test-id="visual-anchor">
                 ${trigger}
                 <pie-popover id="visual-panel" trigger="visual-trigger" position=${position} ?isOpen=${isOpen} style=${surfaceStyles[scenario]}>
@@ -210,4 +216,5 @@ export const Visual = createStory<PopoverVisualStoryProps>(VisualTemplate, {
     ...defaultArgs,
     isOpen: true,
     scenario: 'default',
+    caption: '',
 })({}, { bgColor: 'background-subtle' });

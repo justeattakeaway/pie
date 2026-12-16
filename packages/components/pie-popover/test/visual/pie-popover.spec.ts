@@ -6,6 +6,18 @@ const positions = ['bottom-start', 'bottom-end', 'top-start', 'top-end'] as cons
 const DESKTOP = { widths: [1280], enableJavaScript: true };
 const MOBILE = { widths: [360], enableJavaScript: true };
 
+const placementDescriptions: Record<typeof positions[number], string> = {
+    'bottom-start': 'below the trigger aligned to its start edge',
+    'bottom-end': 'below the trigger aligned to its end edge',
+    'top-start': 'above the trigger aligned to its start edge',
+    'top-end': 'above the trigger aligned to its end edge',
+};
+
+/** Caption rendered into the fixture so a snapshot identifies its own placement. */
+const placementCaption = (position: typeof positions[number], direction: 'ltr' | 'rtl') => (
+    `${position} - ${placementDescriptions[position]} - ${direction}`
+);
+
 const loadVisual = async (
     page: Page,
     args: Record<string, unknown> = {},
@@ -60,17 +72,17 @@ const expectPlacement = async (page: Page, position: string, direction: 'ltr' | 
 
 test.describe('PiePopover - Visual tests', () => {
     test('should display the closed trigger without a surface', async ({ page }) => {
-        await loadVisual(page, { isOpen: false });
+        await loadVisual(page, { isOpen: false, caption: 'closed - no surface' });
         await percySnapshot(page, 'PiePopover - Closed - ltr', DESKTOP);
     });
 
     (['light', 'dark'] as const).forEach((mode) => {
         (['ltr', 'rtl'] as const).forEach((direction) => {
             positions.forEach((position) => {
-                test(`should display content-sized ${position} in ${direction} and ${mode} mode`, async ({ page }) => {
-                    await loadVisual(page, { position }, direction, mode);
+                test(`should display the surface ${placementDescriptions[position]} in ${direction} and ${mode} mode`, async ({ page }) => {
+                    await loadVisual(page, { position, caption: placementCaption(position, direction) }, direction, mode);
                     await expectPlacement(page, position, direction);
-                    await percySnapshot(page, `PiePopover - ${position} - ${direction} - ${mode}`, DESKTOP);
+                    await percySnapshot(page, `PiePopover - ${position} (${placementDescriptions[position]}) - ${direction} - ${mode}`, DESKTOP);
                 });
             });
         });
@@ -91,7 +103,7 @@ test.describe('PiePopover - Visual tests', () => {
 
     scenarios.forEach(({ id, name, width }) => {
         test(`should display ${name}`, async ({ page }) => {
-            await loadVisual(page, { scenario: id });
+            await loadVisual(page, { scenario: id, caption: name });
             const surface = page.locator('#visual-panel').getByTestId('pie-popover');
             if (width) await expect(surface).toHaveCSS('width', width);
             if (id === 'wide') {
@@ -115,12 +127,16 @@ test.describe('PiePopover - Visual tests', () => {
     });
 
     test('should display an icon-button trigger and aligned surface', async ({ page }) => {
-        await loadVisual(page, { triggerType: 'icon-button', position: 'bottom-end' });
-        await percySnapshot(page, 'PiePopover - Icon button trigger - bottom-end - ltr', DESKTOP);
+        await loadVisual(page, {
+            triggerType: 'icon-button',
+            position: 'bottom-end',
+            caption: placementCaption('bottom-end', 'ltr'),
+        });
+        await percySnapshot(page, `PiePopover - Icon button trigger - bottom-end (${placementDescriptions['bottom-end']}) - ltr`, DESKTOP);
     });
 
     test('should display a focused control after scrolling constrained content', async ({ page }) => {
-        await loadVisual(page, { scenario: 'long' });
+        await loadVisual(page, { scenario: 'long', caption: 'scrolled keyboard focus' });
         await page.getByTestId('visual-trigger').locator('button').focus();
         await page.keyboard.press('Tab');
         await expect(page.getByTestId('visual-option-0').locator('button')).toBeFocused();
@@ -158,7 +174,11 @@ test.describe('PiePopover - Visual tests', () => {
     (['ltr', 'rtl'] as const).forEach((direction) => {
         test(`should display a constrained popover at a narrow viewport in ${direction} @mobile`, async ({ page }) => {
             await page.setViewportSize({ width: 360, height: 800 });
-            await loadVisual(page, { scenario: 'narrow', position: 'bottom-end' }, direction);
+            await loadVisual(page, {
+                scenario: 'narrow',
+                position: 'bottom-end',
+                caption: placementCaption('bottom-end', direction),
+            }, direction);
             await expectPlacement(page, 'bottom-end', direction);
             const [trigger, surface] = await Promise.all([
                 page.getByTestId('visual-trigger').boundingBox(),
