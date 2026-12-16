@@ -80,7 +80,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
             },
         },
         isUnauthenticated: {
-            description: 'When true, renders the user icon using the unauthenticated treatment, ignoring the colour variant and rendering without a background.',
+            description: 'When true, renders the user icon using the unauthenticated styling, ignoring the colour variant and rendering without a background.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.isUnauthenticated,

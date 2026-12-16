@@ -67,7 +67,7 @@ export interface AvatarProps {
     isSubtle?: boolean;
 
     /**
-    * When true, renders the avatar with the user icon using the unauthenticated treatment.
+    * When true, renders the avatar with the user icon using the unauthenticated styling.
     */
     isUnauthenticated?: boolean;
 
