@@ -1,0 +1,182 @@
+[
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n    >\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Box, Colour=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"circle\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Circle, Colour=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"pill\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Pill, Colour=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"text\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Text, Colour=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"star\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=1 Star, Colour=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"star\"\n     stars={5}>\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=5 Stars, Colour=Default"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     variant=\"strong\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Box, Colour=Strong"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"circle\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Circle, Colour=Strong"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"pill\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Pill, Colour=Strong"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"text\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Text, Colour=Strong"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=1 Star, Colour=Strong"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"strong\"\n     stars={5}>\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=5 Stars, Colour=Strong"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     variant=\"subtle\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Box, Colour=Subtle"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"circle\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Circle, Colour=Subtle"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"pill\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Pill, Colour=Subtle"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"text\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=Text, Colour=Subtle"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=1 Star, Colour=Subtle"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=44012-20540",
+    "nodeId": "44012:20540",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
+    "success": true,
+    "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"subtle\"\n     stars={5}>\n</PieSkeleton>",
+    "language": "React",
+    "propertyCombinationLabel": "Type=5 Stars, Colour=Subtle"
+  }
+]

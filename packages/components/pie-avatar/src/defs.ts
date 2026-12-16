@@ -1,6 +1,8 @@
 import { type ComponentDefaultProps } from '@justeattakeaway/pie-webc-core';
 
 export const tags = ['a', 'button', 'div'] as const;
+export const sizes = ['xxsmall', 'xsmall', 'small', 'medium', 'large'] as const;
+export const variants = ['neutral', 'brand-01', 'brand-03', 'brand-04', 'brand-05', 'brand-06', 'brand-08'] as const;
 
 type AriaProps = {
     /**
@@ -29,11 +31,55 @@ export interface AvatarProps {
      */
     src?: string;
 
+    /**
+     * When true, always renders the user icon, even if label and src are provided.
+     */
+    isIcon?: boolean;
+
+    /**
+    * The size of the component.
+    */
+    size?: typeof sizes[number];
+
+    /**
+    * The URL that the hyperlink should point to
+    */
+    href?: string;
+
+    /**
+     * Where to display the linked URL such as _self, _blank, _parent or _top
+     */
+    target?: string;
+
+    /**
+     * What the relationship of the linked URL is
+     */
+    rel?: string;
+
+    /**
+    * The colour variant of the component.
+    */
+    variant?: typeof variants[number];
+
+    /**
+    * When true, renders the avatar with the subtle colour treatment.
+    */
+    isSubtle?: boolean;
+
+    /**
+     * When set to true, applies border on the image variant of the pie-avatar.
+     */
+    hasOutline?: boolean
 }
 
-export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria'>>;
+export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria' | 'href' | 'rel' | 'target'>>;
 export const defaultProps: DefaultProps = {
     tag: 'div',
+    isIcon: false,
+    size: 'small',
+    variant: 'neutral',
+    isSubtle: false,
+    hasOutline: false,
 };
 
 export type Initials = {

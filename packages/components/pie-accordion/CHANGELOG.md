@@ -1,5 +1,36 @@
 # @justeattakeaway/pie-accordion
 
+## 1.0.8
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-divider@1.5.42
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
+## 1.0.7
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-divider@1.5.41
+  - @justeattakeaway/pie-webc-core@22.1.2
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
+## 1.0.6
+
+### Patch Changes
+
+- [Added] - Added the `repository` field to `package.json`, so npm links to the source code. ([#3370](https://github.com/justeattakeaway/pie/pull/3370)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-divider@1.5.40
+
 ## 1.0.5
 
 ### Patch Changes

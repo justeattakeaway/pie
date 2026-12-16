@@ -68,6 +68,16 @@ Place labels in the trailing position by default. Use a leading label when the d
   {% endcontentItem %}
 {% endcontentLayout %}
 
+### Secondary text
+
+Use when additional information is needed to clarify information for the user.
+
+{% contentPageImage {
+    src:"../../../assets/img/components/checkbox-apps/modifiers-secondary-text.svg",
+    alt: "A checkbox with secondary text.",
+    width: "120px"
+} %}
+
 ### Assistive text
 
 Assistive text is used where needed to provide additional information or error / success messaging. The assistive text is always used for an error state to provide the user with the information required to complete the form element.
@@ -114,8 +124,9 @@ If there is a Checkbox grouping, they can be laid out vertically or horizontally
 
 ## Content
 
-### Checkbox labels
+### Label
 
+- Use sentence case.
 - Always use clear and concise labels for Checkboxes.
 - Be explicit about the results that will follow if the Checkbox is selected.
 
@@ -134,15 +145,17 @@ If there is a Checkbox grouping, they can be laid out vertically or horizontally
     ]
 } %}
 
-### Overflow
+---
 
-- If you are tight on space, consider rewording the label.
-- Long labels may wrap to a second line, and this is preferable to truncation - text should wrap beneath the Checkbox so the control and label are top aligned.
+## Overflow
+
+- If you are tight on space, consider rewording the label and secondary text.
+- Long label and secondary text may wrap to a second line, and this is preferable to truncation - text should wrap beneath the Checkbox so the control and label are top aligned.
   
 {% contentPageImage {
     src:"../../../assets/img/components/checkbox-apps/overflow.svg",
-    alt: "Checkbox with a label that wraps to a second line.",
-    width: "221px"
+    alt: "Checkbox component with overflowing label and secondary text.",
+    width: "300px"
 } %}
 
 ---

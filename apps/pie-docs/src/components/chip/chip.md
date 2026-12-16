@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: Chip
     parent: Components
-    order: 15
+    order: 13
     url: /components/chip/
 permalink: false
 ---

@@ -1,5 +1,17 @@
 # @justeattakeaway/pie-components-config
 
+## 0.21.8
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+## 0.21.7
+
+### Patch Changes
+
+- [Added] - Added the `repository` field to `package.json`, so npm links to the source code. ([#3370](https://github.com/justeattakeaway/pie/pull/3370)) by [@siggerzz](https://github.com/siggerzz)
+
 ## 0.21.6
 
 ### Patch Changes

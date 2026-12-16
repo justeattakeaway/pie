@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: Notification
     parent: Components
-    order: 30
+    order: 32
     url: /components/notification/
 permalink: false
 ---

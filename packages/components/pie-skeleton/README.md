@@ -40,21 +40,20 @@ A skeleton is a placeholder shape shown while content loads. It reserves the spa
 
 | Prop | Options | Description | Default |
 |------|---------|-------------|---------|
-| `variant` | `"box"`, `"circle"`, `"pill"`, `"text"`, `"star"` | The shape the skeleton draws. | `"box"` |
-| `backgroundColor` | `"default"`, `"strong"`, `"subtle"` | The background colour. `"strong"` is darker (for nested levels) and `"subtle"` is lighter (for nested levels or darker surfaces). | `"default"` |
-| `width` | An absolute value (e.g. `"120px"`) or a percentage of the container (e.g. `"50%"`) | The width of the skeleton. Ignored by the `circle` and `star` variants. | — |
-| `height` | Depends on the variant (see below) | The height of the skeleton. | — |
-| `lines` | A number between 1 and 10 | The number of text lines to draw. Applies to the `text` variant only. Values outside the range are clamped, and non-numeric values fall back to `1`. | `1` |
-| `stars` | A number between 1 and 10 | The number of stars to draw. Applies to the `star` variant only. Values outside the range are clamped, and non-numeric values fall back to `1`. | `1` |
-| `borderRadius` | `"radius-rounded-none"`, `"radius-rounded-a"` to `"radius-rounded-g"` | The corner radius of the `box` variant, as a radius token identifier. Ignored by the other variants. | `"radius-rounded-b"` |
-| `aspectRatio` | `"1by1"`, `"4by3"`, `"16by9"`, `"3by4"`, `"9by16"` | The aspect ratio of the `box` variant. Ignored when both `width` and `height` are set. | `"1by1"` |
-| `isResponsive` | `true`, `false` | When true, a `pill` with a `button-*` height switches to the wide button height above the `md` breakpoint, like `pie-button`. Ignored otherwise by other skeleton variants. | `false` |
+| `shape` | `"box"`, `"circle"`, `"pill"`, `"text"`, `"star"` | The shape the skeleton draws. | `"box"` |
+| `variant` | `"default"`, `"strong"`, `"subtle"` | The skeleton colour. `"strong"` is darker (for nested levels) and `"subtle"` is lighter (for nested levels or darker surfaces). | `"default"` |
+| `height` | Depends on the shape (see below) | The height of the skeleton. The width is set on the host element instead (see [Sizing](#sizing)). | — |
+| `lines` | A number between 1 and 10 | The number of text lines to draw. Applies to the `text` shape only. Values outside the range are clamped, and non-numeric values fall back to `1`. | `1` |
+| `stars` | A number between 1 and 10 | The number of stars to draw. Applies to the `star` shape only. Values outside the range are clamped, and non-numeric values fall back to `1`. | `1` |
+| `borderRadius` | `"radius-rounded-none"`, `"radius-rounded-a"` to `"radius-rounded-g"` | The corner radius of the `box` shape, as a radius token identifier. Ignored by the other shapes. | `"radius-rounded-b"` |
+| `aspectRatio` | `"1by1"`, `"4by3"`, `"16by9"`, `"3by4"`, `"9by16"` | The aspect ratio of the `box` shape. Ignored when `height` is set. | `"1by1"` |
+| `isResponsive` | `true`, `false` | When true, a `pill` with a `button-*` height switches to the wide button height above the `md` breakpoint, like `pie-button`. Ignored otherwise by other skeleton shapes. | `false` |
 
 #### `height`
 
-The accepted `height` values depend on the variant:
+The accepted `height` values depend on the shape:
 
-| `variant` | Accepted `height` values | Examples |
+| `shape` | Accepted `height` values | Examples |
 |-----------|--------------------------|----------|
 | `box` | Absolute, percentage, spacing identifier | `"40px"`, `"50%"`, `"spacing-e"` |
 | `circle` | Absolute, percentage, spacing identifier | `"80px"`, `"spacing-i"` |
@@ -66,15 +65,33 @@ The accepted `height` values depend on the variant:
 - **Typography identifiers** are the meaningful part of a typography token, e.g. `"font-body-l"` for `--dt-font-body-l-size`. The gap between lines comes from the token's line height, so the skeleton matches the real text.
 - **`button-*` sizes** match the equivalent `pie-button` size: `"button-xsmall"`, `"button-small-productive"`, `"button-small-expressive"`, `"button-medium"` and `"button-large"`.
 
-When `height` is missing, or is a value the variant doesn't accept, the variant falls back to a default:
+When `height` is missing, or is a value the shape doesn't accept, the shape falls back to a default:
 
-| `variant` | Default height |
+| `shape` | Default height |
 |-----------|----------------|
-| `box` | `width: 100%` with a 1:1 ratio |
-| `circle` | `width: 100%` with a 1:1 ratio |
+| `box` | Fills the container width with a 1:1 ratio |
+| `circle` | Fills the container width with a 1:1 ratio |
 | `pill` | `"button-medium"` |
 | `star` | `"spacing-e"` (24px) |
 | `text` | `"font-body-l"` |
+
+#### Sizing
+
+The **height** is a prop. The **width** is not: set it on the host element (a `style` or a class). 
+
+This makes the skeleton size the same way a plain `<div>` would in the same container, regardless of the parent's `display` mode.
+
+```html
+<!-- A fixed width -->
+<pie-skeleton shape="box" height="40px" style="width: 120px;"></pie-skeleton>
+
+<!-- A percentage of the container -->
+<pie-skeleton shape="text" height="font-body-l" style="width: 50%;"></pie-skeleton>
+```
+
+The `circle` width follows its height (it stays 1:1) and the `star` width follows its stars, so neither needs a width. A row of stars never shrinks below the width its stars occupy, so a smaller width can't clip them.
+
+Because the host is a normal block element, it fills its container by default (like a `<div>`). Inside a flex or grid container it sizes to its content unless you set a width, so set the width on the host when the container does not stretch its items (for example, a flex container with `align-items: flex-start`).
 
 ### Slots
 
@@ -99,10 +116,10 @@ import '@justeattakeaway/pie-webc/components/skeleton.js'
 
 ```html
 <!-- pass js file into <script> tag -->
-<pie-skeleton variant="box" height="200px"></pie-skeleton>
-<pie-skeleton variant="text" height="font-body-l" lines="3"></pie-skeleton>
-<pie-skeleton variant="star" stars="5"></pie-skeleton>
-<pie-skeleton variant="pill" height="button-medium"></pie-skeleton>
+<pie-skeleton shape="box" height="200px" style="width: 200px;"></pie-skeleton>
+<pie-skeleton shape="text" height="font-body-l" lines="3"></pie-skeleton>
+<pie-skeleton shape="star" stars="5"></pie-skeleton>
+<pie-skeleton shape="pill" height="button-medium"></pie-skeleton>
 <script type="module" src="/main.js"></script>
 ```
 
@@ -112,7 +129,7 @@ import '@justeattakeaway/pie-webc/components/skeleton.js'
 // Vue templates (using Nuxt 3)
 import '@justeattakeaway/pie-webc/components/skeleton.js';
 
-<pie-skeleton variant="box" height="200px"></pie-skeleton>
+<pie-skeleton shape="box" height="200px"></pie-skeleton>
 ```
 
 **For React Applications:**
@@ -120,7 +137,7 @@ import '@justeattakeaway/pie-webc/components/skeleton.js';
 ```jsx
 import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js';
 
-<PieSkeleton variant="box" height="200px"></PieSkeleton>
+<PieSkeleton shape="box" height="200px"></PieSkeleton>
 ```
 
 ## Avoiding layout shift
@@ -138,7 +155,7 @@ A skeleton's job is to reserve the space of the content it stands in for, so the
 
 A skeleton is a visual placeholder with no meaning on its own. To keep the loading state clear for everyone, `pie-skeleton`:
 
-- **Is hidden from assistive technology**. (`aria-hidden="true"`) is set for every variant. A single shape (a line, a box, a circle) has no meaning on its own, so if each one were announced as "loading", a card with five skeletons would announce "loading" five times. The loading state is announced once by the container that owns the content, not by the shapes. Treating every variant the same way also keeps the behaviour predictable: no shape is ever announced, rather than only some.
+- **Is hidden from assistive technology**. (`aria-hidden="true"`) is set for every shape. A single shape (a line, a box, a circle) has no meaning on its own, so if each one were announced as "loading", a card with five skeletons would announce "loading" five times. The loading state is announced once by the container that owns the content, not by the shapes. Treating every shape the same way also keeps the behaviour predictable: no shape is ever announced, rather than only some.
 - **Is not focusable and does not handle keyboard events**. There is nothing to act on, and a focusable element hidden from assistive technology would create an empty focus stop for keyboard and screen reader users.
 - **Disables pointer events**. (`pointer-events: none`) is set, so a placeholder can't be clicked by mistake and clicks are ignored.
 - **Removes the shimmer animation** when the user requests reduced motion (`prefers-reduced-motion: reduce`), showing a static placeholder instead. The static shape is still a clear cue that content is loading.
@@ -171,8 +188,8 @@ A loading region owns the skeletons, announces the loading state once with a vis
   <p class="is-visuallyHidden" aria-live="polite">Loading restaurants</p>
 
   <div class="restaurant">
-    <pie-skeleton variant="circle" height="40px"></pie-skeleton>
-    <pie-skeleton variant="text" height="font-body-l" lines="2"></pie-skeleton>
+    <pie-skeleton shape="circle" height="40px"></pie-skeleton>
+    <pie-skeleton shape="text" height="font-body-l" lines="2"></pie-skeleton>
   </div>
 </section>
 ```

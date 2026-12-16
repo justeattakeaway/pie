@@ -1,5 +1,52 @@
 # @justeattakeaway/pie-pagination
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-button@1.17.0
+  - @justeattakeaway/pie-icon-button@2.9.0
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
+## 0.3.2
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-button@1.16.4
+  - @justeattakeaway/pie-icon-button@2.8.7
+  - @justeattakeaway/pie-webc-core@22.1.2
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [[`31ebe71`](https://github.com/justeattakeaway/pie/commit/31ebe715f3e5971b13cbf7cffb7aa7c2d42364c1)]:
+  - @justeattakeaway/pie-button@1.16.3
+
+## 0.3.0
+
+### Minor Changes
+
+- [Added] - `aria.previousPage`, `aria.nextPage` and `aria.page` props so the pagination control labels can be localised ([#3367](https://github.com/justeattakeaway/pie/pull/3367)) by [@nindyahapsari](https://github.com/nindyahapsari)
+
+  [Changed] - The previous, next and page-number controls no longer use hardcoded English aria labels; provide the labels via the `aria` props
+  [Changed] - `aria`, `aria.previousPage` and `aria.nextPage` are now required props, as the icon buttons have no visible text
+  [Changed] - Removed the hardcoded "Pagination" default for `aria.label`; the `<nav>` landmark has no accessible name unless provided
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-button@1.16.2
+  - @justeattakeaway/pie-icon-button@2.8.6
+
 ## 0.2.1
 
 ### Patch Changes

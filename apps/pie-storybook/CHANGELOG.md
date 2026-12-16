@@ -1,5 +1,87 @@
 # Changelog
 
+## 1.92.0
+
+### Minor Changes
+
+- [Added] - Added a controlled popover with PIE trigger support, accessible dismissal behaviour and a token-based surface. ([#3388](https://github.com/justeattakeaway/pie/pull/3388)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - Added `aria.controls` support to `pie-button`.
+  [Added] - Added `aria.controlsElement` to PIE button and icon button for cross-shadow ARIA relationships.
+  [Added] - Added a shared `syncAriaControls` utility for interactive elements.
+  [Fixed] - PIE button and icon-button hosts now forward programmatic focus to their internal interactive elements when shadow-root focus delegation is unavailable.
+  [Fixed] - Connected PIE popover triggers to their controlled surface without invalid cross-shadow ID references.
+  [Fixed] - Prevented closed or unrelated popovers from moving focus when Escape is pressed.
+  [Fixed] - Isolated popover interactions and protected shared trigger ownership.
+  [Changed] - Improved popover trigger lookup on pages with many elements.
+
+### Patch Changes
+
+- [Added] - An npm setup section in the contribution guide, for new packages. ([#3381](https://github.com/justeattakeaway/pie/pull/3381)) by [@siggerzz](https://github.com/siggerzz)
+
+  [Changed] - The CI Tooling page says that snapshots publish with trusted publishing, and what to do when a package is not on npm yet.
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14)]:
+  - @justeattakeaway/pie-webc@1.3.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
+## 1.91.1
+
+### Patch Changes
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-webc@1.2.1
+  - @justeattakeaway/pie-css@1.9.4
+  - @justeat/pie-design-tokens@7.16.1
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
+## 1.91.0
+
+### Minor Changes
+
+- [Added] - Popover scaffolding ([#3386](https://github.com/justeattakeaway/pie/pull/3386)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+### Patch Changes
+
+- Updated dependencies [[`2ea3994`](https://github.com/justeattakeaway/pie/commit/2ea39948c3f0f8c99da165f24d576ec3e6e67fe9)]:
+  - @justeattakeaway/pie-webc@1.2.0
+
+## 1.90.11
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.8
+
+## 1.90.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.7
+
+## 1.90.9
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-webc@1.1.6
+
+## 1.90.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.5
+
+## 1.90.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.4
+
 ## 1.90.6
 
 ### Patch Changes

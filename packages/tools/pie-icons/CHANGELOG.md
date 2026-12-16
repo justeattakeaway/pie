@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.35.2
+
+### Patch Changes
+
+- Updated dependencies [[`6150ede`](https://github.com/justeattakeaway/pie/commit/6150ede668dd4d5c5acb4f08a9c76e6d280c9fec)]:
+  - @justeattakeaway/pie-monorepo-utils@0.9.16
+
+## 5.35.1
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-monorepo-utils@0.9.15
+
 ## 5.35.0
 
 ### Minor Changes

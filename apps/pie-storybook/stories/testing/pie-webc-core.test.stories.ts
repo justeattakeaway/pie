@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import '@justeattakeaway/pie-webc/components/button';
 import '@justeattakeaway/pie-webc-core/src/test/functions/dispatchCustomEvent/MockComponent';
+import '@justeattakeaway/pie-webc-core/src/test/functions/syncAriaControls/MockComponent';
 import '@justeattakeaway/pie-webc-core/src/test/mixins/formControlMixin/MockComponent';
 import '@justeattakeaway/pie-webc-core/src/test/mixins/delegatesFocusMixin/MockComponent';
 import { EXPECTED_MOCK_EVENT_MESSAGE } from '@justeattakeaway/pie-webc-core/src/test/functions/dispatchCustomEvent/constants';
@@ -10,6 +11,8 @@ import { EXPECTED_MOCK_EVENT_MESSAGE } from '@justeattakeaway/pie-webc-core/src/
 export default {
     title: 'webc-core',
 };
+
+export const SyncAriaControls = () => html`<sync-aria-controls-mock></sync-aria-controls-mock>`;
 
 /**
  * Story for testing the dispatchCustomEvent functionality
@@ -27,6 +30,17 @@ export const DispatchCustomEvent = () => {
 };
 
 DispatchCustomEvent.storyName = 'Dispatch Custom Event Mock';
+
+/**
+ * Story for testing the cancelable option of dispatchCustomEvent
+ */
+export const DispatchCancelableCustomEvent = () => html`
+    <dispatch-custom-event-mock
+        cancelable
+    ></dispatch-custom-event-mock>
+`;
+
+DispatchCancelableCustomEvent.storyName = 'Dispatch Cancelable Custom Event Mock';
 
 /**
  * Story for testing the dispatchCustomEvent functionality

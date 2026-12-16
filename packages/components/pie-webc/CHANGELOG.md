@@ -1,5 +1,198 @@
 # @justeattakeaway/pie-webc
 
+## 1.3.0
+
+### Minor Changes
+
+- [Added] - Added a controlled popover with PIE trigger support, accessible dismissal behaviour and a token-based surface. ([#3388](https://github.com/justeattakeaway/pie/pull/3388)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - Added `aria.controls` support to `pie-button`.
+  [Added] - Added `aria.controlsElement` to PIE button and icon button for cross-shadow ARIA relationships.
+  [Added] - Added a shared `syncAriaControls` utility for interactive elements.
+  [Fixed] - PIE button and icon-button hosts now forward programmatic focus to their internal interactive elements when shadow-root focus delegation is unavailable.
+  [Fixed] - Connected PIE popover triggers to their controlled surface without invalid cross-shadow ID references.
+  [Fixed] - Prevented closed or unrelated popovers from moving focus when Escape is pressed.
+  [Fixed] - Isolated popover interactions and protected shared trigger ownership.
+  [Changed] - Improved popover trigger lookup on pages with many elements.
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`f0cd1ab`](https://github.com/justeattakeaway/pie/commit/f0cd1ab5597b340b8e317c7cd06b17e7e0e9c3cb), [`f81f4ca`](https://github.com/justeattakeaway/pie/commit/f81f4cae1fd1165e95a51f1deefabaa6ce48f42c), [`49965a2`](https://github.com/justeattakeaway/pie/commit/49965a23867d5235edabb66770d652a4a6fb9f9b)]:
+  - @justeattakeaway/pie-popover@0.2.0
+  - @justeattakeaway/pie-button@1.17.0
+  - @justeattakeaway/pie-icon-button@2.9.0
+  - @justeattakeaway/pie-avatar@0.11.0
+  - @justeattakeaway/pie-cookie-banner@1.12.8
+  - @justeattakeaway/pie-modal@1.27.23
+  - @justeattakeaway/pie-pagination@0.3.3
+  - @justeattakeaway/pie-toast@1.2.14
+  - @justeattakeaway/pie-notification@1.0.9
+  - @justeattakeaway/pie-tooltip@0.8.6
+  - @justeattakeaway/pie-accordion@1.0.8
+  - @justeattakeaway/pie-assistive-text@1.0.23
+  - @justeattakeaway/pie-breadcrumb@1.0.25
+  - @justeattakeaway/pie-card@2.0.4
+  - @justeattakeaway/pie-checkbox@1.4.17
+  - @justeattakeaway/pie-checkbox-group@1.2.19
+  - @justeattakeaway/pie-chip@1.0.24
+  - @justeattakeaway/pie-data-table@0.4.5
+  - @justeattakeaway/pie-divider@1.5.42
+  - @justeattakeaway/pie-dropdown@0.1.6
+  - @justeattakeaway/pie-form-label@1.0.5
+  - @justeattakeaway/pie-icon-with-background@0.4.10
+  - @justeattakeaway/pie-link@1.5.16
+  - @justeattakeaway/pie-list@1.1.3
+  - @justeattakeaway/pie-lottie-player@1.0.5
+  - @justeattakeaway/pie-radio@1.2.13
+  - @justeattakeaway/pie-radio-group@1.2.20
+  - @justeattakeaway/pie-select@0.10.6
+  - @justeattakeaway/pie-skeleton@0.5.2
+  - @justeattakeaway/pie-spinner@1.5.15
+  - @justeattakeaway/pie-switch@2.7.15
+  - @justeattakeaway/pie-tabs@0.1.42
+  - @justeattakeaway/pie-tag@1.1.10
+  - @justeattakeaway/pie-text-input@0.31.6
+  - @justeattakeaway/pie-textarea@0.23.18
+  - @justeattakeaway/pie-thumbnail@1.0.5
+  - @justeattakeaway/pie-toast-provider@1.3.11
+
+## 1.2.1
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-accordion@1.0.7
+  - @justeattakeaway/pie-assistive-text@1.0.22
+  - @justeattakeaway/pie-avatar@0.10.1
+  - @justeattakeaway/pie-breadcrumb@1.0.24
+  - @justeattakeaway/pie-button@1.16.4
+  - @justeattakeaway/pie-card@2.0.3
+  - @justeattakeaway/pie-checkbox@1.4.16
+  - @justeattakeaway/pie-checkbox-group@1.2.18
+  - @justeattakeaway/pie-chip@1.0.23
+  - @justeattakeaway/pie-cookie-banner@1.12.7
+  - @justeattakeaway/pie-data-table@0.4.4
+  - @justeattakeaway/pie-divider@1.5.41
+  - @justeattakeaway/pie-dropdown@0.1.5
+  - @justeattakeaway/pie-form-label@1.0.4
+  - @justeattakeaway/pie-icon-button@2.8.7
+  - @justeattakeaway/pie-icon-with-background@0.4.9
+  - @justeattakeaway/pie-link@1.5.15
+  - @justeattakeaway/pie-list@1.1.2
+  - @justeattakeaway/pie-lottie-player@1.0.4
+  - @justeattakeaway/pie-modal@1.27.22
+  - @justeattakeaway/pie-notification@1.0.8
+  - @justeattakeaway/pie-pagination@0.3.2
+  - @justeattakeaway/pie-popover@0.1.1
+  - @justeattakeaway/pie-radio@1.2.12
+  - @justeattakeaway/pie-radio-group@1.2.19
+  - @justeattakeaway/pie-select@0.10.5
+  - @justeattakeaway/pie-skeleton@0.5.1
+  - @justeattakeaway/pie-spinner@1.5.14
+  - @justeattakeaway/pie-switch@2.7.14
+  - @justeattakeaway/pie-tabs@0.1.41
+  - @justeattakeaway/pie-tag@1.1.9
+  - @justeattakeaway/pie-text-input@0.31.5
+  - @justeattakeaway/pie-textarea@0.23.17
+  - @justeattakeaway/pie-thumbnail@1.0.4
+  - @justeattakeaway/pie-toast@1.2.13
+  - @justeattakeaway/pie-toast-provider@1.3.10
+  - @justeattakeaway/pie-tooltip@0.8.5
+
+## 1.2.0
+
+### Minor Changes
+
+- [Added] - Popover scaffolding ([#3386](https://github.com/justeattakeaway/pie/pull/3386)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+### Patch Changes
+
+- Updated dependencies [[`2ea3994`](https://github.com/justeattakeaway/pie/commit/2ea39948c3f0f8c99da165f24d576ec3e6e67fe9), [`f899a16`](https://github.com/justeattakeaway/pie/commit/f899a16a469fd5aa19f2cf092a81db143d6fd191)]:
+  - @justeattakeaway/pie-popover@0.1.0
+  - @justeattakeaway/pie-skeleton@0.5.0
+
+## 1.1.8
+
+### Patch Changes
+
+- Updated dependencies [[`5f7290e`](https://github.com/justeattakeaway/pie/commit/5f7290ecb7b5440cf16bb989e6ebe35833ed32eb)]:
+  - @justeattakeaway/pie-skeleton@0.4.0
+
+## 1.1.7
+
+### Patch Changes
+
+- Updated dependencies [[`31ebe71`](https://github.com/justeattakeaway/pie/commit/31ebe715f3e5971b13cbf7cffb7aa7c2d42364c1), [`4c22768`](https://github.com/justeattakeaway/pie/commit/4c227686bffb2552dec251c5c055680891535153)]:
+  - @justeattakeaway/pie-button@1.16.3
+  - @justeattakeaway/pie-dropdown@0.1.4
+  - @justeattakeaway/pie-switch@2.7.13
+  - @justeattakeaway/pie-text-input@0.31.4
+  - @justeattakeaway/pie-avatar@0.10.0
+  - @justeattakeaway/pie-cookie-banner@1.12.6
+  - @justeattakeaway/pie-modal@1.27.21
+  - @justeattakeaway/pie-pagination@0.3.1
+  - @justeattakeaway/pie-toast@1.2.12
+  - @justeattakeaway/pie-toast-provider@1.3.9
+
+## 1.1.6
+
+### Patch Changes
+
+- Updated dependencies [[`393a3a1`](https://github.com/justeattakeaway/pie/commit/393a3a1db33ec0f3d65623b4ae62025c4984d8a6), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-pagination@0.3.0
+  - @justeattakeaway/pie-accordion@1.0.6
+  - @justeattakeaway/pie-avatar@0.9.1
+  - @justeattakeaway/pie-data-table@0.4.3
+  - @justeattakeaway/pie-icon-with-background@0.4.8
+  - @justeattakeaway/pie-list@1.1.1
+  - @justeattakeaway/pie-skeleton@0.3.3
+  - @justeattakeaway/pie-tabs@0.1.40
+  - @justeattakeaway/pie-tooltip@0.8.4
+  - @justeattakeaway/pie-assistive-text@1.0.21
+  - @justeattakeaway/pie-breadcrumb@1.0.23
+  - @justeattakeaway/pie-button@1.16.2
+  - @justeattakeaway/pie-card@2.0.2
+  - @justeattakeaway/pie-checkbox@1.4.15
+  - @justeattakeaway/pie-checkbox-group@1.2.17
+  - @justeattakeaway/pie-chip@1.0.22
+  - @justeattakeaway/pie-cookie-banner@1.12.5
+  - @justeattakeaway/pie-divider@1.5.40
+  - @justeattakeaway/pie-dropdown@0.1.3
+  - @justeattakeaway/pie-form-label@1.0.3
+  - @justeattakeaway/pie-icon-button@2.8.6
+  - @justeattakeaway/pie-link@1.5.14
+  - @justeattakeaway/pie-lottie-player@1.0.3
+  - @justeattakeaway/pie-modal@1.27.20
+  - @justeattakeaway/pie-notification@1.0.7
+  - @justeattakeaway/pie-radio@1.2.11
+  - @justeattakeaway/pie-radio-group@1.2.18
+  - @justeattakeaway/pie-select@0.10.4
+  - @justeattakeaway/pie-spinner@1.5.13
+  - @justeattakeaway/pie-switch@2.7.12
+  - @justeattakeaway/pie-tag@1.1.8
+  - @justeattakeaway/pie-text-input@0.31.3
+  - @justeattakeaway/pie-textarea@0.23.16
+  - @justeattakeaway/pie-thumbnail@1.0.3
+  - @justeattakeaway/pie-toast@1.2.11
+  - @justeattakeaway/pie-toast-provider@1.3.8
+
+## 1.1.5
+
+### Patch Changes
+
+- Updated dependencies [[`b2f1057`](https://github.com/justeattakeaway/pie/commit/b2f1057d1e3271ba0e92961b4265b0a8a13345f9), [`16780a4`](https://github.com/justeattakeaway/pie/commit/16780a44de9de15ee1c12dcdff45118e56a75e95)]:
+  - @justeattakeaway/pie-skeleton@0.3.2
+  - @justeattakeaway/pie-avatar@0.9.0
+
+## 1.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`c41f8d2`](https://github.com/justeattakeaway/pie/commit/c41f8d2c99b0e4ad61e6c42f0779dabc379c7a4b)]:
+  - @justeattakeaway/pie-skeleton@0.3.1
+
 ## 1.1.3
 
 ### Patch Changes

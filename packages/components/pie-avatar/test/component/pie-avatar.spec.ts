@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { sizes, variants } from '../../src/defs.ts';
 
 declare global {
     interface Window {
@@ -158,6 +159,47 @@ test.describe('PieAvatar - Component tests', () => {
     });
 });
 
+test.describe('PieAvatar - isIcon', () => {
+    test('should render the user icon when isIcon is true, even when a label is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ isIcon: true });
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+
+        // Act
+        await page.evaluate(async () => {
+            const avatar = document.querySelector('pie-avatar');
+            avatar?.setAttribute('label', 'Alice Johnson');
+            await avatar?.updateComplete;
+        });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
+    });
+
+    test('should render the user icon when isIcon is true, even when src is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-static-image');
+        await avatarPage.load({ isIcon: true });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-image')).toHaveCount(0);
+    });
+
+    test('should render the user icon when both label and src are provided and isIcon is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-icon');
+        await avatarPage.load();
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-icon')).toBeVisible();
+        await expect(page.getByTestId('pie-avatar-image')).toHaveCount(0);
+        await expect(page.getByTestId('pie-avatar-initials-visual')).toHaveCount(0);
+    });
+});
+
 test.describe('PieAvatar - Label with no letters or numbers', () => {
     test('should render user icon when label contains no letters or numbers', async ({ page }) => {
         // Arrange
@@ -203,7 +245,7 @@ avatarInitialsTestCases.forEach(({ input, expectedVisual, expectedScreenReader }
     });
 });
 
-test.describe('PieAvatar - Focus behaviour', () => {
+test.describe('PieAvatar - Button focus behaviour', () => {
     test('should focus the internal button when the avatar is focused programmatically', async ({ page }) => {
         // Arrange
         const avatarPage = new BasePage(page, 'avatar--with-button-as-image');
@@ -305,6 +347,100 @@ test.describe('PieAvatar - Button activation', () => {
     });
 });
 
+test.describe('PieAvatar - Link variant', () => {
+    test('should forward href, target and rel to the internal anchor', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-icon');
+        await avatarPage.load({
+            href: 'https://pie.design',
+            target: '_blank',
+            rel: 'noopener noreferrer',
+        });
+
+        // Act
+        const anchor = page.getByTestId('pie-avatar-anchor');
+
+        // Assert
+        await expect(anchor).toHaveAttribute('href', 'https://pie.design');
+        await expect(anchor).toHaveAttribute('target', '_blank');
+        await expect(anchor).toHaveAttribute('rel', 'noopener noreferrer');
+    });
+});
+
+test.describe('PieAvatar - Link focus behaviour', () => {
+    const loadAnchorAvatar = async (page: Page) => {
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image');
+        await avatarPage.load();
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+    };
+
+    test('should focus the internal anchor when tabbing to the avatar', async ({ page }) => {
+        // Arrange
+        await loadAnchorAvatar(page);
+
+        // Act
+        await page.keyboard.press('Tab');
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-anchor')).toBeFocused();
+    });
+
+    test('should apply the focus-visible ring to the internal anchor when focused via keyboard', async ({ page }) => {
+        // Arrange
+        await loadAnchorAvatar(page);
+
+        // Act
+        await page.keyboard.press('Tab');
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-anchor')).not.toHaveCSS('box-shadow', 'none');
+    });
+});
+
+test.describe('PieAvatar - Link activation', () => {
+    const installClickCounter = (page: Page) => page.evaluate(() => {
+        window.__avatarClicks = 0;
+        document.querySelector('pie-avatar')?.addEventListener('click', (event) => {
+            // Prevent the anchor from navigating away so the assertions can run.
+            event.preventDefault();
+            window.__avatarClicks = (window.__avatarClicks ?? 0) + 1;
+        });
+    });
+
+    const loadAnchorAvatar = async (page: Page) => {
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image');
+        await avatarPage.load();
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+        await installClickCounter(page);
+    };
+
+    test('should fire a click event on pie-avatar when the link is clicked', async ({ page }) => {
+        // Arrange
+        await loadAnchorAvatar(page);
+        const countBefore = await page.evaluate(() => window.__avatarClicks ?? 0);
+
+        // Act
+        await page.locator('pie-avatar').click();
+
+        // Assert
+        await page.waitForFunction((count) => (window.__avatarClicks ?? 0) > count, countBefore);
+    });
+
+    test('should fire a click event on pie-avatar when the focused link is activated with Enter', async ({ page }) => {
+        // Arrange
+        await loadAnchorAvatar(page);
+        await page.keyboard.press('Tab');
+        await expect(page.getByTestId('pie-avatar-anchor')).toBeFocused();
+        const countBefore = await page.evaluate(() => window.__avatarClicks ?? 0);
+
+        // Act
+        await page.keyboard.press('Enter');
+
+        // Assert
+        await page.waitForFunction((count) => (window.__avatarClicks ?? 0) > count, countBefore);
+    });
+});
+
 test.describe('PieAvatar - aria label', () => {
     test('should apply aria-label to the internal button when tag is button', async ({ page }) => {
         // Arrange
@@ -313,6 +449,15 @@ test.describe('PieAvatar - aria label', () => {
 
         // Assert
         await expect(page.getByTestId('pie-avatar-button')).toHaveAttribute('aria-label', 'Test aria-label');
+    });
+
+    test('should apply aria-label to the internal anchor when tag is a', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-icon');
+        await avatarPage.load({ aria: { label: 'Test aria-label' } });
+
+        // Assert
+        await expect(page.getByTestId('pie-avatar-anchor')).toHaveAttribute('aria-label', 'Test aria-label');
     });
 
     test('should not apply aria-label to the div when tag is div', async ({ page }) => {
@@ -334,3 +479,136 @@ test.describe('PieAvatar - aria label', () => {
     });
 });
 
+test.describe('PieAvatar - Size', () => {
+    sizes.forEach((size) => {
+        test(`should apply the ${size} size class when size is ${size}`, async ({ page }) => {
+            // Arrange
+            const avatarPage = new BasePage(page, 'avatar--default');
+            await avatarPage.load({ size });
+
+            // Act
+            const avatarComponent = page.getByTestId('pie-avatar-div');
+
+            // Assert
+            await expect(avatarComponent).toHaveClass(new RegExp(`c-avatar--${size}`));
+        });
+    });
+
+    test('should apply the default small size class when no size is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--small/);
+    });
+
+    test('should fall back to the default size when an invalid size is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ size: 'invalid' });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--small/);
+    });
+});
+
+test.describe('PieAvatar - Variant', () => {
+    variants.forEach((variant) => {
+        test(`should apply the ${variant} variant class when variant is ${variant}`, async ({ page }) => {
+            // Arrange
+            const avatarPage = new BasePage(page, 'avatar--default');
+            await avatarPage.load({ variant });
+
+            // Act
+            const avatarComponent = page.getByTestId('pie-avatar-div');
+
+            // Assert
+            await expect(avatarComponent).toHaveClass(new RegExp(`c-avatar--${variant}`));
+        });
+    });
+
+    test('should apply the default neutral variant class when no variant is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--neutral/);
+    });
+
+    test('should fall back to the default variant when an invalid variant is provided', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ variant: 'invalid' });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--neutral/);
+    });
+});
+
+test.describe('PieAvatar - isSubtle', () => {
+    test('should apply the subtle class when isSubtle is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({ isSubtle: true });
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).toHaveClass(/c-avatar--subtle/);
+    });
+
+    test('should not apply the subtle class by default', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        // Act
+        const avatarComponent = page.getByTestId('pie-avatar-div');
+
+        // Assert
+        await expect(avatarComponent).not.toHaveClass(/c-avatar--subtle/);
+    });
+});
+
+test.describe('PieAvatar - hasOutline', () => {
+    test('should render the outline on the image when hasOutline is true', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-outline');
+        await avatarPage.load();
+
+        // Act
+        const avatarImage = page.getByTestId('pie-avatar-image');
+
+        // Assert
+        await expect(avatarImage).toBeVisible();
+        await expect(avatarImage).toHaveClass(/c-avatar--outline/);
+    });
+
+    test('should not render the outline when hasOutline is false', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-static-image');
+        await avatarPage.load();
+
+        // Act
+        const avatarImage = page.getByTestId('pie-avatar-image');
+
+        // Assert
+        await expect(avatarImage).toBeVisible();
+        await expect(avatarImage).not.toHaveClass(/c-avatar--outline/);
+    });
+});

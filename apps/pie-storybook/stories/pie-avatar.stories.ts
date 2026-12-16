@@ -2,7 +2,9 @@ import { html } from 'lit';
 import { type Meta } from '@storybook/web-components';
 
 import '@justeattakeaway/pie-webc/components/avatar';
-import { type AvatarProps, defaultProps, tags } from '@justeattakeaway/pie-webc/components/avatar';
+import {
+    type AvatarProps, defaultProps, tags, sizes, variants,
+} from '@justeattakeaway/pie-webc/components/avatar';
 
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { createStory } from '../utilities';
@@ -16,12 +18,20 @@ const avatarStoryMeta: AvatarStoryMeta = {
     component: 'pie-avatar',
     argTypes: {
         aria: {
-            description: 'ARIA attributes for the avatar. Offers label — use it when no visible text is associated with the avatar. Not applied when tag is `div`.',
+            description: 'ARIA attributes for the avatar. Offers `label` — use it when no visible text is associated with the avatar. Not applied when `tag` is `div`. The label variant already exposes the initials — set `aria.label` only to override (e.g. to announce the full name). `aria-label` on `pie-avatar` has no effect due to shadow DOM constraints — use the `aria` property instead (e.g. `aria={{ label: \'Example\' }}`).',
             control: 'object',
         },
         label: {
             description: 'User or company name rendered as initials. If `src` is provided, the image is shown instead; if the image fails to load, the user icon is shown.',
             control: 'text',
+        },
+        size: {
+            description: 'The size of the avatar, scaling the container, font and icon together.',
+            control: 'select',
+            options: sizes,
+            defaultValue: {
+                summary: defaultProps.size,
+            },
         },
         tag: {
             description: 'Set the element tag of the avatar.',
@@ -32,8 +42,46 @@ const avatarStoryMeta: AvatarStoryMeta = {
             },
         },
         src: {
-            description: 'The `src` attribute for the underlying image tag. If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails.',
+            description: 'The `src` attribute for the underlying image tag. If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails. The image is decorative (`alt=""`), so an interactive avatar (`tag` of `a` or `button`) showing an image needs an accessible name via the `aria` prop.',
             control: 'text',
+        },
+        isIcon: {
+            description: 'Sets default icon when true, even if `label` and `src` are provided. Can be used to represent an entity.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.isIcon,
+            },
+        },
+        href: {
+            description: 'The URL the avatar links to. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        target: {
+            description: 'Where to display the linked URL, such as `_self`, `_blank`, `_parent` or `_top`. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        rel: {
+            description: 'The relationship of the linked URL. Only applied when `tag` is `a`.',
+            control: 'text',
+        },
+        variant: {
+            description: 'The colour variant of the avatar.',
+            control: 'select',
+            options: variants,
+            defaultValue: {
+                summary: defaultProps.variant,
+            },
+        },
+        isSubtle: {
+            description: 'When true, applies the subtle colour treatment.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.isSubtle,
+            },
+        },
+        hasOutline: {
+            description: ' When set to true, applies border on the image variant of the pie-avatar.',
+            control: 'boolean',
         },
     },
 
@@ -49,18 +97,28 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
+        ?isIcon="${isIcon}"
+        ?isSubtle="${isSubtle}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"
+        size="${ifDefined(size)}"
+        href="${ifDefined(href)}"
+        target="${ifDefined(target)}"
+        ?hasOutline="${hasOutline}"
+        rel="${ifDefined(rel)}"
+        variant="${ifDefined(variant)}"
         .aria="${aria}">
     </pie-avatar>
 `;
 
 const createAvatarStory = createStory<AvatarProps>(Template, defaultArgs);
 
-export const Default = createAvatarStory();
+export const WithLabel = createAvatarStory();
 
 export const WithImage = createAvatarStory({ src: './static/images/pie-avatar--static-image.jpg' });
+
+export const WithIcon = createAvatarStory({ isIcon: true });

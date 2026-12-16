@@ -1,5 +1,58 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.1.6
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-assistive-text@1.0.23
+  - @justeattakeaway/pie-checkbox@1.4.17
+  - @justeattakeaway/pie-checkbox-group@1.2.19
+  - @justeattakeaway/pie-chip@1.0.24
+  - @justeattakeaway/pie-form-label@1.0.5
+  - @justeattakeaway/pie-list@1.1.3
+  - @justeattakeaway/pie-spinner@1.5.15
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
+## 0.1.5
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-assistive-text@1.0.22
+  - @justeattakeaway/pie-checkbox@1.4.16
+  - @justeattakeaway/pie-checkbox-group@1.2.18
+  - @justeattakeaway/pie-chip@1.0.23
+  - @justeattakeaway/pie-form-label@1.0.4
+  - @justeattakeaway/pie-list@1.1.2
+  - @justeattakeaway/pie-spinner@1.5.14
+  - @justeattakeaway/pie-webc-core@22.1.2
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
+## 0.1.4
+
+### Patch Changes
+
+- [Changed] - Dependency updates: element-internals-polyfill 1.3.11 → 1.3.13 ([#3359](https://github.com/justeattakeaway/pie/pull/3359)) by [@dependabot](https://github.com/apps/dependabot)
+
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [[`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2), [`a87d3ed`](https://github.com/justeattakeaway/pie/commit/a87d3ed3127dd7a79389b1edd9fdffc9076f46c2)]:
+  - @justeattakeaway/pie-list@1.1.1
+  - @justeattakeaway/pie-webc-core@22.1.1
+  - @justeattakeaway/pie-icons-webc@1.32.1
+  - @justeattakeaway/pie-assistive-text@1.0.21
+  - @justeattakeaway/pie-checkbox@1.4.15
+  - @justeattakeaway/pie-checkbox-group@1.2.17
+  - @justeattakeaway/pie-chip@1.0.22
+  - @justeattakeaway/pie-form-label@1.0.3
+  - @justeattakeaway/pie-spinner@1.5.13
+
 ## 0.1.2
 
 ### Patch Changes

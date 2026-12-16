@@ -87,7 +87,7 @@ const rows = [
         }
     ],
     [
-        { componentName: 'App bar' },
+        { componentName: 'Navigation - App bar' },
         {
             resource: resourceTypes.WEB_COMPONENT,
             status: statusTypes.NOT_APPLICABLE,
@@ -237,7 +237,7 @@ const rows = [
         }
     ],
     [
-        { componentName: 'Bottom Navigation' },
+        { componentName: 'Navigation - Bottom Navigation' },
         {
             resource: resourceTypes.WEB_COMPONENT,
             status: statusTypes.NOT_APPLICABLE,
@@ -1189,6 +1189,78 @@ const rows = [
         {
             resource: resourceTypes.ANDROID_PIE,
             status: statusTypes.BETA,
+        }
+    ],
+    [
+        { componentName: 'Navigation - Vertical' },
+        {
+            resource: resourceTypes.WEB_COMPONENT,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.APP_COMPONENT,
+            link: 'https://www.figma.com/design/DoilInMsO5L6Rrui7IWgl3/%E2%9C%A8--Core--Apps-Components--PIE-3-?node-id=45658-10012&t=21QKZS86RKs2BW46-11',
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.WEB_COMPONENTS,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.VUE,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.REACT,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.IOS_JUST_UI,
+            status: statusTypes.PLANNED,
+        },
+        {
+            resource: resourceTypes.IOS_PIE,
+            status: statusTypes.PLANNED,
+        },
+        {
+            resource: resourceTypes.ANDROID_PIE,
+            status: statusTypes.NOT_APPLICABLE,
+        }
+    ],
+    [
+        { componentName: 'Navigation - Vertical app bar' },
+        {
+            resource: resourceTypes.WEB_COMPONENT,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.APP_COMPONENT,
+            link: 'https://www.figma.com/design/DoilInMsO5L6Rrui7IWgl3/%E2%9C%A8--Core--Apps-Components--PIE-3-?node-id=46291-2935&t=21QKZS86RKs2BW46-11',
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.WEB_COMPONENTS,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.VUE,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.REACT,
+            status: statusTypes.NOT_APPLICABLE,
+        },
+        {
+            resource: resourceTypes.IOS_JUST_UI,
+            status: statusTypes.PLANNED,
+        },
+        {
+            resource: resourceTypes.IOS_PIE,
+            status: statusTypes.PLANNED,
+        },
+        {
+            resource: resourceTypes.ANDROID_PIE,
+            status: statusTypes.NOT_APPLICABLE,
         }
     ],
     [

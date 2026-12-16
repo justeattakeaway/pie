@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test';
 
 export class PaginationComponent {
     readonly componentLocator: Locator;
+    readonly navLocator: Locator;
     readonly previousButtonLocator: Locator;
     readonly nextButtonLocator: Locator;
     readonly pageButtonLocator: Locator;
@@ -9,6 +10,7 @@ export class PaginationComponent {
 
     constructor (page: Page) {
         this.componentLocator = page.locator('pie-pagination');
+        this.navLocator = this.componentLocator.locator('[data-test-id="pie-pagination"]');
         // pie-icon-button renders a native <button> in its shadow DOM and does not
         // reflect `disabled` to the host, so assertions target the inner button.
         this.previousButtonLocator = this.componentLocator.locator('[data-test-id="pie-pagination-previous"] button');

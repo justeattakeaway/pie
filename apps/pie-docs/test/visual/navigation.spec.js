@@ -48,3 +48,22 @@ test.describe('PIE - Site Nav Menu', () => {
         await percySnapshot(page, 'PIE - Mobile Nav', mobileWidths);
     });
 });
+
+test.describe('PIE - Side Nav Highlighting', () => {
+    test.beforeEach(async ({ page, baseURL }) => {
+        await page.goto(baseURL);
+    });
+
+    test('Should highlight the active sidebar nav item on a subPageDropdown tab page', async ({ page }) => {
+        // Arrange
+        await page.goto('/components/dropdown/search/web/', { waitUntil: 'networkidle' });
+
+        // The sidebar is its own scroll container (.c-nav-inner) so the active item sits below the
+        // fold and would not be captured. Scroll it into view within the sidebar before snapshotting.
+        const activeNavItem = page.locator('.c-nav-inner a.c-nav-item.is-active').last();
+        await activeNavItem.scrollIntoViewIfNeeded();
+
+        // Assert - only the most specific sidebar item ("Dropdown Search") should be highlighted
+        await percySnapshot(page, 'PIE - Side Nav - Dropdown Search Web tab', [PERCY_BREAKPOINTS.DESKTOP]);
+    });
+});

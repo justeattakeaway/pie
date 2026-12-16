@@ -3,12 +3,12 @@ import {
 } from 'lit';
 import { classMap, type ClassInfo } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { property } from 'lit/decorators.js';
+import { property, query } from 'lit/decorators.js';
 import 'element-internals-polyfill';
 
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
 import {
-    validPropertyValues, FormControlMixin, safeCustomElement, DelegatesFocusMixin,
+    validPropertyValues, FormControlMixin, safeCustomElement, DelegatesFocusMixin, syncAriaControls,
 } from '@justeattakeaway/pie-webc-core';
 
 import '@justeattakeaway/pie-spinner';
@@ -31,6 +31,15 @@ const componentSelector = 'pie-button';
  */
 @safeCustomElement('pie-button')
 export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement)) implements ButtonProps {
+    @query('button, a')
+    private _interactiveElement!: HTMLButtonElement | HTMLAnchorElement | null;
+
+    /** Forward programmatic host focus to the rendered control, including when the shadow root does not delegate focus. */
+    public focus (options?: FocusOptions): void {
+        const interactiveElement = this._interactiveElement ?? this.shadowRoot?.querySelector<HTMLButtonElement | HTMLAnchorElement>('button, a');
+        interactiveElement?.focus(options);
+    }
+
     connectedCallback () {
         super.connectedCallback();
 
@@ -48,6 +57,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
     }
 
     updated (changedProperties: PropertyValues<this>): void {
+        syncAriaControls(this._interactiveElement, this.aria, changedProperties.has('aria'));
         if (changedProperties.has('type')) {
             // If the new type is "submit", add the keydown event listener
             if (this.type === 'submit') {
@@ -257,6 +267,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
                 aria-description="${ifDefined(aria?.description)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
+                aria-controls="${ifDefined(aria?.controlsElement ? undefined : aria?.controls)}"
                 class="${classMap(classes)}">
                 ${iconPlacement === 'leading' ? html`<slot name="icon"></slot>` : nothing}
                 <slot></slot>
@@ -285,6 +296,7 @@ export class PieButton extends DelegatesFocusMixin(FormControlMixin(PieElement))
                 aria-description="${ifDefined(aria?.description)}"
                 aria-haspopup="${ifDefined(aria?.haspopup)}"
                 aria-expanded="${ifDefined(aria?.expanded)}"
+                aria-controls="${ifDefined(aria?.controlsElement ? undefined : aria?.controls)}"
                 aria-busy="${isLoading}">
                     ${isLoading ? this.renderSpinner() : nothing}
                     ${iconPlacement === 'leading' ? html`<slot name="icon"></slot>` : nothing}

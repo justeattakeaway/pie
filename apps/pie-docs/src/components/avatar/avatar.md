@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Avatar'
     parent: Components
-    order: 5
+    order: 4
     url: /components/avatar/
 permalink: false
 ---

@@ -1,5 +1,24 @@
 # @justeattakeaway/pie-monorepo-utils
 
+## 0.9.16
+
+### Patch Changes
+
+- [Changed] - The snapshot comment scripts take the published packages as input. ([#3381](https://github.com/justeattakeaway/pie/pull/3381)) by [@siggerzz](https://github.com/siggerzz)
+
+  [Added] - A comment that names the packages that are not on npm yet, with a link to the CI Tooling docs.
+  [Added] - Danger checks for the npm setup of new packages: a new package needs a snapshot on npm before its PR merges, and the first Version Packages PR that includes it needs the `npm-trusted-publisher-added` label. Danger assigns the author of the package to that PR.
+  [Fixed] - The snapshot failure comment links to the CI Tooling docs, not to a wiki page that no longer exists.
+
+## 0.9.15
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/eslint-plugin-snacks-pie-migration@0.16.1
+
 ## 0.9.14
 
 ### Patch Changes

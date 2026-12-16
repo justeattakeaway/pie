@@ -3,6 +3,6 @@ eleventyNavigation:
     key: Tag
     parent: Components
     url: /components/tag/
-    order: 50
+    order: 52
 permalink: false
 ---

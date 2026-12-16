@@ -1,5 +1,11 @@
 # @justeattakeaway/browserslist-config-pie
 
+## 0.2.2
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
 ## 0.2.1
 
 ### Patch Changes

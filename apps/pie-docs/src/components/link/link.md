@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: Link
     parent: Components
-    order: 25
+    order: 23
     url: /components/link/
 permalink: false
 ---

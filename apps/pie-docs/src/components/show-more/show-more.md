@@ -2,7 +2,7 @@
 eleventyNavigation:
     key: 'Show More'
     parent: Components
-    order: 42
+    order: 44
     url: /components/show-more/
 permalink: false
 ---
