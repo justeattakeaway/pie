@@ -90,9 +90,9 @@ variant: "inverse",
 width: 200
 } %}
 
-### Size
+## Size
 
-#### Single size
+### Single size
 
 The notification badge component size is as small as possible in terms of accessibility.
 
