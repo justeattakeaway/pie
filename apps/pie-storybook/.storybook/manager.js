@@ -12,8 +12,6 @@ const renderLabel = (item) => {
     const status = getComponentStatus(item);
     const variant = getStatusVariant(status);
 
-    // Leave everything else (roots, groups, docs, stories and components without a
-    // status) to Storybook's default label rendering.
     if (!variant) {
         return item.name;
     }
