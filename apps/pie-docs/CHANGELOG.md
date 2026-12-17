@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.27.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.2
+
 ## 5.27.6
 
 ### Patch Changes

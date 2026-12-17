@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-avatar
 
+## 0.12.0
+
+### Minor Changes
+
+- [Added] - `isUnauthenticated` prop. ([#3404](https://github.com/justeattakeaway/pie/pull/3404)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
 ## 0.11.0
 
 ### Minor Changes
