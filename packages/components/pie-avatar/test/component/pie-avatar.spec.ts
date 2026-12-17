@@ -680,4 +680,42 @@ test.describe('PieAvatar - disabled', () => {
         // Assert
         await expect(page.getByTestId('pie-avatar-anchor')).toHaveCSS('pointer-events', 'none');
     });
+
+    test('should not fire a click on the host when a disabled button avatar is clicked', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-button-as-image-and-disabled');
+        await avatarPage.load();
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+        await page.evaluate(() => {
+            window.__avatarClicks = 0;
+            document.querySelector('pie-avatar')?.addEventListener('click', () => {
+                window.__avatarClicks = (window.__avatarClicks ?? 0) + 1;
+            });
+        });
+
+        // Act
+        await page.locator('pie-avatar').click();
+
+        // Assert
+        expect(await page.evaluate(() => window.__avatarClicks)).toBe(0);
+    });
+
+    test('should not let the click bubble beyond the host when a disabled anchor avatar is clicked', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
+        await avatarPage.load();
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+        await page.evaluate(() => {
+            window.__avatarClicks = 0;
+            document.addEventListener('click', () => {
+                window.__avatarClicks = (window.__avatarClicks ?? 0) + 1;
+            });
+        });
+
+        // Act
+        await page.locator('pie-avatar').click();
+
+        // Assert
+        expect(await page.evaluate(() => window.__avatarClicks)).toBe(0);
+    });
 });
