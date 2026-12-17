@@ -5,6 +5,8 @@ import '@justeattakeaway/pie-webc/components/list';
 import '@justeattakeaway/pie-webc/components/list-item';
 import '@justeattakeaway/pie-webc/components/thumbnail';
 import '@justeattakeaway/pie-webc/components/tag';
+import '@justeattakeaway/pie-webc/components/avatar';
+import '@justeattakeaway/pie-webc/components/button';
 import '@justeattakeaway/pie-icons-webc/dist/IconPlaceholder';
 import '@justeattakeaway/pie-icons-webc/dist/IconCheck';
 import '@justeattakeaway/pie-icons-webc/dist/IconUser';
@@ -269,3 +271,38 @@ export const LongText = createStory<ListPlaygroundProps>(
     leadingContent: 'icon',
     trailingContent: 'none',
 });
+
+/**
+ * A static list of items, each with a `pie-button` slotted into the `trailing` slot.
+ * The rows stay non-interactive — only the buttons are focusable and clickable — so
+ * the list still reads as static content to assistive technology.
+ */
+const contacts = [
+    { name: 'Carly', email: 'carly@email.com' },
+    { name: 'Sanjay', email: 'sanjay@email.com' },
+    { name: 'Mei', email: 'mei@email.com' },
+];
+
+export const WithButton = createStory<ListPlaygroundProps>(
+    () => html`
+        <style>
+            pie-list {
+                width: min(500px, 100%);
+            }
+        </style>
+        <pie-list aria-label="Suggested contacts">
+            ${contacts.map(({ name, email }, index) => html`
+                <pie-list-item
+                    primaryText=${name}
+                    secondaryText=${email}
+                    ?hasDivider=${index < contacts.length - 1}
+                    hasMedia
+                    style="--list-item-alignment: center;">
+                    <pie-avatar slot="leading" label=${name} isSubtle></pie-avatar>
+                    <pie-button slot="trailing" size="small-productive">Continue</pie-button>
+                </pie-list-item>
+            `)}
+        </pie-list>
+    `,
+    defaultArgs,
+)();

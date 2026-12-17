@@ -25,6 +25,7 @@
   - [Primary and secondary slots](#primary-and-secondary-slots)
   - [Leading and trailing content](#leading-and-trailing-content)
   - [Trailing tag](#trailing-tag)
+  - [Trailing button](#trailing-button)
   - [Meta text](#meta-text)
   - [Bold primary text](#bold-primary-text)
   - [Compact list](#compact-list)
@@ -89,10 +90,10 @@ Slots are provided by `pie-list-item`.
 | `primary` | Content displayed as the first line of the item. Not rendered when `primaryText` is set. |
 | `secondary` | Content displayed beneath the primary content. Not rendered when `secondaryText` is set. |
 | `leading` | Content displayed at the start of the item, before the text. Intended for a small icon or a media element (e.g. `pie-thumbnail`). If slotting `pie-thumbnail`, it MUST use `size="40"`; this is the only size that fits the list-item layout correctly. |
-| `trailing` | Content displayed at the end of the item, after the text. Intended for a small icon, a `pie-tag`, etc. Not rendered when `metaText` is set. |
+| `trailing` | Content displayed at the end of the item, after the text. Intended for a small icon, a `pie-tag`, a `pie-button`, etc. Not rendered when `metaText` is set. |
 | `link` | Only rendered when `interactionType="link"`. Slot a single **empty** anchor (`<a slot="link" href="...">`) here. It is stretched over the whole row so the entire item becomes the navigation target. The item supplies the anchor's accessible name and description from its text, so the anchor must contain no text of its own; apply any native anchor attributes you need (`href`, `target`, `rel`, and so on). See [Link items](#link-items). |
 
-The permitted slotted elements are: a PIE WEBC icon, `pie-tag`, `pie-thumbnail`, `pie-avatar`*, `pie-switch`, `pie-radio` and `pie-checkbox`.
+The permitted slotted elements are: a PIE WEBC icon, `pie-tag`, `pie-button`, `pie-thumbnail`, `pie-avatar`*, `pie-switch`, `pie-radio` and `pie-checkbox`.
 Some slotted content is designed with specific properties being used. So please read the entire readme to understand correct slot usage.
 
 > [!NOTE]
@@ -237,6 +238,36 @@ import '@justeattakeaway/pie-webc/components/tag.js';
 <pie-list>
   <pie-list-item primaryText="Primary text" secondaryText="Secondary text">
     <pie-tag slot="trailing">Label</pie-tag>
+  </pie-list-item>
+</pie-list>
+```
+
+### Trailing button
+
+Slot a `pie-button` into the `trailing` slot to give a **static** item (the default `interactionType="none"`) a per-row call to action, for example "Continue" or "Resend". The row stays static — the button is the only interactive element — so use this when the action is separate from the row's content. To make the whole row a single action instead, see [Button items](#button-items).
+
+The button is a control you operate directly, so it keeps its own focus ring, keyboard behaviour and accessible name from its own text. `pie-list-item` only derives accessible names for the controls it manages (`radio`, `checkbox`, `switch`, `link` and `button` rows), so it does not name or hide the text of a slotted button. Give the `pie-list` its own accessible name as usual, and remember the `trailing` slot is not rendered when `metaText` is set.
+
+```js
+import '@justeattakeaway/pie-webc/components/list.js';
+import '@justeattakeaway/pie-webc/components/list-item.js';
+import '@justeattakeaway/pie-webc/components/button.js';
+```
+
+```html
+<pie-list aria-label="Suggested contacts">
+  <pie-list-item
+    hasDivider
+    primaryText="Carly"
+    secondaryText="carly@email.com"
+    style="--list-item-alignment: center;">
+    <pie-button slot="trailing" size="small-productive">Continue</pie-button>
+  </pie-list-item>
+  <pie-list-item
+    primaryText="Sanjay"
+    secondaryText="sanjay@email.com"
+    style="--list-item-alignment: center;">
+    <pie-button slot="trailing" size="small-productive">Continue</pie-button>
   </pie-list-item>
 </pie-list>
 ```
@@ -567,7 +598,7 @@ Set `disabled` on the `pie-list-item` and also on the slotted control. The item 
 <pie-list-item interactionType="button" primaryText="Sign out" disabled></pie-list-item>
 ```
 
-Any component slotted into the row owns its own disabled styling too, so set that explicitly in the same way: `isDimmed` on a `pie-tag`, `disabled` on a `pie-thumbnail`, and so on. This applies to every individually disabled row, including switch rows, which have no container group to propagate from:
+Any component slotted into the row owns its own disabled styling too, so set that explicitly in the same way: `isDimmed` on a `pie-tag`, `disabled` on a `pie-thumbnail`, `disabled` on a `pie-button`, and so on. This applies to every individually disabled row, including switch rows, which have no container group to propagate from:
 
 ```html
 <pie-list-item interactionType="button" disabled primaryText="Mushrooms" secondaryText="Out of season" hasMedia>
@@ -637,6 +668,7 @@ To keep lists consistent and correct, follow these rules:
 - **`metaText` and the `trailing` slot are mutually exclusive.** If `metaText` is set, any `trailing` slot content is ignored. Choose one.
 - **`primaryText` and the `primary` slot, and `secondaryText` and the `secondary` slot, are mutually exclusive.** If the prop is set, the matching slot content is ignored. Choose one for each.
 - **Slotted `pie-thumbnail` must use `size="40"`.** This is the only size that fits the list-item layout correctly.
+- **Use a trailing `pie-button` for a per-row action on a static item.** The row stays static and only the button is interactive; use `interactionType="button"` when the whole row should be the action. See [Trailing button](#trailing-button).
 - **Always set `hasMedia` when slotting media** (`pie-thumbnail`, and `pie-avatar` in future), whether or not the item has `secondaryText`. This guarantees the item has the correct block padding.
 - **Do not combine `isCompact` with `secondaryText` or with slotted media.** Compact items are too short for these.
 - **Keep leading and trailing content in a compact item within one line of primary text.** Taller content cannot be aligned with the first line of the primary text. Icons, `pie-radio`, `pie-checkbox`, `pie-switch` and a large `pie-tag` all fit.
