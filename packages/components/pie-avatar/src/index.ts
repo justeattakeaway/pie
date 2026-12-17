@@ -171,6 +171,29 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     }
 
     /**
+     * Stops a disabled anchor avatar navigating or letting its click bubble beyond the host.
+     * An anchor can't be natively disabled, so it needs this guard.
+     *
+     * @private
+     */
+    private _handleDisabledClick = (event: MouseEvent): void => {
+        if (this.disabled) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    };
+
+    connectedCallback (): void {
+        super.connectedCallback();
+        this.addEventListener('click', this._handleDisabledClick);
+    }
+
+    disconnectedCallback (): void {
+        this.removeEventListener('click', this._handleDisabledClick);
+        super.disconnectedCallback();
+    }
+
+    /**
      * Renders an image.
      * We assign an empty string to the alt attribute for a11y clarity as it explicitly declares the image as decorative
      *
