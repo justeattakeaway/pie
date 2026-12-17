@@ -24,4 +24,34 @@
     .search-result-item--label mark {
         color: #ff8000 !important;
     }
+
+    /* Give the sidebar rows a little more vertical breathing room, so the status
+       tag does not feel cramped against the row edges. */
+    .sidebar-item > button,
+    .sidebar-item > a {
+        padding-block-start: 7px;
+        padding-block-end: 6px;
+    }
+
+    /* Sidebar component status tag: keep the name on the left and push the tag to
+       the far right of the row, truncating the name when space is tight. */
+    .pie-sb-sidebar-label {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        min-inline-size: 0;
+    }
+
+    .pie-sb-sidebar-label__name {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pie-sb-sidebar-label__tag {
+        flex: 0 0 auto;
+        margin-inline-start: 6px;
+    }
 </style>
