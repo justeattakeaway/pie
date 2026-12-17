@@ -272,37 +272,50 @@ export const LongText = createStory<ListPlaygroundProps>(
     trailingContent: 'none',
 });
 
-/**
- * A static list of items, each with a `pie-button` slotted into the `trailing` slot.
- * The rows stay non-interactive — only the buttons are focusable and clickable — so
- * the list still reads as static content to assistive technology.
- */
 const contacts = [
     { name: 'Carly', email: 'carly@email.com' },
     { name: 'Sanjay', email: 'sanjay@email.com' },
     { name: 'Mei', email: 'mei@email.com' },
 ];
 
+/**
+ * A static list of items, each with a `pie-button` slotted into the `trailing` slot.
+ * The rows stay non-interactive — only the buttons are focusable and clickable — so
+ * the list still reads as static content to assistive technology.
+ */
 export const WithButton = createStory<ListPlaygroundProps>(
-    () => html`
+    (args) => html`
         <style>
             pie-list {
                 width: min(500px, 100%);
             }
         </style>
+        ${args.isCompact ? html`<p><strong>Note:</strong> Avoid secondary text and slotted media in compact items.</p>` : nothing}
         <pie-list aria-label="Suggested contacts">
             ${contacts.map(({ name, email }, index) => html`
                 <pie-list-item
                     primaryText=${name}
                     secondaryText=${email}
-                    ?hasDivider=${index < contacts.length - 1}
+                    ?isBold=${args.isBold}
+                    ?isCompact=${args.isCompact}
+                    ?hasDivider=${args.hasDivider && index < contacts.length - 1}
                     hasMedia
                     style="--list-item-alignment: center;">
                     <pie-avatar slot="leading" label=${name} isSubtle></pie-avatar>
-                    <pie-button slot="trailing" size="small-productive">Continue</pie-button>
+                    <pie-button slot="trailing" size="small-productive" ?disabled=${args.disabled}>Continue</pie-button>
                 </pie-list-item>
             `)}
         </pie-list>
     `,
     defaultArgs,
-)();
+)({}, {
+    argTypes: {
+        primaryText: { table: { disable: true } },
+        secondaryText: { table: { disable: true } },
+        metaText: { table: { disable: true } },
+        hasMedia: { table: { disable: true } },
+        leadingContent: { table: { disable: true } },
+        trailingContent: { table: { disable: true } },
+        disabled: { description: 'Disables the trailing buttons.', control: 'boolean' },
+    },
+});
