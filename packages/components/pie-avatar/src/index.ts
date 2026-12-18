@@ -176,7 +176,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      *
      * @private
      */
-    private _handleDisabledClick = (event: MouseEvent): void => {
+    private _handleClick = (event: MouseEvent): void => {
         if (this.disabled) {
             event.preventDefault();
             event.stopPropagation();
@@ -185,11 +185,11 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
 
     connectedCallback (): void {
         super.connectedCallback();
-        this.addEventListener('click', this._handleDisabledClick);
+        this.addEventListener('click', this._handleClick);
     }
 
     disconnectedCallback (): void {
-        this.removeEventListener('click', this._handleDisabledClick);
+        this.removeEventListener('click', this._handleClick);
         super.disconnectedCallback();
     }
 
