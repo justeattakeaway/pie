@@ -442,8 +442,10 @@ export class PiePopover extends PieElement implements PopoverProps {
         if (containingBlock) {
             const rect = containingBlock.getBoundingClientRect();
             // Client rects are in viewport pixels; CSS offsets are in the containing block's coordinates.
-            const scaleX = rect.width / containingBlock.offsetWidth || 1;
-            const scaleY = rect.height / containingBlock.offsetHeight || 1;
+            const width = containingBlock.offsetWidth;
+            const height = containingBlock.offsetHeight;
+            const scaleX = width && Number.isFinite(rect.width) && rect.width > 0 ? rect.width / width : 1;
+            const scaleY = height && Number.isFinite(rect.height) && rect.height > 0 ? rect.height / height : 1;
             left = (triggerX - rect.left) / scaleX - containingBlock.clientLeft + containingBlock.scrollLeft;
             top = (triggerY - rect.top) / scaleY - containingBlock.clientTop + containingBlock.scrollTop;
         }

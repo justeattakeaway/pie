@@ -1,8 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import percySnapshot from '@percy/playwright';
-import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { positions } from '../../src/defs.ts';
+import { PopoverVisualPage } from '../helpers/page-object/pie-popover-visual.page.ts';
 
-const positions = ['bottom-start', 'bottom-end', 'top-start', 'top-end'] as const;
 const DESKTOP = { widths: [1280], enableJavaScript: true };
 const MOBILE = { widths: [360], enableJavaScript: true };
 
@@ -24,14 +24,14 @@ const loadVisual = async (
     direction: 'ltr' | 'rtl' = 'ltr',
     mode: 'light' | 'dark' = 'light',
 ) => {
-    const basePage = new BasePage(page, 'popover--visual');
+    const basePage = new PopoverVisualPage(page);
     await basePage.load(args, { writingDirection: direction });
     await page.evaluate((colorMode) => {
         document.documentElement.setAttribute('data-color-mode', colorMode);
     }, mode);
 
-    const panel = page.locator('#visual-panel');
-    const surface = panel.getByTestId('pie-popover');
+    const panel = basePage.popover.componentLocator;
+    const { surface } = basePage.popover;
     if (args.isOpen === false) {
         await expect(surface).toBeHidden();
     } else {
@@ -49,16 +49,18 @@ const loadVisual = async (
     }, mode);
     expect(colors.expected).not.toBe('');
     expect(colors.surface).toBe(colors.expected);
-    const anchorWidth = await page.getByTestId('visual-anchor').evaluate((element) => element.getBoundingClientRect().width);
+    const anchorWidth = await basePage.anchor.evaluate((element) => element.getBoundingClientRect().width);
     expect(anchorWidth).toBeGreaterThan(page.viewportSize()?.width === 360 ? 250 : 300);
+    return basePage;
 };
 
 const expectPlacement = async (page: Page, position: string, direction: 'ltr' | 'rtl') => {
-    const trigger = page.getByTestId('visual-trigger');
-    const panel = page.locator('#visual-panel');
+    const visualPage = new PopoverVisualPage(page);
+    const { trigger } = visualPage;
+    const panel = visualPage.popover.componentLocator;
     await expect(panel).toHaveJSProperty('position', position);
     await expect.poll(async () => {
-        const [triggerBox, surfaceBox] = await Promise.all([trigger.boundingBox(), panel.getByTestId('pie-popover').boundingBox()]);
+        const [triggerBox, surfaceBox] = await Promise.all([trigger.boundingBox(), visualPage.popover.surface.boundingBox()]);
         if (!triggerBox || !surfaceBox) return false;
         const alignRight = position.endsWith('end') !== (direction === 'rtl');
         const edge = alignRight ? triggerBox.x + triggerBox.width : triggerBox.x;
@@ -103,8 +105,8 @@ test.describe('PiePopover - Visual tests', () => {
 
     scenarios.forEach(({ id, name, width }) => {
         test(`should display ${name}`, async ({ page }) => {
-            await loadVisual(page, { scenario: id, caption: name });
-            const surface = page.locator('#visual-panel').getByTestId('pie-popover');
+            const visualPage = await loadVisual(page, { scenario: id, caption: name });
+            const { surface } = visualPage.popover;
             if (width) await expect(surface).toHaveCSS('width', width);
             if (id === 'wide') {
                 const box = await surface.boundingBox();
@@ -113,14 +115,14 @@ test.describe('PiePopover - Visual tests', () => {
                 expect(box.x + box.width).toBeLessThan(1280);
             }
             if (id === 'clipped') {
-                const [surfaceBox, anchorBox] = await Promise.all([surface.boundingBox(), page.getByTestId('visual-anchor').boundingBox()]);
+                const [surfaceBox, anchorBox] = await Promise.all([surface.boundingBox(), visualPage.anchor.boundingBox()]);
                 if (!surfaceBox || !anchorBox) throw new Error('Expected the surface and clipping container');
                 expect(surfaceBox.y + surfaceBox.height).toBeGreaterThan(anchorBox.y + anchorBox.height);
             }
             if (id === 'long') {
                 await expect(surface).toHaveCSS('max-height', '144px');
                 expect(await surface.evaluate((element) => element.scrollHeight)).toBeGreaterThan(144);
-                await expect(page.getByTestId('visual-actions')).toHaveCSS('row-gap', '8px');
+                await expect(visualPage.actions).toHaveCSS('row-gap', '8px');
             }
             await percySnapshot(page, `PiePopover - ${name} - ltr`, DESKTOP);
         });
@@ -136,12 +138,10 @@ test.describe('PiePopover - Visual tests', () => {
     });
 
     test('should display a focused control after scrolling constrained content', async ({ page }) => {
-        await loadVisual(page, { scenario: 'long', caption: 'scrolled keyboard focus' });
-        await page.getByTestId('visual-trigger').locator('button').focus();
+        const visualPage = await loadVisual(page, { scenario: 'long', caption: 'scrolled keyboard focus' });
+        await visualPage.triggerButton.focus();
         await page.keyboard.press('Tab');
-        await expect(page.getByTestId('visual-option-0').locator('button')).toBeFocused();
-        await page.keyboard.press('Tab');
-        await page.keyboard.press('Tab');
+        await expect(visualPage.optionButton(0)).toBeFocused();
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
@@ -149,8 +149,10 @@ test.describe('PiePopover - Visual tests', () => {
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
         await page.keyboard.press('Tab');
-        const focused = page.getByTestId('visual-option-9').locator('button');
-        const surface = page.locator('#visual-panel').getByTestId('pie-popover');
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Tab');
+        const focused = visualPage.optionButton(9);
+        const { surface } = visualPage.popover;
         await expect(focused).toBeFocused();
         await expect.poll(() => surface.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
         await expect.poll(() => focused.evaluate((element) => element.matches(':focus-visible'))).toBe(true);
@@ -174,15 +176,15 @@ test.describe('PiePopover - Visual tests', () => {
     (['ltr', 'rtl'] as const).forEach((direction) => {
         test(`should display a constrained popover at a narrow viewport in ${direction} @mobile`, async ({ page }) => {
             await page.setViewportSize({ width: 360, height: 800 });
-            await loadVisual(page, {
+            const visualPage = await loadVisual(page, {
                 scenario: 'narrow',
                 position: 'bottom-end',
                 caption: placementCaption('bottom-end', direction),
             }, direction);
             await expectPlacement(page, 'bottom-end', direction);
             const [trigger, surface] = await Promise.all([
-                page.getByTestId('visual-trigger').boundingBox(),
-                page.locator('#visual-panel').getByTestId('pie-popover').boundingBox(),
+                visualPage.trigger.boundingBox(),
+                visualPage.popover.surface.boundingBox(),
             ]);
             if (!trigger || !surface) throw new Error('Expected the trigger and surface to be visible');
             expect(surface.x).toBeGreaterThanOrEqual(0);

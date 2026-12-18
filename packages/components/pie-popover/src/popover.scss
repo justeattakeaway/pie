@@ -10,7 +10,7 @@
 
     position: absolute;
     z-index: 1;
-    top: calc(var(--popover-top, 0) + var(--popover-offset) * var(--popover-offset-direction, 1));
+    top: calc(var(--popover-top, 0px) + var(--popover-offset) * var(--popover-offset-direction, 1));
     left: var(--popover-left, 0);
     transform: translate(var(--popover-translate-inline, 0%), var(--popover-translate-block, 0%));
     display: block;

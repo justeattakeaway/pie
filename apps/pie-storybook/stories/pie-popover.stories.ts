@@ -57,6 +57,11 @@ const popoverStoryMeta: PopoverStoryMeta = {
             options: focusManagementModes,
             description: 'In auto mode, Escape returns focus to the trigger. In manual mode, the consumer manages focus.',
         },
+        respondToRequests: {
+            control: 'boolean',
+            description: 'Controls whether this example updates isOpen in response to open and close requests.',
+            table: { category: 'Story controls' },
+        },
         position: {
             control: 'select',
             options: positions,

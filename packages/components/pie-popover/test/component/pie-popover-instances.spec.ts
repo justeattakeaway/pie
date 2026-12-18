@@ -1,8 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
-import { BasePage } from '@justeattakeaway/pie-webc-testing/src/helpers/page-object/base-page.ts';
+import { PopoverInstancesPage } from '../helpers/page-object/pie-popover-instances.page.ts';
 
 const setup = async (page: Page, nested = false, focusManagement: 'auto' | 'manual' = 'auto') => {
-    await new BasePage(page, 'popover--default').load({ respondToRequests: false });
+    const instancesPage = new PopoverInstancesPage(page);
+    await instancesPage.load({ respondToRequests: false });
     await page.evaluate(async ({ nested: isNested, focusManagement: mode }) => {
         const fixture = document.createElement('div');
         fixture.id = 'instance-fixture';
@@ -24,43 +25,44 @@ const setup = async (page: Page, nested = false, focusManagement: 'auto' | 'manu
             window.__eventsArray.push((event.target as HTMLElement).id);
         });
     }, { nested, focusManagement });
+    return instancesPage;
 };
 
 test.describe('PiePopover - instance isolation', () => {
     test('should not close another open popover when interacting with a trigger or content', async ({ page }) => {
-        await setup(page);
-        await page.locator('#trigger-b').click();
+        const instancesPage = await setup(page);
+        await instancesPage.triggerB.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
         await page.evaluate(() => { window.__eventsArray = []; });
-        await page.locator('#content-b').click();
+        await instancesPage.contentB.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
-        await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
+        await expect(instancesPage.first.componentLocator).toHaveJSProperty('isOpen', true);
     });
 
     test('should request closure independently for all popovers on a genuinely outside click', async ({ page }) => {
-        await setup(page);
-        await page.locator('#outside').click();
+        const instancesPage = await setup(page);
+        await instancesPage.outside.click();
         expect((await page.evaluate(() => window.__eventsArray)).sort()).toEqual(['panel-a', 'panel-b']);
     });
 
     (['auto', 'manual'] as const).forEach((mode) => {
         test(`should only request closure of the innermost nested popover on Escape in ${mode} mode`, async ({ page }) => {
-            await setup(page, true, mode);
-            await page.locator('#content-b button').focus();
+            const instancesPage = await setup(page, true, mode);
+            await instancesPage.contentBButton.focus();
             await page.keyboard.press('Escape');
             expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
-            if (mode === 'auto') await expect(page.locator('#trigger-b')).toBeFocused();
-            else await expect(page.locator('#content-b button')).toBeFocused();
-            await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
+            if (mode === 'auto') await expect(instancesPage.triggerB).toBeFocused();
+            else await expect(instancesPage.contentBButton).toBeFocused();
+            await expect(instancesPage.first.componentLocator).toHaveJSProperty('isOpen', true);
         });
     });
 
     test('should not request outer closure when interacting with a nested trigger or content', async ({ page }) => {
-        await setup(page, true);
-        await page.locator('#trigger-b').click();
+        const instancesPage = await setup(page, true);
+        await instancesPage.triggerB.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
         await page.evaluate(() => { window.__eventsArray = []; });
-        await page.locator('#content-b').click();
+        await instancesPage.contentB.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
     });
 
@@ -81,7 +83,7 @@ test.describe('PiePopover - instance isolation', () => {
     });
 
     test('should isolate popovers in separate open shadow roots', async ({ page }) => {
-        await setup(page);
+        const instancesPage = await setup(page);
         await page.evaluate(async () => {
             const host = document.createElement('div');
             host.id = 'shadow-instance';
@@ -97,87 +99,87 @@ test.describe('PiePopover - instance isolation', () => {
             await popover.updateComplete;
             window.__eventsArray = [];
         });
-        await page.locator('#shadow-instance').locator('#shadow-content').click();
+        await instancesPage.shadowContent.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
-        await page.locator('#shadow-instance').locator('#shadow-trigger').click();
+        await instancesPage.shadowTrigger.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual([]);
-        await expect(page.locator('#panel-a')).toHaveJSProperty('isOpen', true);
-        await expect(page.locator('#panel-b')).toHaveJSProperty('isOpen', true);
+        await expect(instancesPage.first.componentLocator).toHaveJSProperty('isOpen', true);
+        await expect(instancesPage.second.componentLocator).toHaveJSProperty('isOpen', true);
     });
 
     test('should keep the owner of a shared trigger until it disconnects', async ({ page }) => {
-        await setup(page);
+        const instancesPage = await setup(page);
         const warning = page.waitForEvent('console', (message) => message.type() === 'warning' && message.text().includes('already associated'));
-        await page.locator('#panel-b').evaluate(async (element) => {
+        await instancesPage.second.componentLocator.evaluate(async (element) => {
             const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
             popover.trigger = 'trigger-a';
             await popover.updateComplete;
         });
         await warning;
-        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-a');
-        await page.locator('#trigger-a').click();
+        await expect(instancesPage.triggerA).toHaveAttribute('aria-controls', 'panel-a');
+        await instancesPage.triggerA.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-a']);
 
-        await page.locator('#panel-a').evaluate((element) => element.remove());
-        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-b');
+        await instancesPage.first.componentLocator.evaluate((element) => element.remove());
+        await expect(instancesPage.triggerA).toHaveAttribute('aria-controls', 'panel-b');
         await page.evaluate(() => { window.__eventsArray = []; });
-        await page.locator('#trigger-a').click();
+        await instancesPage.triggerA.click();
         expect(await page.evaluate(() => window.__eventsArray)).toEqual(['panel-b']);
     });
 
     test('should release a trigger when its waiting popover changes trigger or disconnects', async ({ page }) => {
-        await setup(page);
-        await page.locator('#panel-b').evaluate(async (element) => {
+        const instancesPage = await setup(page);
+        await instancesPage.second.componentLocator.evaluate(async (element) => {
             const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
             popover.trigger = 'trigger-a';
             await popover.updateComplete;
             popover.trigger = 'trigger-b';
             await popover.updateComplete;
         });
-        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-a');
-        await expect(page.locator('#trigger-b')).toHaveAttribute('aria-controls', 'panel-b');
-        await page.locator('#panel-a').evaluate((element) => element.remove());
-        await expect(page.locator('#trigger-b')).toHaveAttribute('aria-controls', 'panel-b');
-        await page.locator('#panel-b').evaluate((element) => element.remove());
-        await expect(page.locator('#trigger-b')).not.toHaveAttribute('aria-controls');
+        await expect(instancesPage.triggerA).toHaveAttribute('aria-controls', 'panel-a');
+        await expect(instancesPage.triggerB).toHaveAttribute('aria-controls', 'panel-b');
+        await instancesPage.first.componentLocator.evaluate((element) => element.remove());
+        await expect(instancesPage.triggerB).toHaveAttribute('aria-controls', 'panel-b');
+        await instancesPage.second.componentLocator.evaluate((element) => element.remove());
+        await expect(instancesPage.triggerB).not.toHaveAttribute('aria-controls');
     });
 
     test('should transfer ownership when the owner changes trigger', async ({ page }) => {
-        await setup(page);
-        await page.locator('#panel-b').evaluate(async (element) => {
+        const instancesPage = await setup(page);
+        await instancesPage.second.componentLocator.evaluate(async (element) => {
             const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
             popover.trigger = 'trigger-a';
             await popover.updateComplete;
         });
-        await page.locator('#panel-a').evaluate(async (element) => {
+        await instancesPage.first.componentLocator.evaluate(async (element) => {
             const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
             popover.trigger = 'trigger-b';
             await popover.updateComplete;
         });
-        await expect(page.locator('#trigger-a')).toHaveAttribute('aria-controls', 'panel-b');
-        await expect(page.locator('#trigger-b')).toHaveAttribute('aria-controls', 'panel-a');
+        await expect(instancesPage.triggerA).toHaveAttribute('aria-controls', 'panel-b');
+        await expect(instancesPage.triggerB).toHaveAttribute('aria-controls', 'panel-a');
     });
 
     test('should not transfer ownership to a disconnected waiting popover', async ({ page }) => {
-        await setup(page);
-        await page.locator('#panel-b').evaluate(async (element) => {
+        const instancesPage = await setup(page);
+        await instancesPage.second.componentLocator.evaluate(async (element) => {
             const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
             popover.trigger = 'trigger-a';
             await popover.updateComplete;
             popover.remove();
         });
-        await page.locator('#panel-a').evaluate((element) => element.remove());
-        await expect(page.locator('#trigger-a')).not.toHaveAttribute('aria-controls');
+        await instancesPage.first.componentLocator.evaluate((element) => element.remove());
+        await expect(instancesPage.triggerA).not.toHaveAttribute('aria-controls');
     });
 
     test('should resolve trigger IDs containing CSS selector characters', async ({ page }) => {
-        await setup(page);
-        await page.locator('#trigger-a').evaluate((element) => { element.id = 'trigger:with.special[characters]'; });
-        await page.locator('#panel-a').evaluate(async (element) => {
+        const instancesPage = await setup(page);
+        await instancesPage.triggerA.evaluate((element) => { element.id = 'trigger:with.special[characters]'; });
+        await instancesPage.first.componentLocator.evaluate(async (element) => {
             const popover = element as HTMLElement & { trigger: string; updateComplete: Promise<unknown> };
             popover.trigger = 'trigger:with.special[characters]';
             await popover.updateComplete;
         });
-        await expect(page.locator('[id="trigger:with.special[characters]"]')).toHaveAttribute('aria-controls', 'panel-a');
+        await expect(instancesPage.specialTrigger).toHaveAttribute('aria-controls', 'panel-a');
     });
 });
