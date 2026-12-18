@@ -63,6 +63,7 @@
     }
 }
 
+// Color variants and subtle treatment
 .c-avatar--neutral {
     --int-states-mixin-bg-color: var(--dt-color-container-inverse);
     color: var(--dt-color-content-interactive-primary);
@@ -227,6 +228,30 @@
     @include p.interactive-states('--dt-color-transparent', 'transparent');
 }
 
+// Disabled state
+.c-avatar.is-disabled {
+    --int-states-mixin-bg-color: var(--dt-color-disabled-01);
+    color: var(--dt-color-content-disabled);
+
+    &.c-avatar--anchor {
+        pointer-events: none;
+    }
+}
+
+.c-avatar.is-disabled.c-avatar--unauthenticated {
+    --int-states-mixin-bg-color: var(--dt-color-transparent);
+    color: var(--dt-color-content-disabled-solid);
+}
+
+.c-avatar.is-disabled:has(> .c-avatar--image) {
+    --int-states-mixin-bg-color: var(--dt-color-transparent);
+
+    > .c-avatar--image {
+        opacity: 0.5;
+    }
+}
+
+// Sizes
 .c-avatar--xxsmall {
     --avatar-size: 24px;
     --avatar-font-size: #{p.font-size(--dt-font-caption-size)};

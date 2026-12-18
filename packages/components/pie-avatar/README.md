@@ -45,6 +45,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `variant` | "neutral", "brand-01", "brand-03", "brand-04", "brand-05", "brand-06", "brand-08" | The colour variant of the avatar. | `neutral` |
 | `isSubtle` | — | When `true`, applies the subtle colour treatment. | `false` |
 | `isUnauthenticated` | — | When `true`, renders the user icon using the unauthenticated styling. The colour variant and `isSubtle` are ignored and the avatar renders without a background, other than the hover and active tints on interactive avatars. | `false` |
+| `disabled` | — | When `true`, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`) are not focusable or clickable and the disabled colour treatment is applied. | `false` |
 | `hasOutline` | — | When `true`, applies a border around the image variant of the avatar. | `false` |
 
 ### Slots

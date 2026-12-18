@@ -72,6 +72,12 @@ export interface AvatarProps {
     isUnauthenticated?: boolean;
 
     /**
+    * When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`)
+    * are not focusable or clickable and the disabled colour treatment is applied.
+    */
+    disabled?: boolean;
+
+    /**
      * When set to true, applies border on the image variant of the pie-avatar.
      */
     hasOutline?: boolean
@@ -85,6 +91,7 @@ export const defaultProps: DefaultProps = {
     variant: 'neutral',
     isSubtle: false,
     isUnauthenticated: false,
+    disabled: false,
     hasOutline: false,
 };
 
