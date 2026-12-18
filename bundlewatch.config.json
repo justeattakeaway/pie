@@ -246,7 +246,7 @@
     },
     {
       "path": "./packages/components/pie-popover/dist/*.js",
-      "maxSize": "3 KB"
+      "maxSize": "5 KB"
     }
   ],
   "defaultCompression": "gzip",

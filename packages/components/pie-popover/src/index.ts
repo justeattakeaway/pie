@@ -17,6 +17,7 @@ import {
     type OriginalNativeAria,
     defaultProps,
     focusManagementModes,
+    positions,
 } from './defs';
 
 // Valid values available to consumers
@@ -43,6 +44,16 @@ const interactionPopover = (path: EventTarget[]): PiePopover | undefined => {
  * @event {Event} pie-popover-open - Requests that the consumer sets `isOpen` to `true` after trigger activation.
  * @event {Event} pie-popover-close - Requests that the consumer sets `isOpen` to `false` after trigger activation, an outside interaction or Escape.
  * @slot - Default slot for popover content.
+ * @cssprop [--popover-background-color=var(--dt-color-container-default)] - Surface background.
+ * @cssprop [--popover-padding-block=var(--dt-spacing-b)] - Surface block-axis padding.
+ * @cssprop [--popover-padding-inline=var(--dt-spacing-b)] - Surface inline-axis padding.
+ * @cssprop [--popover-border-radius=var(--dt-radius-rounded-c)] - Surface corner radius.
+ * @cssprop [--popover-box-shadow=var(--dt-elevation-below-10)] - Surface elevation.
+ * @cssprop [--popover-offset=var(--dt-spacing-b)] - Gap from the trigger.
+ * @cssprop [--popover-inline-size=max-content] - Surface width.
+ * @cssprop [--popover-min-inline-size=160px] - Minimum surface width.
+ * @cssprop [--popover-max-inline-size=none] - Maximum surface width.
+ * @cssprop [--popover-max-block-size=none] - Maximum surface height; overflowing content scrolls.
  */
 @safeCustomElement('pie-popover')
 export class PiePopover extends PieElement implements PopoverProps {
@@ -56,6 +67,10 @@ export class PiePopover extends PieElement implements PopoverProps {
     @validPropertyValues(componentSelector, focusManagementModes, defaultProps.focusManagement)
     public focusManagement = defaultProps.focusManagement;
 
+    @property({ type: String })
+    @validPropertyValues(componentSelector, positions, defaultProps.position)
+    public position = defaultProps.position;
+
     private _triggerElement: HTMLElement | null = null;
 
     private _waitingTrigger: HTMLElement | null = null;
@@ -67,6 +82,8 @@ export class PiePopover extends PieElement implements PopoverProps {
     private _resizeObserver: ResizeObserver | undefined;
 
     private _idObserver: MutationObserver | undefined;
+
+    private _directionObserver: MutationObserver | undefined;
 
     private _pieTriggerOriginalAria: PieTrigger['aria'] | undefined;
 
@@ -112,6 +129,10 @@ export class PiePopover extends PieElement implements PopoverProps {
             } else {
                 this._stopInteractionListeners();
             }
+        }
+
+        if (changedProperties.has('position') && this.isOpen) {
+            this._schedulePosition();
         }
     }
 
@@ -352,6 +373,30 @@ export class PiePopover extends PieElement implements PopoverProps {
             if (this.parentElement) this._resizeObserver.observe(this.parentElement);
         }
 
+        // Direction can be inherited through nested shadow hosts or changed while open.
+        if (typeof MutationObserver !== 'undefined') {
+            let { direction } = getComputedStyle(this);
+            this._directionObserver = new MutationObserver((mutations) => {
+                const currentDirection = getComputedStyle(this).direction;
+                // Ignore our own positioning style updates unless they changed direction.
+                if (currentDirection !== direction || mutations.some((mutation) => mutation.target !== this || mutation.attributeName !== 'style')) {
+                    this._schedulePosition();
+                }
+                direction = currentDirection;
+            });
+            this._directionObserver.observe(this, { attributes: true, attributeFilter: ['dir', 'class', 'style'] });
+            let ancestor: Node | null = this.parentNode;
+            while (ancestor) {
+                if (ancestor instanceof Element) {
+                    this._directionObserver.observe(ancestor, {
+                        attributes: true,
+                        attributeFilter: ['dir', 'class', 'style'],
+                    });
+                }
+                ancestor = ancestor.parentNode ?? (isShadowRoot(ancestor) ? ancestor.host : null);
+            }
+        }
+
         this._interactionController = controller;
     }
 
@@ -360,6 +405,8 @@ export class PiePopover extends PieElement implements PopoverProps {
         this._interactionController = undefined;
         this._resizeObserver?.disconnect();
         this._resizeObserver = undefined;
+        this._directionObserver?.disconnect();
+        this._directionObserver = undefined;
 
         if (this._positionFrame) {
             cancelAnimationFrame(this._positionFrame);
@@ -368,11 +415,11 @@ export class PiePopover extends PieElement implements PopoverProps {
     }
 
     private _schedulePosition = (): void => {
-        if (isServer || this._positionFrame || !this.isOpen) return;
+        if (isServer || this._positionFrame || !this.isOpen || !this.isConnected) return;
 
         this._positionFrame = requestAnimationFrame(() => {
             this._positionFrame = 0;
-            this._position();
+            if (this.isOpen && this.isConnected) this._position();
         });
     };
 
@@ -383,23 +430,31 @@ export class PiePopover extends PieElement implements PopoverProps {
         if (!trigger) return;
 
         const triggerRect = trigger.getBoundingClientRect();
-        if (!containingBlock) {
-            this.style.setProperty('--popover-block-start', `${triggerRect.bottom}px`);
-            this.style.setProperty('--popover-inline-start', `${triggerRect.left}px`);
-            return;
+        const isRtl = getComputedStyle(this).direction === 'rtl';
+        const isEnd = this.position.endsWith('-end');
+        const isTop = this.position.startsWith('top-');
+        const alignRight = isEnd !== isRtl;
+        const triggerX = alignRight ? triggerRect.right : triggerRect.left;
+        const triggerY = isTop ? triggerRect.top : triggerRect.bottom;
+        let left = triggerX;
+        let top = triggerY;
+
+        if (containingBlock) {
+            const rect = containingBlock.getBoundingClientRect();
+            // Client rects are in viewport pixels; CSS offsets are in the containing block's coordinates.
+            const width = containingBlock.offsetWidth;
+            const height = containingBlock.offsetHeight;
+            const scaleX = width && Number.isFinite(rect.width) && rect.width > 0 ? rect.width / width : 1;
+            const scaleY = height && Number.isFinite(rect.height) && rect.height > 0 ? rect.height / height : 1;
+            left = (triggerX - rect.left) / scaleX - containingBlock.clientLeft + containingBlock.scrollLeft;
+            top = (triggerY - rect.top) / scaleY - containingBlock.clientTop + containingBlock.scrollTop;
         }
 
-        const containingBlockRect = containingBlock.getBoundingClientRect();
-        const computedStyle = getComputedStyle(containingBlock);
-        const innerInlineStart = containingBlockRect.left + containingBlock.clientLeft;
-        const innerInlineEnd = innerInlineStart + containingBlock.clientWidth;
-        const inlineStart = computedStyle.direction === 'rtl'
-            ? innerInlineEnd - triggerRect.right + containingBlock.scrollLeft
-            : triggerRect.left - innerInlineStart + containingBlock.scrollLeft;
-        const blockStart = triggerRect.bottom - containingBlockRect.top - containingBlock.clientTop + containingBlock.scrollTop;
-
-        this.style.setProperty('--popover-block-start', `${blockStart}px`);
-        this.style.setProperty('--popover-inline-start', `${inlineStart}px`);
+        this.style.setProperty('--popover-left', `${left}px`);
+        this.style.setProperty('--popover-top', `${top}px`);
+        this.style.setProperty('--popover-translate-inline', alignRight ? '-100%' : '0%');
+        this.style.setProperty('--popover-translate-block', isTop ? '-100%' : '0%');
+        this.style.setProperty('--popover-offset-direction', isTop ? '-1' : '1');
     }
 
     render () {
