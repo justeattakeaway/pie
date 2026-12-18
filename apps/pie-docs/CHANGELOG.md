@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.27.8
+
+### Patch Changes
+
+- Updated dependencies [[`d3dfe44`](https://github.com/justeattakeaway/pie/commit/d3dfe44cc82adfb18e46a1fa56ae3c145fdaea8a)]:
+  - @justeattakeaway/pie-webc@1.4.0
+
 ## 5.27.7
 
 ### Patch Changes

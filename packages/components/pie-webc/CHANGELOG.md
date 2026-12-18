@@ -1,5 +1,20 @@
 # @justeattakeaway/pie-webc
 
+## 1.4.0
+
+### Minor Changes
+
+- [Added] - Added popover placement and surface sizing options, including scrolling for constrained content. ([#3406](https://github.com/justeattakeaway/pie/pull/3406)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Changed] - Split popover surface padding into block and inline CSS variables.
+
+### Patch Changes
+
+- Updated dependencies [[`4c8e13b`](https://github.com/justeattakeaway/pie/commit/4c8e13b268fae989ebe2ab4c69b7056c474830fc), [`d3dfe44`](https://github.com/justeattakeaway/pie/commit/d3dfe44cc82adfb18e46a1fa56ae3c145fdaea8a)]:
+  - @justeattakeaway/pie-list@1.1.4
+  - @justeattakeaway/pie-popover@0.3.0
+  - @justeattakeaway/pie-dropdown@0.2.1
+
 ## 1.3.2
 
 ### Patch Changes

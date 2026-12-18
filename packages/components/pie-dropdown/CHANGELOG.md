@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [[`4c8e13b`](https://github.com/justeattakeaway/pie/commit/4c8e13b268fae989ebe2ab4c69b7056c474830fc)]:
+  - @justeattakeaway/pie-list@1.1.4
+
 ## 0.2.0
 
 ### Minor Changes

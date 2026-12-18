@@ -1,5 +1,13 @@
 # @justeattakeaway/pie-popover
 
+## 0.3.0
+
+### Minor Changes
+
+- [Added] - Added popover placement and surface sizing options, including scrolling for constrained content. ([#3406](https://github.com/justeattakeaway/pie/pull/3406)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Changed] - Split popover surface padding into block and inline CSS variables.
+
 ## 0.2.0
 
 ### Minor Changes

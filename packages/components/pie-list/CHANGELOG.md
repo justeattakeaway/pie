@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-list
 
+## 1.1.4
+
+### Patch Changes
+
+- [Changed] - Document and demonstrate using a `pie-button` in the `pie-list-item` `trailing` slot. ([#3413](https://github.com/justeattakeaway/pie/pull/3413)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
 ## 1.1.3
 
 ### Patch Changes

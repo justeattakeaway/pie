@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.93.0
+
+### Minor Changes
+
+- [Added] - Display each component's status as a `pie-tag` at the end of its sidebar item. ([#3412](https://github.com/justeattakeaway/pie/pull/3412)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- [Added] - Added popover placement and surface sizing options, including scrolling for constrained content. ([#3406](https://github.com/justeattakeaway/pie/pull/3406)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Changed] - Split popover surface padding into block and inline CSS variables.
+
+### Patch Changes
+
+- [Changed] - Document and demonstrate using a `pie-button` in the `pie-list-item` `trailing` slot. ([#3413](https://github.com/justeattakeaway/pie/pull/3413)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies [[`d3dfe44`](https://github.com/justeattakeaway/pie/commit/d3dfe44cc82adfb18e46a1fa56ae3c145fdaea8a)]:
+  - @justeattakeaway/pie-webc@1.4.0
+
 ## 1.92.2
 
 ### Patch Changes
