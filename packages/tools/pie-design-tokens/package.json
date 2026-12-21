@@ -38,7 +38,7 @@
     "mkdirp": "1.0.4"
   },
   "devDependencies": {
-    "eslint-plugin-jest": "29.17.2",
+    "eslint-plugin-jest": "29.17.5",
     "jest": "26.3.0"
   },
   "eyeglass": {
