@@ -1,5 +1,11 @@
 # @justeattakeaway/pie-avatar
 
+## 0.13.0
+
+### Minor Changes
+
+- [Added] - `disabled` prop. ([#3407](https://github.com/justeattakeaway/pie/pull/3407)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
 ## 0.12.0
 
 ### Minor Changes
