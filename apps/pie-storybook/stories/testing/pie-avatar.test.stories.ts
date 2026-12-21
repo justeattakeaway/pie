@@ -59,7 +59,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
             options: variants,
         },
         isSubtle: {
-            description: 'When true, applies the subtle colour treatment.',
+            description: 'When true, applies subtle styling.',
             control: 'boolean',
         },
         isUnauthenticated: {
@@ -180,6 +180,9 @@ export const WithAnchorAsImageAndDisabled = createStory<OptionalAvatarProps>(Tem
     tag: 'a',
     src: './static/images/pie-avatar--static-image.jpg',
     href: 'https://pie.design',
+    target: '_blank',
+    rel: 'noopener',
+    aria: { label: 'Test label' },
     disabled: true,
 })();
 

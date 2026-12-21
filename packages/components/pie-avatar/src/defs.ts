@@ -62,7 +62,7 @@ export interface AvatarProps {
     variant?: typeof variants[number];
 
     /**
-    * When true, renders the avatar with the subtle colour treatment.
+    * When true, renders the avatar with subtle styling.
     */
     isSubtle?: boolean;
 
@@ -73,7 +73,7 @@ export interface AvatarProps {
 
     /**
     * When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`)
-    * are not focusable or clickable and the disabled colour treatment is applied.
+    * cannot be activated, are skipped by Tab and have disabled styling applied.
     */
     disabled?: boolean;
 

@@ -43,9 +43,9 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `size` | "xxsmall", "xsmall", "small", "medium", "large" | The size of the avatar. Scales the container, font size and icon size together. | `small` |
 | `isIcon` | — | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
 | `variant` | "neutral", "brand-01", "brand-03", "brand-04", "brand-05", "brand-06", "brand-08" | The colour variant of the avatar. | `neutral` |
-| `isSubtle` | — | When `true`, applies the subtle colour treatment. | `false` |
+| `isSubtle` | — | When `true`, applies subtle styling. | `false` |
 | `isUnauthenticated` | — | When `true`, renders the user icon using the unauthenticated styling. The colour variant and `isSubtle` are ignored and the avatar renders without a background, other than the hover and active tints on interactive avatars. | `false` |
-| `disabled` | — | When `true`, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`) are not focusable or clickable and the disabled colour treatment is applied. | `false` |
+| `disabled` | — | When `true`, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab. Disabled links omit `href`, `target` and `rel` and are exposed as disabled links. | `false` |
 | `hasOutline` | — | When `true`, applies a border around the image variant of the avatar. | `false` |
 
 ### Slots

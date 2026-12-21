@@ -73,7 +73,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
             },
         },
         isSubtle: {
-            description: 'When true, applies the subtle colour treatment.',
+            description: 'When true, applies subtle styling.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.isSubtle,
@@ -87,7 +87,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
             },
         },
         disabled: {
-            description: 'When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`) are not focusable or clickable and the disabled colour treatment is applied.',
+            description: 'When true, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.disabled,

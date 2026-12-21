@@ -171,8 +171,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     }
 
     /**
-     * Stops a disabled anchor avatar navigating or letting its click bubble beyond the host.
-     * An anchor can't be natively disabled, so it needs this guard.
+     * Prevents the default action and stops disabled avatar clicks bubbling beyond the host.
      *
      * @private
      */
@@ -264,11 +263,11 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
             return html`<a
                 data-test-id="pie-avatar-anchor"
                 class="${classMap(classes)}"
-                href=${ifDefined(href)}
-                target=${ifDefined(target)}
-                rel=${ifDefined(rel)}
+                href=${ifDefined(this.disabled ? undefined : href)}
+                target=${ifDefined(this.disabled ? undefined : target)}
+                rel=${ifDefined(this.disabled ? undefined : rel)}
+                role=${ifDefined(this.disabled ? 'link' : undefined)}
                 aria-disabled=${ifDefined(this.disabled ? 'true' : undefined)}
-                tabindex=${ifDefined(this.disabled ? '-1' : undefined)}
                 aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 

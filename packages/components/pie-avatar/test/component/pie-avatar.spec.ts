@@ -659,17 +659,85 @@ test.describe('PieAvatar - disabled', () => {
         await expect(page.getByTestId('pie-avatar-button')).toBeDisabled();
     });
 
-    test('should set aria-disabled and remove the anchor from the tab order when disabled and tag is a', async ({ page }) => {
+    test('should render a disabled link without navigation attributes when disabled and tag is a', async ({ page }) => {
         // Arrange
         const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
         await avatarPage.load();
 
         // Act
         const avatarAnchor = page.getByTestId('pie-avatar-anchor');
+        await avatarAnchor.evaluate((anchor: HTMLElement) => anchor.focus());
 
         // Assert
+        await expect(avatarAnchor).toHaveAttribute('role', 'link');
         await expect(avatarAnchor).toHaveAttribute('aria-disabled', 'true');
-        await expect(avatarAnchor).toHaveAttribute('tabindex', '-1');
+        await expect(avatarAnchor).toHaveAttribute('aria-label', 'Test label');
+        await expect(avatarAnchor).not.toHaveAttribute('href');
+        await expect(avatarAnchor).not.toHaveAttribute('target');
+        await expect(avatarAnchor).not.toHaveAttribute('rel');
+        await expect(page.getByRole('link', { name: 'Test label' })).toBeDisabled();
+        await expect(avatarAnchor).not.toBeFocused();
+    });
+
+    test('should skip the disabled link when tabbing', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
+        await avatarPage.load();
+        await page.locator('pie-avatar').evaluate((avatar) => {
+            const before = document.createElement('button');
+            const after = document.createElement('button');
+            before.setAttribute('data-test-id', 'before-avatar');
+            after.setAttribute('data-test-id', 'after-avatar');
+            avatar.before(before);
+            avatar.after(after);
+        });
+        await page.getByTestId('before-avatar').focus();
+
+        // Act
+        await page.keyboard.press('Tab');
+
+        // Assert
+        await expect(page.getByTestId('after-avatar')).toBeFocused();
+    });
+
+    test('should restore link attributes when re-enabled', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
+        await avatarPage.load();
+        const avatarAnchor = page.getByTestId('pie-avatar-anchor');
+
+        // Act
+        await page.locator('pie-avatar').evaluate((avatar) => avatar.removeAttribute('disabled'));
+
+        // Assert
+        await expect(avatarAnchor).toHaveAttribute('href', 'https://pie.design');
+        await expect(avatarAnchor).toHaveAttribute('target', '_blank');
+        await expect(avatarAnchor).toHaveAttribute('rel', 'noopener');
+        await expect(avatarAnchor).not.toHaveAttribute('role');
+        await expect(avatarAnchor).not.toHaveAttribute('aria-disabled');
+    });
+
+    test('should remove link navigation when an already-focused avatar becomes disabled', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image');
+        await avatarPage.load();
+        const avatar = page.locator('pie-avatar');
+        const avatarAnchor = page.getByTestId('pie-avatar-anchor');
+        await avatarAnchor.focus();
+        await expect(avatarAnchor).toBeFocused();
+        const url = page.url();
+
+        // Act
+        await avatar.evaluate(async (element) => {
+            element.setAttribute('disabled', '');
+            await (element as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete;
+        });
+        await page.keyboard.press('Enter');
+
+        // Assert
+        await expect(avatarAnchor).not.toHaveAttribute('href');
+        await expect(avatarAnchor).toHaveAttribute('aria-disabled', 'true');
+        expect(page.url()).toBe(url);
     });
 
     test('should disable pointer events on the anchor when disabled and tag is a', async ({ page }) => {
@@ -716,6 +784,29 @@ test.describe('PieAvatar - disabled', () => {
         await page.locator('pie-avatar').click();
 
         // Assert
+        expect(await page.evaluate(() => window.__avatarClicks)).toBe(0);
+    });
+
+    test('should cancel disabled anchor clicks and stop them bubbling beyond the host', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--with-anchor-as-image-and-disabled');
+        await avatarPage.load();
+        await page.evaluate(() => {
+            window.__avatarClicks = 0;
+            document.addEventListener('click', () => {
+                window.__avatarClicks = (window.__avatarClicks ?? 0) + 1;
+            });
+        });
+
+        // Act
+        const cancelled = await page.getByTestId('pie-avatar-anchor').evaluate((anchor) => {
+            const event = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true });
+            anchor.dispatchEvent(event);
+            return event.defaultPrevented;
+        });
+
+        // Assert
+        expect(cancelled).toBe(true);
         expect(await page.evaluate(() => window.__avatarClicks)).toBe(0);
     });
 });
