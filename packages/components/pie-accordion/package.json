@@ -6,7 +6,7 @@
     "url": "https://github.com/justeattakeaway/pie",
     "directory": "packages/components/pie-accordion"
   },
-  "version": "1.0.7",
+  "version": "1.0.8",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -44,12 +44,12 @@
   "devDependencies": {
     "@justeattakeaway/pie-components-config": "0.21.8",
     "@justeattakeaway/pie-css": "1.9.4",
-    "@justeattakeaway/pie-monorepo-utils": "0.9.15"
+    "@justeattakeaway/pie-monorepo-utils": "0.9.16"
   },
   "dependencies": {
-    "@justeattakeaway/pie-divider": "1.5.41",
-    "@justeattakeaway/pie-icons-webc": "1.32.2",
-    "@justeattakeaway/pie-webc-core": "22.1.2"
+    "@justeattakeaway/pie-divider": "1.5.42",
+    "@justeattakeaway/pie-icons-webc": "1.32.3",
+    "@justeattakeaway/pie-webc-core": "22.2.0"
   },
   "customElements": "custom-elements.json",
   "sideEffects": [

@@ -1,5 +1,24 @@
 # @justeattakeaway/pie-cookie-banner
 
+## 1.12.9
+
+### Patch Changes
+
+- [Updated] - `dompurify` to `3.5.2` to address high-risk XSS vulnerabilities ([#3415](https://github.com/justeattakeaway/pie/pull/3415)) by [@fernandofranca](https://github.com/fernandofranca)
+
+## 1.12.8
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-button@1.17.0
+  - @justeattakeaway/pie-icon-button@2.9.0
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-modal@1.27.23
+  - @justeattakeaway/pie-divider@1.5.42
+  - @justeattakeaway/pie-link@1.5.16
+  - @justeattakeaway/pie-switch@2.7.15
+
 ## 1.12.7
 
 ### Patch Changes

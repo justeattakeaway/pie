@@ -1,5 +1,18 @@
 # @justeattakeaway/pie-list
 
+## 1.1.4
+
+### Patch Changes
+
+- [Changed] - Document and demonstrate using a `pie-button` in the `pie-list-item` `trailing` slot. ([#3413](https://github.com/justeattakeaway/pie/pull/3413)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+## 1.1.3
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+
 ## 1.1.2
 
 ### Patch Changes

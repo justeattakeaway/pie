@@ -1,5 +1,70 @@
 # Changelog
 
+## 1.93.1
+
+### Patch Changes
+
+- [Updated] - `dompurify` to `3.5.2` to address high-risk XSS vulnerabilities ([#3415](https://github.com/justeattakeaway/pie/pull/3415)) by [@fernandofranca](https://github.com/fernandofranca)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.4.1
+
+## 1.93.0
+
+### Minor Changes
+
+- [Added] - Display each component's status as a `pie-tag` at the end of its sidebar item. ([#3412](https://github.com/justeattakeaway/pie/pull/3412)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- [Added] - Added popover placement and surface sizing options, including scrolling for constrained content. ([#3406](https://github.com/justeattakeaway/pie/pull/3406)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Changed] - Split popover surface padding into block and inline CSS variables.
+
+### Patch Changes
+
+- [Changed] - Document and demonstrate using a `pie-button` in the `pie-list-item` `trailing` slot. ([#3413](https://github.com/justeattakeaway/pie/pull/3413)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies [[`d3dfe44`](https://github.com/justeattakeaway/pie/commit/d3dfe44cc82adfb18e46a1fa56ae3c145fdaea8a)]:
+  - @justeattakeaway/pie-webc@1.4.0
+
+## 1.92.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.2
+
+## 1.92.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.1
+
+## 1.92.0
+
+### Minor Changes
+
+- [Added] - Added a controlled popover with PIE trigger support, accessible dismissal behaviour and a token-based surface. ([#3388](https://github.com/justeattakeaway/pie/pull/3388)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+  [Added] - Added `aria.controls` support to `pie-button`.
+  [Added] - Added `aria.controlsElement` to PIE button and icon button for cross-shadow ARIA relationships.
+  [Added] - Added a shared `syncAriaControls` utility for interactive elements.
+  [Fixed] - PIE button and icon-button hosts now forward programmatic focus to their internal interactive elements when shadow-root focus delegation is unavailable.
+  [Fixed] - Connected PIE popover triggers to their controlled surface without invalid cross-shadow ID references.
+  [Fixed] - Prevented closed or unrelated popovers from moving focus when Escape is pressed.
+  [Fixed] - Isolated popover interactions and protected shared trigger ownership.
+  [Changed] - Improved popover trigger lookup on pages with many elements.
+
+### Patch Changes
+
+- [Added] - An npm setup section in the contribution guide, for new packages. ([#3381](https://github.com/justeattakeaway/pie/pull/3381)) by [@siggerzz](https://github.com/siggerzz)
+
+  [Changed] - The CI Tooling page says that snapshots publish with trusted publishing, and what to do when a package is not on npm yet.
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14)]:
+  - @justeattakeaway/pie-webc@1.3.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 1.91.1
 
 ### Patch Changes

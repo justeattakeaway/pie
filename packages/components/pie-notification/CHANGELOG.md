@@ -1,5 +1,14 @@
 # @justeattakeaway/pie-notification
 
+## 1.0.9
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-icon-button@2.9.0
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
 ## 1.0.8
 
 ### Patch Changes

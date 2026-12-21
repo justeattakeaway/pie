@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-storybook",
-  "version": "1.91.1",
+  "version": "1.93.1",
   "private": true,
   "description": "Storybook for PIE Design System components",
   "scripts": {
@@ -18,13 +18,13 @@
   "dependencies": {
     "@justeat/pie-design-tokens": "7.16.1",
     "@justeattakeaway/pie-css": "1.9.4",
-    "@justeattakeaway/pie-icons-webc": "1.32.2",
-    "@justeattakeaway/pie-webc": "1.2.1",
-    "dompurify": "3.4.15"
+    "@justeattakeaway/pie-icons-webc": "1.32.3",
+    "@justeattakeaway/pie-webc": "1.4.1",
+    "dompurify": "3.5.2"
   },
   "devDependencies": {
     "@justeattakeaway/pie-icons-configs": "5.21.0",
-    "@justeattakeaway/pie-monorepo-utils": "0.9.15",
+    "@justeattakeaway/pie-monorepo-utils": "0.9.16",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/addon-designs": "11.1.4",
     "@storybook/addon-docs": "10.6.10",
@@ -32,7 +32,6 @@
     "@storybook/html": "10.6.10",
     "@storybook/web-components": "10.6.10",
     "@storybook/web-components-vite": "10.6.10",
-    "@types/dompurify": "3.2.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-syntax-highlighter": "16.1.1",
