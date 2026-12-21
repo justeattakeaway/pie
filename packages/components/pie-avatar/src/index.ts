@@ -65,6 +65,9 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     @property({ type: Boolean })
     public isUnauthenticated: AvatarProps['isUnauthenticated'] = defaultProps.isUnauthenticated;
 
+    @property({ type: Boolean })
+    public disabled: AvatarProps['disabled'] = defaultProps.disabled;
+
     @property({ type: String })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
@@ -168,6 +171,28 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     }
 
     /**
+     * Prevents the default action and stops disabled avatar clicks bubbling beyond the host.
+     *
+     * @private
+     */
+    private _handleClick = (event: MouseEvent): void => {
+        if (this.disabled) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    };
+
+    connectedCallback (): void {
+        super.connectedCallback();
+        this.addEventListener('click', this._handleClick);
+    }
+
+    disconnectedCallback (): void {
+        this.removeEventListener('click', this._handleClick);
+        super.disconnectedCallback();
+    }
+
+    /**
      * Renders an image.
      * We assign an empty string to the alt attribute for a11y clarity as it explicitly declares the image as decorative
      *
@@ -225,21 +250,24 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
             [`c-avatar--${this.variant}`]: !this.isUnauthenticated,
             'c-avatar--subtle': !this.isUnauthenticated && this.isSubtle === true,
             'c-avatar--unauthenticated': this.isUnauthenticated === true,
+            'is-disabled': this.disabled === true,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
         };
 
         if (tag === 'button') {
-            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}">${content}</button>`;
+            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}" ?disabled=${this.disabled}>${content}</button>`;
         }
 
         if (tag === 'a') {
             return html`<a
                 data-test-id="pie-avatar-anchor"
                 class="${classMap(classes)}"
-                href=${ifDefined(href)}
-                target=${ifDefined(target)}
-                rel=${ifDefined(rel)}
+                href=${ifDefined(this.disabled ? undefined : href)}
+                target=${ifDefined(this.disabled ? undefined : target)}
+                rel=${ifDefined(this.disabled ? undefined : rel)}
+                role=${ifDefined(this.disabled ? 'link' : undefined)}
+                aria-disabled=${ifDefined(this.disabled ? 'true' : undefined)}
                 aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 

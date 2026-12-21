@@ -73,7 +73,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
             },
         },
         isSubtle: {
-            description: 'When true, applies the subtle colour treatment.',
+            description: 'When true, applies subtle styling.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.isSubtle,
@@ -84,6 +84,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.isUnauthenticated,
+            },
+        },
+        disabled: {
+            description: 'When true, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab.',
+            control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.disabled,
             },
         },
         hasOutline: {
@@ -104,12 +111,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, hasOutline,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, disabled, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
         ?isIcon="${isIcon}"
         ?isSubtle="${isSubtle}"
         ?isUnauthenticated="${isUnauthenticated}"
+        ?disabled="${disabled}"
         label="${ifDefined(label)}"
         tag="${ifDefined(tag)}"
         src="${ifDefined(src)}"

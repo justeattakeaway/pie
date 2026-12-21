@@ -7,6 +7,8 @@ const interactiveAvatarStories = [
     'avatar--with-button-as-icon',
     'avatar--with-anchor-as-image',
     'avatar--with-anchor-as-icon',
+    'avatar--with-button-as-image-and-disabled',
+    'avatar--with-anchor-as-image-and-disabled',
 ];
 
 test.describe('PieAvatar - Accessibility tests', () => {
