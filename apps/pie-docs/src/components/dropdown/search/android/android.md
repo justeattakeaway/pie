@@ -45,8 +45,8 @@ shouldShowContents: true
         "**Leading icon:** Visually supports the options.",
         "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
         "**Chevron icon:** Used to indicate there is additional content revealed when interacting with the dropdown.",
-        "**Assistive text (optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages.",
-        "**Clear icon (optional):** Appears upon user selection, and clears the selection when tapped."
+        "**Clear icon (optional):** Appears upon user selection, and clears the selection when tapped.",
+        "**Assistive text (optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages."
     ]
 } %}
 
@@ -58,7 +58,7 @@ shouldShowContents: true
 
 {% list {
     type: listTypes.ordered,
-    start: 7,
+    start: 8,
     items: [
         "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
         "**Multi-select chip:** Used to indicate the number of selected items in all multiple selection variants.",
@@ -519,7 +519,8 @@ The interactions for both the single and multi select are the same in the collap
     items: [
         "**Close the popover:** A popover list will disappear from underneath.",
         "**Search input:** Allows users to search the options list.",
-        "**Selects option and closes the popover:** Selection made, and the popover list will disappear from underneath."
+        "**Selects option and closes the popover:** Selection made, and the popover list will disappear from underneath.",
+        "**Deselect option:** Selection removed."
     ]
 } %}
 

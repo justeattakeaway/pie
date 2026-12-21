@@ -31,15 +31,9 @@ shouldShowContents: true
 ## Anatomy
 
 {% contentPageImage {
-    src:"../../../assets/img/components/dropdown/android/anatomy-field.svg",
+    src:"../../../assets/img/components/dropdown/android/anatomy.svg",
     alt: "Annotated diagram of a dropdown component showing its main parts: form label, dropdown field, leading icon, placeholder/selection, chevron icon, clear icon, and assistive text.",
     width: 480
-} %}
-
-{% contentPageImage {
-    src:"../../../assets/img/components/dropdown/android/anatomy-popover.svg",
-    alt: "Annotated diagram showing a single select dropdown with a check icon on the selected option, and a multi select dropdown with a chip, checkboxes, and a scrollbar. Numbers 8 to 14 indicate the placeholder/selection, multi-select chip, dropdown popover, option, checkbox, check icon, and scrollbar.",
-    width: 817
 } %}
 
 {% list {
@@ -51,7 +45,20 @@ shouldShowContents: true
         "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
         "**Chevron icon:** Used to indicate there is additional content revealed when interacting with the dropdown.",
         "**Clear icon (Optional):** Appears upon user selection, and clears the selection when clicked.",
-        "**Assistive text (Optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages.",
+        "**Assistive text (Optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages."
+    ]
+} %}
+
+{% contentPageImage {
+    src:"../../../assets/img/components/dropdown/android/anatomy-2.svg",
+    alt: "Annotated diagram showing a single select dropdown with a check icon on the selected option, and a multi select dropdown with a chip, checkboxes, and a scrollbar. Numbers 8 to 14 indicate the placeholder/selection, multi-select chip, dropdown popover, option, checkbox, check icon, and scrollbar.",
+    width: 817
+} %}
+
+{% list {
+    type: listTypes.ordered,
+    start: 8,
+    items: [
         "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
         "**Multi-select chip:** Used to indicate the number of selected items in all multiple selection variants.",
         "**Dropdown popover:** Contains a list of selectable options for the user to choose from.",
@@ -485,6 +492,7 @@ The interactions for both the single and multi select are the same in the collap
 {% list {
     type: listTypes.ordered,
     items: [
+        "**Close the popover:** A popover list will disappear from underneath.",
         "**Selects or deselects option:** Selection made.",
         "**Deselects all options:** All selections removed."
     ]
