@@ -232,6 +232,7 @@
 .c-avatar.is-disabled {
     --int-states-mixin-bg-color: var(--dt-color-disabled-01);
     color: var(--dt-color-content-disabled);
+    cursor: default;
 
     &.c-avatar--anchor {
         pointer-events: none;
