@@ -6,8 +6,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -16,8 +20,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -26,8 +34,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -36,8 +48,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -46,8 +62,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -56,8 +76,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -66,8 +90,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -76,8 +104,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -86,8 +118,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -96,8 +132,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -106,8 +146,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -116,8 +160,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -126,8 +174,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -136,8 +188,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -146,8 +202,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -156,8 +216,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=True"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -166,8 +230,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -176,8 +244,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -186,8 +258,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -196,8 +272,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -206,8 +286,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -216,8 +300,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -226,8 +314,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -236,8 +328,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -246,8 +342,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -256,8 +356,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -266,8 +370,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -276,8 +384,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -286,8 +398,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -296,8 +412,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -306,8 +426,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
@@ -316,8 +440,460 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=False"
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Small"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=True, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\"\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=True, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     hideCurrentPage>\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=false, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=false, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=false, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=1575-121967",
+    "nodeId": "1575:121967",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n    >\n    <PieBreadcrumbItem href=\"/page-1\">Breadcrumb 1</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-2\">Breadcrumb 2</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-3\">Breadcrumb 3</PieBreadcrumbItem>\n    <PieBreadcrumbItem href=\"/page-4\">Breadcrumb 4</PieBreadcrumbItem>\n    <PieBreadcrumbItem>Current page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Breadcrumb 3=true, Breadcrumb 4=true, Current page=true, Scrim=False, Overflow=False, Chevron.Size=Large"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=314-28746",
@@ -326,8 +902,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     isCompact\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-url\">Destination page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Scrim=True"
+    "propertyCombinationLabel": "Scrim=True, Chevron / Chevron Left.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=314-28746",
@@ -336,7 +916,39 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
     "success": true,
     "snippet": "<PieBreadcrumb\n     isCompact>\n    <PieBreadcrumbItem href=\"/page-url\">Destination page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Scrim=False"
+    "propertyCombinationLabel": "Scrim=False, Chevron / Chevron Left.Size=Small"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=314-28746",
+    "nodeId": "314:28746",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     isCompact\n     variant=\"scrim\">\n    <PieBreadcrumbItem href=\"/page-url\">Destination page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Scrim=True, Chevron / Chevron Left.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=314-28746",
+    "nodeId": "314:28746",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-breadcrumb/src/index.ts",
+    "success": true,
+    "snippet": "<PieBreadcrumb\n     isCompact>\n    <PieBreadcrumbItem href=\"/page-url\">Destination page</PieBreadcrumbItem>\n</PieBreadcrumb>",
+    "imports": [
+      "import { PieBreadcrumb } from '@justeattakeaway/pie-webc/react/breadcrumb.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Scrim=False, Chevron / Chevron Left.Size=Large"
   }
 ]
