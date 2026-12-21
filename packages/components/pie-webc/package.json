@@ -1,7 +1,7 @@
 {
   "name": "@justeattakeaway/pie-webc",
   "description": "Component bundle containing all PIE web components",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/justeattakeaway/pie",
@@ -959,7 +959,7 @@
     "@justeattakeaway/pie-checkbox": "1.4.17",
     "@justeattakeaway/pie-checkbox-group": "1.2.19",
     "@justeattakeaway/pie-chip": "1.0.24",
-    "@justeattakeaway/pie-cookie-banner": "1.12.8",
+    "@justeattakeaway/pie-cookie-banner": "1.12.9",
     "@justeattakeaway/pie-data-table": "0.4.5",
     "@justeattakeaway/pie-divider": "1.5.42",
     "@justeattakeaway/pie-dropdown": "0.2.1",

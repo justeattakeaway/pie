@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-webc
 
+## 1.4.1
+
+### Patch Changes
+
+- Updated dependencies [[`4b3f958`](https://github.com/justeattakeaway/pie/commit/4b3f958523482da9f10345bd32e15c6d27877fe5)]:
+  - @justeattakeaway/pie-cookie-banner@1.12.9
+
 ## 1.4.0
 
 ### Minor Changes

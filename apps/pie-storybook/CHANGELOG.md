@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.93.1
+
+### Patch Changes
+
+- [Updated] - `dompurify` to `3.5.2` to address high-risk XSS vulnerabilities ([#3415](https://github.com/justeattakeaway/pie/pull/3415)) by [@fernandofranca](https://github.com/fernandofranca)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.4.1
+
 ## 1.93.0
 
 ### Minor Changes
