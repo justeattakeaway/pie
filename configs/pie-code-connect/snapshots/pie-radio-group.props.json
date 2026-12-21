@@ -54,6 +54,199 @@
           "True"
         ],
         "default": "False"
+      },
+      {
+        "name": "Form label.Tooltip icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.[𝐓] Multiline label",
+        "type": "TEXT",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Optional",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Tooltip",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Multiline label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Radio 1.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Radio 1"
+      },
+      {
+        "name": "Radio 1.Label",
+        "type": "BOOLEAN",
+        "targetLayer": "Radio 1"
+      },
+      {
+        "name": "Radio 1.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Radio 1"
+      },
+      {
+        "name": "Radio 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Radio 1"
+      },
+      {
+        "name": "Radio 1.Selected",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Radio 1"
+      },
+      {
+        "name": "Radio 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Error",
+          "Disabled"
+        ],
+        "targetLayer": "Radio 1"
+      },
+      {
+        "name": "Radio 2.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Radio 2"
+      },
+      {
+        "name": "Radio 2.Label",
+        "type": "BOOLEAN",
+        "targetLayer": "Radio 2"
+      },
+      {
+        "name": "Radio 2.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Radio 2"
+      },
+      {
+        "name": "Radio 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Radio 2"
+      },
+      {
+        "name": "Radio 2.Selected",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Radio 2"
+      },
+      {
+        "name": "Radio 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Error",
+          "Disabled"
+        ],
+        "targetLayer": "Radio 2"
+      },
+      {
+        "name": "Radio 3.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Radio 3"
+      },
+      {
+        "name": "Radio 3.Label",
+        "type": "BOOLEAN",
+        "targetLayer": "Radio 3"
+      },
+      {
+        "name": "Radio 3.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Radio 3"
+      },
+      {
+        "name": "Radio 3.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Radio 3"
+      },
+      {
+        "name": "Radio 3.Selected",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Radio 3"
+      },
+      {
+        "name": "Radio 3.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Error",
+          "Disabled"
+        ],
+        "targetLayer": "Radio 3"
+      },
+      {
+        "name": "Assistive text.[𝐓] Assistive text",
+        "type": "TEXT",
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Assistive text.Validation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Success",
+          "Error"
+        ],
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
       }
     ]
   }

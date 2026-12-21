@@ -73,6 +73,18 @@
           "Loading"
         ],
         "default": "Default"
+      },
+      {
+        "name": "Spinner.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Brand",
+          "Secondary",
+          "Secondary dark",
+          "Inverse",
+          "Inverse light"
+        ],
+        "targetLayer": "Spinner"
       }
     ]
   }

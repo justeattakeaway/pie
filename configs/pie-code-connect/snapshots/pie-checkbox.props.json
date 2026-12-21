@@ -63,6 +63,48 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "Assistive text.[𝐓] Assistive text",
+        "type": "TEXT",
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Assistive text.Validation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Success",
+          "Error"
+        ],
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Icon.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Icon"
       }
     ]
   }

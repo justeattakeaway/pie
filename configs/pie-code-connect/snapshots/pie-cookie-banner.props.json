@@ -30,6 +30,163 @@
           "Bottom"
         ],
         "default": "None"
+      },
+      {
+        "name": "Standalone link.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.[𝐓] Link",
+        "type": "TEXT",
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Type",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "High visibility",
+          "Inverse",
+          "Inverse light"
+        ],
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "XSmall",
+          "Small",
+          "Medium"
+        ],
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Visited"
+        ],
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Underline",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Reversed"
+        ],
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Standalone link.Bold",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Standalone link"
+      },
+      {
+        "name": "Button.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Scrollbar - Vertical.Position",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Top",
+          "Middle",
+          "Bottom"
+        ],
+        "targetLayer": "Scrollbar - Vertical"
       }
     ]
   }

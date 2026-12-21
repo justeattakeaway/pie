@@ -45,6 +45,300 @@
           "08 Latte"
         ],
         "default": "Neutral-alternative"
+      },
+      {
+        "name": "Header.[𝐓] Title",
+        "type": "TEXT",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Close",
+        "type": "BOOLEAN",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Header content",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Illustration",
+          "Image"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Back",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Prominent",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Functionality / Close.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Close"
+      },
+      {
+        "name": "Footer.Footer content",
+        "type": "SLOT",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Footer content slot",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Checkbox",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Fixed",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Empty",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.CTA layout",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Side by side",
+          "Stacked"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer / Button 2.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 1.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Scrollbar - Vertical.Position",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Top",
+          "Middle",
+          "Bottom"
+        ],
+        "targetLayer": "Scrollbar - Vertical"
       }
     ]
   },
@@ -92,6 +386,300 @@
           "08 Latte"
         ],
         "default": "03 Cupcake"
+      },
+      {
+        "name": "Header.[𝐓] Title",
+        "type": "TEXT",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Close",
+        "type": "BOOLEAN",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Header content",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Illustration",
+          "Image"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Back",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Prominent",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Functionality / Close.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Close"
+      },
+      {
+        "name": "Footer.Footer content",
+        "type": "SLOT",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Footer content slot",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Checkbox",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Fixed",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Empty",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.CTA layout",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Side by side",
+          "Stacked"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer / Button 2.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 1.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Scrollbar - Vertical.Position",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Top",
+          "Middle",
+          "Bottom"
+        ],
+        "targetLayer": "Scrollbar - Vertical"
       }
     ]
   },
@@ -140,6 +728,300 @@
           "Neutral-alternative"
         ],
         "default": "Neutral-alternative"
+      },
+      {
+        "name": "Header.[𝐓] Title",
+        "type": "TEXT",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Close",
+        "type": "BOOLEAN",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Header content",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Illustration",
+          "Image"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Back",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Prominent",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Functionality / Close.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Close"
+      },
+      {
+        "name": "Footer.Footer content",
+        "type": "SLOT",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Checkbox",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Footer content slot",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Fixed",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Empty",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.CTA layout",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Stacked",
+          "Side by side"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer / Button 2.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 1.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Scrollbar - Vertical.Position",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Top",
+          "Middle",
+          "Bottom"
+        ],
+        "targetLayer": "Scrollbar - Vertical"
       }
     ]
   },
@@ -186,6 +1068,300 @@
           "08 Latte"
         ],
         "default": "03 Cupcake"
+      },
+      {
+        "name": "Header.[𝐓] Title",
+        "type": "TEXT",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Close",
+        "type": "BOOLEAN",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Header content",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Illustration",
+          "Image"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Back",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Prominent",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Functionality / Close.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Close"
+      },
+      {
+        "name": "Footer.Footer content",
+        "type": "SLOT",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Checkbox",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Footer content slot",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Fixed",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Empty",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.CTA layout",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Stacked",
+          "Side by side"
+        ],
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer / Button 2.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 2"
+      },
+      {
+        "name": "Footer / Button 1.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Footer / Button 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Footer / Button 1"
+      },
+      {
+        "name": "Scrollbar - Vertical.Position",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Top",
+          "Middle",
+          "Bottom"
+        ],
+        "targetLayer": "Scrollbar - Vertical"
       }
     ]
   }

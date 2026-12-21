@@ -38,6 +38,15 @@
           "Disabled"
         ],
         "default": "Default"
+      },
+      {
+        "name": "Functionality / Check.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Check"
       }
     ]
   }

@@ -86,6 +86,378 @@
           "False"
         ],
         "default": "True"
+      },
+      {
+        "name": "Placeholder / Icon with background.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Placeholder / Icon with background"
+      },
+      {
+        "name": "Placeholder / Icon with background.Shape",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Circle",
+          "Square"
+        ],
+        "targetLayer": "Placeholder / Icon with background"
+      },
+      {
+        "name": "Placeholder / Icon with background.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "XLarge",
+          "Large",
+          "Medium",
+          "Small"
+        ],
+        "targetLayer": "Placeholder / Icon with background"
+      },
+      {
+        "name": "Placeholder / Icon with background.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "01 Orange",
+          "02 Orange subtle",
+          "03 Cupcake",
+          "04 Berry",
+          "05 Turmeric",
+          "06 Aubergine",
+          "08 Latte",
+          "Error",
+          "Infomation",
+          "Neutral",
+          "Neutral - alternative",
+          "Success",
+          "Warning"
+        ],
+        "targetLayer": "Placeholder / Icon with background"
+      },
+      {
+        "name": "Placeholder / Icon with background.Subtle",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Placeholder / Icon with background"
+      },
+      {
+        "name": "Placeholder / Icon with background.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Disabled"
+        ],
+        "targetLayer": "Placeholder / Icon with background"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Functionality / Close.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Close"
+      },
+      {
+        "name": "Actions.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": "Actions"
+      },
+      {
+        "name": "Actions.Stacked",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Actions"
+      },
+      {
+        "name": "Button 2.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Button 2"
+      },
+      {
+        "name": "Button 1.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Button 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Button 1"
+      },
+      {
+        "name": "Alert & Info / Alert Triangle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Triangle"
+      },
+      {
+        "name": "Alert & Info / Alert Triangle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Triangle"
+      },
+      {
+        "name": "Functionality / Check Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Check Circle"
+      },
+      {
+        "name": "Functionality / Check Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Functionality / Check Circle"
+      },
+      {
+        "name": "Alert & Info / Info Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Info Circle"
+      },
+      {
+        "name": "Alert & Info / Info Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Info Circle"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
+      },
+      {
+        "name": "Actions.Actions",
+        "type": "VARIANT",
+        "targetLayer": "Actions"
+      },
+      {
+        "name": ".Actions.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": ".Actions"
+      },
+      {
+        "name": ".Actions / Narrow - Compact.Dual actions",
+        "type": "BOOLEAN",
+        "targetLayer": ".Actions / Narrow - Compact"
       }
     ]
   }
