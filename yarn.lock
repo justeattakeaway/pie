@@ -3841,7 +3841,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justeattakeaway/pie-avatar@npm:0.12.0, @justeattakeaway/pie-avatar@workspace:packages/components/pie-avatar":
+"@justeattakeaway/pie-avatar@npm:0.13.0, @justeattakeaway/pie-avatar@workspace:packages/components/pie-avatar":
   version: 0.0.0-use.local
   resolution: "@justeattakeaway/pie-avatar@workspace:packages/components/pie-avatar"
   dependencies:
@@ -4019,7 +4019,7 @@ __metadata:
     "@justeattakeaway/pie-icons": "npm:5.35.2"
     "@justeattakeaway/pie-icons-webc": "npm:1.32.3"
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.16"
-    "@justeattakeaway/pie-webc": "npm:1.4.1"
+    "@justeattakeaway/pie-webc": "npm:1.4.2"
     "@lit-labs/eleventy-plugin-lit": "npm:1.0.6"
     "@lit-labs/ssr-client": "npm:1.1.8"
     "@types/markdown-it": "npm:14.1.2"
@@ -4372,7 +4372,7 @@ __metadata:
     "@justeattakeaway/pie-icons-configs": "npm:5.21.0"
     "@justeattakeaway/pie-icons-webc": "npm:1.32.3"
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.16"
-    "@justeattakeaway/pie-webc": "npm:1.4.1"
+    "@justeattakeaway/pie-webc": "npm:1.4.2"
     "@storybook/addon-a11y": "npm:10.6.10"
     "@storybook/addon-designs": "npm:11.1.4"
     "@storybook/addon-docs": "npm:10.6.10"
@@ -4542,13 +4542,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@justeattakeaway/pie-webc@npm:1.4.1, @justeattakeaway/pie-webc@workspace:packages/components/pie-webc":
+"@justeattakeaway/pie-webc@npm:1.4.2, @justeattakeaway/pie-webc@workspace:packages/components/pie-webc":
   version: 0.0.0-use.local
   resolution: "@justeattakeaway/pie-webc@workspace:packages/components/pie-webc"
   dependencies:
     "@justeattakeaway/pie-accordion": "npm:1.0.8"
     "@justeattakeaway/pie-assistive-text": "npm:1.0.23"
-    "@justeattakeaway/pie-avatar": "npm:0.12.0"
+    "@justeattakeaway/pie-avatar": "npm:0.13.0"
     "@justeattakeaway/pie-breadcrumb": "npm:1.0.25"
     "@justeattakeaway/pie-button": "npm:1.17.0"
     "@justeattakeaway/pie-card": "npm:2.0.4"
