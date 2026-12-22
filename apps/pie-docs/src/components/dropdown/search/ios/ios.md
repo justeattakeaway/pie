@@ -519,7 +519,8 @@ The interactions for both the single and multi select are the same in the collap
     items: [
         "**Close the popover:** A popover list will disappear from underneath.",
         "**Search input:** Allows users to search the options list.",
-        "**Selects option and closes the popover:** Selection made, and the popover list will disappear from underneath."
+        "**Selects option and closes the popover:** Selection made, and the popover list will disappear from underneath.",
+        "**Deselect option:** Selection removed."
     ]
 } %}
 
