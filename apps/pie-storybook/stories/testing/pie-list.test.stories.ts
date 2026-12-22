@@ -5,6 +5,7 @@ import '@justeattakeaway/pie-webc/components/list';
 import '@justeattakeaway/pie-webc/components/list-item';
 import '@justeattakeaway/pie-webc/components/thumbnail';
 import '@justeattakeaway/pie-webc/components/tag';
+import '@justeattakeaway/pie-webc/components/avatar';
 import '@justeattakeaway/pie-webc/components/switch';
 import '@justeattakeaway/pie-webc/components/radio-group';
 import '@justeattakeaway/pie-webc/components/radio';
@@ -989,15 +990,15 @@ const ItemHeightPrimaryOnlyNoDividerTemplate = () => withLayout(html`
 export const ItemHeightPrimaryOnlyNoDivider = createStory<ListProps>(ItemHeightPrimaryOnlyNoDividerTemplate, defaultArgs)();
 
 /**
- * Test-only: verifies pie-tag disabled behaviour alongside pie-list-item.
+ * Test-only: verifies pie-tag, pie-thumbnail and pie-avatar disabled behaviour alongside pie-list-item.
  *
  * Section 1 — individual disabled rows: `isDimmed` must be set explicitly on the tag and `disabled`
- * on the thumbnail; a disabled list-item does not propagate its state to slotted content
+ * on the thumbnail and avatar; a disabled list-item does not propagate its state to slotted content
  * automatically.
  *
  * Section 2 — group-disabled rows: when the containing `pie-radio-group` is disabled, the group's
- * context propagates to every slotted `pie-tag` and `pie-thumbnail` automatically (no explicit
- * `isDimmed` or `disabled` needed).
+ * context propagates to every slotted `pie-tag`, `pie-thumbnail` and `pie-avatar` automatically (no
+ * explicit `isDimmed` or `disabled` needed).
  */
 const DisabledTagBehaviourTemplate = () => withLayout(html`
     <pie-list>
@@ -1007,6 +1008,9 @@ const DisabledTagBehaviourTemplate = () => withLayout(html`
         <pie-list-item hasDivider hasMedia .interactionType=${'button'} disabled primaryText="Disabled — tag not dimmed, thumbnail not disabled" data-test-id="item-disabled-no-dimmed">
             <pie-thumbnail slot="leading" size="40" backgroundColor="strong" variant="outline" data-test-id="thumbnail-disabled-no-dimmed"></pie-thumbnail>
             <pie-tag slot="trailing" data-test-id="tag-disabled-no-dimmed">Label</pie-tag>
+        </pie-list-item>
+        <pie-list-item hasDivider .interactionType=${'button'} disabled primaryText="Disabled — avatar not disabled" data-test-id="item-disabled-avatar">
+            <pie-avatar slot="trailing" label="Foo Bar" data-test-id="avatar-disabled-no-disabled"></pie-avatar>
         </pie-list-item>
         <pie-list-item hasDivider .interactionType=${'button'} primaryText="Enabled — tag explicitly dimmed" data-test-id="item-enabled-explicit">
             <pie-tag slot="trailing" isDimmed data-test-id="tag-enabled-explicit">Label</pie-tag>
@@ -1033,6 +1037,10 @@ const DisabledTagBehaviourTemplate = () => withLayout(html`
             <pie-radio slot="leading" value="d"></pie-radio>
             <pie-tag slot="trailing" data-test-id="tag-group-disabled-4">Label</pie-tag>
         </pie-list-item>
+        <pie-list-item .interactionType=${'radio'} primaryText="Disabled via group" data-test-id="item-group-disabled-avatar">
+            <pie-radio slot="leading" value="i"></pie-radio>
+            <pie-avatar slot="trailing" label="Foo Bar" data-test-id="avatar-group-disabled"></pie-avatar>
+        </pie-list-item>
     </pie-radio-group>
 
     <pie-radio-group name="group-enabled">
@@ -1051,6 +1059,10 @@ const DisabledTagBehaviourTemplate = () => withLayout(html`
         <pie-list-item .interactionType=${'radio'} primaryText="Enabled via group" data-test-id="item-group-enabled-4">
             <pie-radio slot="leading" value="h"></pie-radio>
             <pie-tag slot="trailing" data-test-id="tag-group-enabled-4">Label</pie-tag>
+        </pie-list-item>
+        <pie-list-item .interactionType=${'radio'} primaryText="Enabled via group" data-test-id="item-group-enabled-avatar">
+            <pie-radio slot="leading" value="j"></pie-radio>
+            <pie-avatar slot="trailing" label="Foo Bar" data-test-id="avatar-group-enabled"></pie-avatar>
         </pie-list-item>
     </pie-radio-group>
 
@@ -1071,6 +1083,10 @@ const DisabledTagBehaviourTemplate = () => withLayout(html`
             <pie-checkbox slot="leading" value="d"></pie-checkbox>
             <pie-tag slot="trailing" data-test-id="tag-checkbox-group-disabled-4">Label</pie-tag>
         </pie-list-item>
+        <pie-list-item .interactionType=${'checkbox'} primaryText="Disabled via group" data-test-id="item-checkbox-group-disabled-avatar">
+            <pie-checkbox slot="leading" value="i"></pie-checkbox>
+            <pie-avatar slot="trailing" label="Foo Bar" data-test-id="avatar-checkbox-group-disabled"></pie-avatar>
+        </pie-list-item>
     </pie-checkbox-group>
 
     <pie-checkbox-group name="checkbox-group-enabled">
@@ -1089,6 +1105,10 @@ const DisabledTagBehaviourTemplate = () => withLayout(html`
         <pie-list-item .interactionType=${'checkbox'} primaryText="Enabled via group" data-test-id="item-checkbox-group-enabled-4">
             <pie-checkbox slot="leading" value="h"></pie-checkbox>
             <pie-tag slot="trailing" data-test-id="tag-checkbox-group-enabled-4">Label</pie-tag>
+        </pie-list-item>
+        <pie-list-item .interactionType=${'checkbox'} primaryText="Enabled via group" data-test-id="item-checkbox-group-enabled-avatar">
+            <pie-checkbox slot="leading" value="j"></pie-checkbox>
+            <pie-avatar slot="trailing" label="Foo Bar" data-test-id="avatar-checkbox-group-enabled"></pie-avatar>
         </pie-list-item>
     </pie-checkbox-group>
 `);

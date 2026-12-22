@@ -3850,6 +3850,7 @@ __metadata:
     "@justeattakeaway/pie-icons-webc": "npm:1.32.3"
     "@justeattakeaway/pie-monorepo-utils": "npm:0.9.16"
     "@justeattakeaway/pie-webc-core": "npm:22.2.0"
+    "@lit/context": "npm:1.1.6"
   languageName: unknown
   linkType: soft
 

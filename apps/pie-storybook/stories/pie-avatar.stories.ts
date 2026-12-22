@@ -11,7 +11,7 @@ import { createStory } from '../utilities';
 
 type AvatarStoryMeta = Meta<AvatarProps>;
 
-const defaultArgs: AvatarProps = { ...defaultProps, label: 'Foo Bar' };
+const defaultArgs: AvatarProps = { ...defaultProps, label: 'Foo Bar', href: 'https://pie.design' };
 
 const avatarStoryMeta: AvatarStoryMeta = {
     title: 'Components/Avatar',

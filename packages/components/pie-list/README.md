@@ -598,7 +598,7 @@ Set `disabled` on the `pie-list-item` and also on the slotted control. The item 
 <pie-list-item interactionType="button" primaryText="Sign out" disabled></pie-list-item>
 ```
 
-Any component slotted into the row owns its own disabled styling too, so set that explicitly in the same way: `isDimmed` on a `pie-tag`, `disabled` on a `pie-thumbnail`, `disabled` on a `pie-button`, and so on. This applies to every individually disabled row, including switch rows, which have no container group to propagate from:
+Any component slotted into the row owns its own disabled styling too, so set that explicitly in the same way: `isDimmed` on a `pie-tag`, `disabled` on a `pie-thumbnail`, `disabled` on a `pie-avatar`, `disabled` on a `pie-button`, and so on. This applies to every individually disabled row, including switch rows, which have no container group to propagate from:
 
 ```html
 <pie-list-item interactionType="button" disabled primaryText="Mushrooms" secondaryText="Out of season" hasMedia>
@@ -609,7 +609,7 @@ Any component slotted into the row owns its own disabled styling too, so set tha
 
 #### Disabling via a container group
 
-Setting `disabled` on a `pie-radio-group` or `pie-checkbox-group` propagates the disabled state automatically to every `pie-list-item`, its slotted control, and any slotted `pie-tag` or `pie-thumbnail` inside the group. You do not need to set `disabled` on each row, or `isDimmed` on each tag, individually:
+Setting `disabled` on a `pie-radio-group` or `pie-checkbox-group` propagates the disabled state automatically to every `pie-list-item`, its slotted control, and any slotted `pie-tag`, `pie-thumbnail` or `pie-avatar` inside the group. You do not need to set `disabled` on each row, or `isDimmed` on each tag, individually:
 
 ```html
 <pie-radio-group name="delivery" disabled>
@@ -628,7 +628,7 @@ Switches have no group, so each switch row must be disabled individually (see ab
 
 #### SSR and group-disabled
 
-Group-disabled propagation occurs at runtime via Lit context. If you need disabled styles on page load in an SSR environment, set `disabled` directly on each `pie-list-item`, its slotted control and any `pie-thumbnail`, and set `isDimmed` on any `pie-tag`, rather than relying on the group container.
+Group-disabled propagation occurs at runtime via Lit context. If you need disabled styles on page load in an SSR environment, set `disabled` directly on each `pie-list-item`, its slotted control, any `pie-thumbnail` and any `pie-avatar`, and set `isDimmed` on any `pie-tag`, rather than relying on the group container.
 
 ### Framework variants
 

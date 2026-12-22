@@ -3,10 +3,11 @@ import {
 } from 'lit';
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
 import {
-    DelegatesFocusMixin, RtlMixin, safeCustomElement, validPropertyValues,
+    DelegatesFocusMixin, RtlMixin, parentDisabledContext, safeCustomElement, validPropertyValues,
 } from '@justeattakeaway/pie-webc-core';
 import '@justeattakeaway/pie-icons-webc/dist/IconUser.js';
 
+import { consume } from '@lit/context';
 import { property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -71,6 +72,10 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     @property({ type: String })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
+
+    @consume({ context: parentDisabledContext, subscribe: true })
+    @state()
+    private _parentDisabled = false;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -170,13 +175,17 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         this._checkImageError();
     }
 
+    private get _isDisabled (): boolean {
+        return this.disabled || this._parentDisabled;
+    }
+
     /**
      * Prevents the default action and stops disabled avatar clicks bubbling beyond the host.
      *
      * @private
      */
     private _handleClick = (event: MouseEvent): void => {
-        if (this.disabled) {
+        if (this._isDisabled) {
             event.preventDefault();
             event.stopPropagation();
         }
@@ -250,24 +259,24 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
             [`c-avatar--${this.variant}`]: !this.isUnauthenticated,
             'c-avatar--subtle': !this.isUnauthenticated && this.isSubtle === true,
             'c-avatar--unauthenticated': this.isUnauthenticated === true,
-            'is-disabled': this.disabled === true,
+            'is-disabled': this._isDisabled,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
         };
 
         if (tag === 'button') {
-            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}" ?disabled=${this.disabled}>${content}</button>`;
+            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}" ?disabled=${this._isDisabled}>${content}</button>`;
         }
 
         if (tag === 'a') {
             return html`<a
                 data-test-id="pie-avatar-anchor"
                 class="${classMap(classes)}"
-                href=${ifDefined(this.disabled ? undefined : href)}
-                target=${ifDefined(this.disabled ? undefined : target)}
-                rel=${ifDefined(this.disabled ? undefined : rel)}
-                role=${ifDefined(this.disabled ? 'link' : undefined)}
-                aria-disabled=${ifDefined(this.disabled ? 'true' : undefined)}
+                href=${ifDefined(this._isDisabled ? undefined : href)}
+                target=${ifDefined(this._isDisabled ? undefined : target)}
+                rel=${ifDefined(this._isDisabled ? undefined : rel)}
+                role=${ifDefined(this._isDisabled ? 'link' : undefined)}
+                aria-disabled=${ifDefined(this._isDisabled ? 'true' : undefined)}
                 aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 
