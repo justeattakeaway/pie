@@ -147,7 +147,7 @@ Notification badges can be added or removed whenever there is a status update to
 {% notification {
   type: "warning",
   iconName: "alert-triangle",
-  message: "Don’t use the notification badge with the Bottom navigation component. Read the [Bottom navigation documentation](/components/bottom-navigation/android/#notification-badge)."
+  message: "Don’t use the notification badge with the Bottom navigation component. Read the [Bottom navigation documentation](/components/navigation/bottom-navigation/android/#notification-badge)."
 } %}
 
 ### Adding a notification badge
