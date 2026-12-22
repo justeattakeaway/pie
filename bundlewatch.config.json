@@ -50,7 +50,7 @@
     },
     {
       "path": "./packages/components/pie-cookie-banner/dist/index.js",
-      "maxSize": "18.00 KB"
+      "maxSize": "21.00 KB"
     },
     {
       "path": "./packages/components/pie-cookie-banner/dist/react.js",
@@ -214,7 +214,7 @@
     },
     {
       "path": "./packages/components/pie-avatar/dist/*.js",
-      "maxSize": "3 KB"
+      "maxSize": "5 KB"
     },
     {
       "path": "./packages/components/pie-data-table/dist/*.js",
@@ -243,6 +243,10 @@
     {
       "path": "./packages/components/pie-skeleton/dist/*.js",
       "maxSize": "6 KB"
+    },
+    {
+      "path": "./packages/components/pie-popover/dist/*.js",
+      "maxSize": "5 KB"
     }
   ],
   "defaultCompression": "gzip",

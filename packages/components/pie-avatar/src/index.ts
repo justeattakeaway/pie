@@ -9,9 +9,11 @@ import '@justeattakeaway/pie-icons-webc/dist/IconUser.js';
 
 import { property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { classMap } from 'lit/directives/class-map.js';
 import styles from './avatar.scss?inline';
 import {
-    type AvatarProps, defaultProps, tags, type Initials,
+    type AvatarProps, defaultProps, tags, sizes, type Initials,
+    variants,
 } from './defs';
 
 // Valid values available to consumers
@@ -33,6 +35,10 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     public tag = defaultProps.tag;
 
     @property({ type: String })
+    @validPropertyValues(componentSelector, sizes, defaultProps.size)
+    public size = defaultProps.size;
+
+    @property({ type: String })
     public label: AvatarProps['label'];
 
     @property({ type: String })
@@ -40,6 +46,31 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
 
     @property({ type: Boolean })
     public isIcon: AvatarProps['isIcon'] = defaultProps.isIcon;
+
+    @property({ type: Boolean })
+    public hasOutline: AvatarProps['hasOutline'] = defaultProps.hasOutline;
+
+    @property({ type: String, reflect: true })
+    public href: AvatarProps['href'];
+
+    @property({ type: String, reflect: true })
+    public target: AvatarProps['target'];
+
+    @property({ type: String, reflect: true })
+    public rel: AvatarProps['rel'];
+
+    @property({ type: Boolean })
+    public isSubtle: AvatarProps['isSubtle'] = defaultProps.isSubtle;
+
+    @property({ type: Boolean })
+    public isUnauthenticated: AvatarProps['isUnauthenticated'] = defaultProps.isUnauthenticated;
+
+    @property({ type: Boolean })
+    public disabled: AvatarProps['disabled'] = defaultProps.disabled;
+
+    @property({ type: String })
+    @validPropertyValues(componentSelector, variants, defaultProps.variant)
+    public variant = defaultProps.variant;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -96,7 +127,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private renderIcon (): TemplateResult {
-        return html`<icon-user size="s" aria-hidden="true" data-test-id="pie-avatar-icon"></icon-user>`;
+        return html`<icon-user aria-hidden="true" data-test-id="pie-avatar-icon"></icon-user>`;
     }
 
     /**
@@ -140,13 +171,39 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     }
 
     /**
+     * Prevents the default action and stops disabled avatar clicks bubbling beyond the host.
+     *
+     * @private
+     */
+    private _handleClick = (event: MouseEvent): void => {
+        if (this.disabled) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    };
+
+    connectedCallback (): void {
+        super.connectedCallback();
+        this.addEventListener('click', this._handleClick);
+    }
+
+    disconnectedCallback (): void {
+        this.removeEventListener('click', this._handleClick);
+        super.disconnectedCallback();
+    }
+
+    /**
      * Renders an image.
      * We assign an empty string to the alt attribute for a11y clarity as it explicitly declares the image as decorative
      *
      * @private
     */
     private renderImage (imgSrc: string): TemplateResult {
-        return html`<img class="c-avatar--image" src="${imgSrc}" data-test-id="pie-avatar-image" alt="" @error=${this._handleImageError}/>`;
+        const imageClasses = {
+            'c-avatar--image': true,
+            'c-avatar--outline': this.hasOutline === true,
+        };
+        return html`<img class="${classMap(imageClasses)}" src="${imgSrc}" data-test-id="pie-avatar-image" alt="" @error=${this._handleImageError}/>`;
     }
 
     /**
@@ -156,7 +213,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private get avatarContent (): TemplateResult {
-        if (this.isIcon) {
+        if (this.isIcon || this.isUnauthenticated) {
             return this.renderIcon();
         }
 
@@ -184,17 +241,37 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private renderAvatarWrapper (content: TemplateResult): TemplateResult {
-        const { tag, aria } = this;
+        const {
+            tag, aria, href, target, rel,
+        } = this;
+        const classes = {
+            'c-avatar': true,
+            [`c-avatar--${this.size}`]: true,
+            [`c-avatar--${this.variant}`]: !this.isUnauthenticated,
+            'c-avatar--subtle': !this.isUnauthenticated && this.isSubtle === true,
+            'c-avatar--unauthenticated': this.isUnauthenticated === true,
+            'is-disabled': this.disabled === true,
+            'c-avatar--button': tag === 'button',
+            'c-avatar--anchor': tag === 'a',
+        };
 
         if (tag === 'button') {
-            return html`<button data-test-id="pie-avatar-button" class="c-avatar c-avatar--button" aria-label="${ifDefined(aria?.label)}">${content}</button>`;
+            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}" ?disabled=${this.disabled}>${content}</button>`;
         }
 
         if (tag === 'a') {
-            return html`<a data-test-id="pie-avatar-anchor" class="c-avatar">${content}</a>`;
+            return html`<a
+                data-test-id="pie-avatar-anchor"
+                class="${classMap(classes)}"
+                href=${ifDefined(this.disabled ? undefined : href)}
+                target=${ifDefined(this.disabled ? undefined : target)}
+                rel=${ifDefined(this.disabled ? undefined : rel)}
+                role=${ifDefined(this.disabled ? 'link' : undefined)}
+                aria-disabled=${ifDefined(this.disabled ? 'true' : undefined)}
+                aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 
-        return html`<div class="c-avatar" data-test-id="pie-avatar-div" ?aria-hidden="${this.src}">${content}</div>`;
+        return html`<div class="${classMap(classes)}" data-test-id="pie-avatar-div" ?aria-hidden="${this.src}">${content}</div>`;
     }
 
     render () {

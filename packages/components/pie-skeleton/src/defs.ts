@@ -1,13 +1,13 @@
 import { type ComponentDefaultProps } from '@justeattakeaway/pie-webc-core';
 
-export const variants = ['box', 'circle', 'pill', 'text', 'star'] as const;
+export const shapes = ['box', 'circle', 'pill', 'text', 'star'] as const;
 
-export const backgroundColors = ['default', 'strong', 'subtle'] as const;
+export const variants = ['default', 'strong', 'subtle'] as const;
 
-export const backgroundColorClassNames: Record<typeof backgroundColors[number], string> = {
-    default: 'c-skeleton--backgroundDefault',
-    strong: 'c-skeleton--backgroundStrong',
-    subtle: 'c-skeleton--backgroundSubtle',
+export const variantClassNames: Record<typeof variants[number], string> = {
+    default: 'c-skeleton--variantDefault',
+    strong: 'c-skeleton--variantStrong',
+    subtle: 'c-skeleton--variantSubtle',
 };
 
 export const aspectRatios = ['1by1', '4by3', '16by9', '3by4', '9by16'] as const;
@@ -24,7 +24,7 @@ export const borderRadii = [
 ] as const;
 
 /**
- * The `pie-button` size names accepted by the `pill` variant's `height`.
+ * The `pie-button` size names accepted by the `pill` shape's `height`.
  */
 export const buttonSizes = [
     'button-xsmall',
@@ -53,55 +53,52 @@ export const spacingIdentifiers = [
     'spacing-j',
 ] as const;
 
-/** The minimum number of lines the `text` variant can draw. */
+/** The minimum number of lines the `text` shape can draw. */
 export const LINES_MIN = 1;
-/** The maximum number of lines the `text` variant can draw. */
+/** The maximum number of lines the `text` shape can draw. */
 export const LINES_MAX = 10;
-/** The minimum number of stars the `star` variant can draw. */
+/** The minimum number of stars the `star` shape can draw. */
 export const STARS_MIN = 1;
-/** The maximum number of stars the `star` variant can draw. */
+/** The maximum number of stars the `star` shape can draw. */
 export const STARS_MAX = 10;
 
 export interface SkeletonProps {
     /**
      * The shape the skeleton draws: a box, a circle, a pill, a block of text lines or a row of stars.
      */
+    shape?: typeof shapes[number];
+
+    /**
+     * The skeleton colour. `strong` is darker (for nested levels) and `subtle` is lighter (for nested levels or darker surfaces).
+     */
     variant?: typeof variants[number];
 
     /**
-     * The background colour. `strong` is darker (for nested levels) and `subtle` is lighter (for nested levels or darker surfaces).
-     */
-    backgroundColor?: typeof backgroundColors[number];
-
-    /**
-     * The width of the skeleton. Accepts an absolute value (e.g. `120px`) or a percentage of the container (e.g. `50%`).
-     * Ignored by the `circle` and `star` variants.
-     */
-    width?: string;
-
-    /**
-     * The height of the skeleton. The accepted formats depend on the variant. See the component documentation for the full list.
+     * The height of the skeleton. The accepted formats depend on the shape. See the component documentation for the full list.
+     *
+     * The width is not a prop: set it on the host element (e.g. `style="width: 120px"` or a class), so it lives on
+     * the element that is the flex/grid item. See the component documentation for details.
      */
     height?: string;
 
     /**
-     * The number of text lines to draw. Applies to the `text` variant only. Values are clamped between 1 and 10.
+     * The number of text lines to draw. Applies to the `text` shape only. Values are clamped between 1 and 10.
      */
     lines?: number;
 
     /**
-     * The number of stars to draw. Applies to the `star` variant only. Values are clamped between 1 and 10.
+     * The number of stars to draw. Applies to the `star` shape only. Values are clamped between 1 and 10.
      */
     stars?: number;
 
     /**
-     * The corner radius of the `box` variant, as a radius token identifier (e.g. `radius-rounded-b`).
-     * Ignored by the `text`, `pill`, `circle` and `star` variants.
+     * The corner radius of the `box` shape, as a radius token identifier (e.g. `radius-rounded-b`).
+     * Ignored by the `text`, `pill`, `circle` and `star` shapes.
      */
     borderRadius?: typeof borderRadii[number];
 
     /**
-     * The aspect ratio of the `box` variant. Ignored when both `width` and `height` are set.
+     * The aspect ratio of the `box` shape. Ignored when both `width` and `height` are set.
      */
     aspectRatio?: typeof aspectRatios[number];
 
@@ -112,11 +109,11 @@ export interface SkeletonProps {
     isResponsive?: boolean;
 }
 
-export type DefaultProps = ComponentDefaultProps<SkeletonProps, keyof Omit<SkeletonProps, 'width' | 'height'>>;
+export type DefaultProps = ComponentDefaultProps<SkeletonProps, keyof Omit<SkeletonProps, 'height'>>;
 
 export const defaultProps: DefaultProps = {
-    variant: 'box',
-    backgroundColor: 'default',
+    shape: 'box',
+    variant: 'default',
     lines: 1,
     stars: 1,
     borderRadius: 'radius-rounded-b',

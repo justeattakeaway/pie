@@ -1,0 +1,40 @@
+@use '@justeattakeaway/pie-css/scss' as p;
+
+:host {
+    --popover-background-color: var(--dt-color-container-default);
+    --popover-padding-block: var(--dt-spacing-b);
+    --popover-padding-inline: var(--dt-spacing-b);
+    --popover-border-radius: var(--dt-radius-rounded-c);
+    --popover-box-shadow: var(--dt-elevation-below-10);
+    --popover-offset: var(--dt-spacing-b);
+
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--popover-top, 0px) + var(--popover-offset) * var(--popover-offset-direction, 1));
+    left: var(--popover-left, 0);
+    transform: translate(var(--popover-translate-inline, 0%), var(--popover-translate-block, 0%));
+    display: block;
+    box-sizing: border-box;
+    inline-size: var(--popover-inline-size, max-content);
+    min-inline-size: var(--popover-min-inline-size, 160px);
+    max-inline-size: var(--popover-max-inline-size, none);
+}
+
+.c-popover {
+    box-sizing: border-box;
+    max-block-size: var(--popover-max-block-size, none);
+    overflow: auto;
+    scroll-padding-block: var(--popover-padding-block);
+    scroll-padding-inline: var(--popover-padding-inline);
+    padding-block-start: var(--popover-padding-block);
+    padding-block-end: var(--popover-padding-block);
+    padding-inline-start: var(--popover-padding-inline);
+    padding-inline-end: var(--popover-padding-inline);
+    border-radius: var(--popover-border-radius);
+    background-color: var(--popover-background-color);
+    box-shadow: var(--popover-box-shadow);
+}
+
+.c-popover[hidden] {
+    display: none;
+}

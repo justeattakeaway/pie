@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/stylelint-config-pie",
-  "version": "12.0.1",
+  "version": "12.0.2",
   "description": "Shareable Stylelint config for use with any front-end web projects across JET.",
   "repository": {
     "type": "git",
@@ -36,7 +36,7 @@
     }
   },
   "dependencies": {
-    "@justeattakeaway/stylelint-no-logical-props-shorthands": "0.3.2"
+    "@justeattakeaway/stylelint-no-logical-props-shorthands": "0.3.3"
   },
   "scripts": {
     "lint:scripts": "run -T eslint .",

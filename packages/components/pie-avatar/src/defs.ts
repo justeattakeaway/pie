@@ -1,6 +1,8 @@
 import { type ComponentDefaultProps } from '@justeattakeaway/pie-webc-core';
 
 export const tags = ['a', 'button', 'div'] as const;
+export const sizes = ['xxsmall', 'xsmall', 'small', 'medium', 'large'] as const;
+export const variants = ['neutral', 'brand-01', 'brand-03', 'brand-04', 'brand-05', 'brand-06', 'brand-08'] as const;
 
 type AriaProps = {
     /**
@@ -34,12 +36,63 @@ export interface AvatarProps {
      */
     isIcon?: boolean;
 
+    /**
+    * The size of the component.
+    */
+    size?: typeof sizes[number];
+
+    /**
+    * The URL that the hyperlink should point to
+    */
+    href?: string;
+
+    /**
+     * Where to display the linked URL such as _self, _blank, _parent or _top
+     */
+    target?: string;
+
+    /**
+     * What the relationship of the linked URL is
+     */
+    rel?: string;
+
+    /**
+    * The colour variant of the component.
+    */
+    variant?: typeof variants[number];
+
+    /**
+    * When true, renders the avatar with subtle styling.
+    */
+    isSubtle?: boolean;
+
+    /**
+    * When true, renders the avatar with the user icon using the unauthenticated styling.
+    */
+    isUnauthenticated?: boolean;
+
+    /**
+    * When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`)
+    * cannot be activated, are skipped by Tab and have disabled styling applied.
+    */
+    disabled?: boolean;
+
+    /**
+     * When set to true, applies border on the image variant of the pie-avatar.
+     */
+    hasOutline?: boolean
 }
 
-export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria'>>;
+export type DefaultProps = ComponentDefaultProps<AvatarProps, keyof Omit<AvatarProps, 'label' | 'src' | 'aria' | 'href' | 'rel' | 'target'>>;
 export const defaultProps: DefaultProps = {
     tag: 'div',
     isIcon: false,
+    size: 'small',
+    variant: 'neutral',
+    isSubtle: false,
+    isUnauthenticated: false,
+    disabled: false,
+    hasOutline: false,
 };
 
 export type Initials = {

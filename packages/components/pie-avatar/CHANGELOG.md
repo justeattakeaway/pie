@@ -1,5 +1,51 @@
 # @justeattakeaway/pie-avatar
 
+## 0.13.0
+
+### Minor Changes
+
+- [Added] - `disabled` prop. ([#3407](https://github.com/justeattakeaway/pie/pull/3407)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+## 0.12.0
+
+### Minor Changes
+
+- [Added] - `isUnauthenticated` prop. ([#3404](https://github.com/justeattakeaway/pie/pull/3404)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+## 0.11.0
+
+### Minor Changes
+
+- [Added] - Made the `link` variant interactive. ([#3383](https://github.com/justeattakeaway/pie/pull/3383)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+  [Changed] - The default `size` is now `small` instead of `xsmall`.
+
+- [Added] - `hasOutline` prop and exposed `--avatar-object-fit` CSS variable. ([#3399](https://github.com/justeattakeaway/pie/pull/3399)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+- [Added] - New `variant` and `isSubtle` props on `pie-avatar`. ([#3395](https://github.com/justeattakeaway/pie/pull/3395)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14), [`c852b19`](https://github.com/justeattakeaway/pie/commit/c852b196e3ce21cac1b729ffbc864903661c7030)]:
+  - @justeattakeaway/pie-webc-core@22.2.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+
+## 0.10.1
+
+### Patch Changes
+
+- [Changed] - Published to npm with trusted publishing, so each version on npm shows the commit and workflow run that built it. ([#3373](https://github.com/justeattakeaway/pie/pull/3373)) by [@siggerzz](https://github.com/siggerzz)
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-webc-core@22.1.2
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
+## 0.10.0
+
+### Minor Changes
+
+- [Added] - New `size` prop on `pie-avatar`. ([#3372](https://github.com/justeattakeaway/pie/pull/3372)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
 ## 0.9.1
 
 ### Patch Changes

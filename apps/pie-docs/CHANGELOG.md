@@ -1,5 +1,84 @@
 # Changelog
 
+## 5.27.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.4.2
+
+## 5.27.9
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.4.1
+
+## 5.27.8
+
+### Patch Changes
+
+- Updated dependencies [[`d3dfe44`](https://github.com/justeattakeaway/pie/commit/d3dfe44cc82adfb18e46a1fa56ae3c145fdaea8a)]:
+  - @justeattakeaway/pie-webc@1.4.0
+
+## 5.27.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.2
+
+## 5.27.6
+
+### Patch Changes
+
+- [Changed] - Updated dropdown to beta ([#3408](https://github.com/justeattakeaway/pie/pull/3408)) by [@jamieomaguire](https://github.com/jamieomaguire)
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.3.1
+
+## 5.27.5
+
+### Patch Changes
+
+- Updated dependencies [[`97ecc27`](https://github.com/justeattakeaway/pie/commit/97ecc27a747230d538266dd6434ad784b4c7dc14)]:
+  - @justeattakeaway/pie-webc@1.3.0
+  - @justeattakeaway/pie-icons-webc@1.32.3
+  - @justeattakeaway/pie-icons@5.35.2
+
+## 5.27.4
+
+### Patch Changes
+
+- Updated dependencies [[`cf43f53`](https://github.com/justeattakeaway/pie/commit/cf43f5376a3851bd2f76383d6df73ac7ed1c8bbf)]:
+  - @justeattakeaway/pie-webc@1.2.1
+  - @justeattakeaway/browserslist-config-pie@0.2.2
+  - @justeattakeaway/pie-css@1.9.4
+  - @justeat/pie-design-tokens@7.16.1
+  - @justeattakeaway/pie-icons@5.35.1
+  - @justeattakeaway/pie-icons-webc@1.32.2
+
+## 5.27.3
+
+### Patch Changes
+
+- Updated dependencies [[`2ea3994`](https://github.com/justeattakeaway/pie/commit/2ea39948c3f0f8c99da165f24d576ec3e6e67fe9)]:
+  - @justeattakeaway/pie-webc@1.2.0
+
+## 5.27.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.8
+
+## 5.27.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-webc@1.1.7
+
 ## 5.27.0
 
 ### Minor Changes
