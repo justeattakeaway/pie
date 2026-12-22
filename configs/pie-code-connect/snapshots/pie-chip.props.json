@@ -69,6 +69,54 @@
           "True"
         ],
         "default": "False"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
+      },
+      {
+        "name": "Spinner.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Brand",
+          "Secondary",
+          "Secondary dark",
+          "Inverse",
+          "Inverse light"
+        ],
+        "targetLayer": "Spinner"
+      },
+      {
+        "name": "Functionality / Close Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Close Circle"
+      },
+      {
+        "name": "Functionality / Close Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Functionality / Close Circle"
+      },
+      {
+        "name": "Functionality / Check.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Check"
       }
     ]
   },
@@ -143,6 +191,45 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
+      },
+      {
+        "name": "Chevron / Chevron Down.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "Chevron / Chevron Down"
+      },
+      {
+        "name": "Spinner.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Brand",
+          "Secondary",
+          "Secondary dark",
+          "Inverse",
+          "Inverse light"
+        ],
+        "targetLayer": "Spinner"
+      },
+      {
+        "name": "Functionality / Check.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Check"
       }
     ]
   },
@@ -198,6 +285,27 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
+      },
+      {
+        "name": "Spinner.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Brand",
+          "Secondary",
+          "Secondary dark",
+          "Inverse",
+          "Inverse light"
+        ],
+        "targetLayer": "Spinner"
       }
     ]
   }

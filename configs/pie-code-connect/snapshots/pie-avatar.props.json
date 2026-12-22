@@ -64,6 +64,24 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "People / User.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "People / User"
+      },
+      {
+        "name": "People / User.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "People / User"
       }
     ]
   },
@@ -111,6 +129,24 @@
           "False"
         ],
         "default": "True"
+      },
+      {
+        "name": "People / User.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "People / User"
+      },
+      {
+        "name": "People / User.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "People / User"
       }
     ]
   }

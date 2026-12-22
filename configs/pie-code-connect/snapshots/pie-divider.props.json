@@ -34,6 +34,38 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "Divider.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Orientation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Horizontal",
+          "Vertical"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Type",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Inverse"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Divider"
       }
     ]
   }

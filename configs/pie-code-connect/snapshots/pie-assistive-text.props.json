@@ -17,6 +17,42 @@
           "Error"
         ],
         "default": "None"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Functionality / Check Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Check Circle"
+      },
+      {
+        "name": "Functionality / Check Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Functionality / Check Circle"
       }
     ]
   }

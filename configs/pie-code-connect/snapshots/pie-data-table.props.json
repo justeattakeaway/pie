@@ -55,6 +55,529 @@
           "True"
         ],
         "default": "False"
+      },
+      {
+        "name": "Header.[𝐓] Title",
+        "type": "TEXT",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Header.Subtle",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Header"
+      },
+      {
+        "name": "Divider.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Orientation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Horizontal",
+          "Vertical"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Type",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Inverse"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Column Header Cell.[𝐓] String",
+        "type": "TEXT",
+        "targetLayer": "Column Header Cell"
+      },
+      {
+        "name": "Column Header Cell.Checkbox",
+        "type": "BOOLEAN",
+        "targetLayer": "Column Header Cell"
+      },
+      {
+        "name": "Column Header Cell.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus"
+        ],
+        "targetLayer": "Column Header Cell"
+      },
+      {
+        "name": "Column Header Cell.Empty",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Column Header Cell"
+      },
+      {
+        "name": "Column Header Cell.Sorting",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Ascending",
+          "Descending"
+        ],
+        "targetLayer": "Column Header Cell"
+      },
+      {
+        "name": "Column Header Cell.Height",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Single line",
+          "Double height"
+        ],
+        "targetLayer": "Column Header Cell"
+      },
+      {
+        "name": "Row Cell.[𝐓] Link",
+        "type": "TEXT",
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Row Cell.Icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Row Cell.[𝐓] String",
+        "type": "TEXT",
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Row Cell.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Button",
+          "Link",
+          "Tag",
+          "Text",
+          "Text + Checkbox",
+          "Text + Icon",
+          "Switch",
+          "Icon button"
+        ],
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Row Cell.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover"
+        ],
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Row Cell.Selected",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Row Cell.Height",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Single line",
+          "Double line"
+        ],
+        "targetLayer": "Row Cell"
+      },
+      {
+        "name": "Footer.[𝐓] Showing",
+        "type": "TEXT",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Footer.Row quantity",
+        "type": "BOOLEAN",
+        "targetLayer": "Footer"
+      },
+      {
+        "name": "Pagination - Default.[𝐓] Last page",
+        "type": "TEXT",
+        "targetLayer": "Pagination - Default"
+      },
+      {
+        "name": "Pagination - Default.Screen size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Wide",
+          "Narrow"
+        ],
+        "targetLayer": "Pagination - Default"
+      },
+      {
+        "name": "Pagination - Default.Selection",
+        "type": "VARIANT",
+        "variantOptions": [
+          "First",
+          "Middle",
+          "Last"
+        ],
+        "targetLayer": "Pagination - Default"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Chevron / Chevron Left.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron / Chevron Left"
+      },
+      {
+        "name": ".Pagination Control.[𝐓] Number",
+        "type": "TEXT",
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": ".Pagination Control.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus"
+        ],
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": ".Pagination Control.Selected",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": ".Pagination Control.Ellipsis",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": "Chevron / Chevron Right.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron / Chevron Right"
+      },
+      {
+        "name": "Bulk-action bar.Button 4",
+        "type": "BOOLEAN",
+        "targetLayer": "Bulk-action bar"
+      },
+      {
+        "name": "Bulk-action bar.Button 2",
+        "type": "BOOLEAN",
+        "targetLayer": "Bulk-action bar"
+      },
+      {
+        "name": "Bulk-action bar.Button 3",
+        "type": "BOOLEAN",
+        "targetLayer": "Bulk-action bar"
+      },
+      {
+        "name": "Bulk-action bar.[𝐓] Selected items",
+        "type": "TEXT",
+        "targetLayer": "Bulk-action bar"
+      },
+      {
+        "name": "Bulk-action bar.Disabled",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Bulk-action bar"
+      },
+      {
+        "name": "Button.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Replace trailing icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Trailing icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Primary - alternative dark",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light",
+          "Destructive",
+          "Destructive ghost"
+        ],
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small - Expressive",
+          "Small - Productive",
+          "XSmall"
+        ],
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Button"
+      },
+      {
+        "name": "Checkbox.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.Leading label",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.Trailing label (Default)",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.Assistive text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.Selection",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Selected",
+          "Partial"
+        ],
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled"
+        ],
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Checkbox.Error",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Checkbox"
+      },
+      {
+        "name": "Select Input.Form label",
+        "type": "BOOLEAN",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Assistive text",
+        "type": "BOOLEAN",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.[𝐓] String",
+        "type": "TEXT",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active - open",
+          "Focus",
+          "Disabled",
+          "Error"
+        ],
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small"
+        ],
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Chevron / Chevron Down.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "Chevron / Chevron Down"
+      },
+      {
+        "name": "Bulk-action bar.Stacked",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Bulk-action bar"
       }
     ]
   }

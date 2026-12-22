@@ -6,8 +6,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Default"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -16,8 +20,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Default"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -26,8 +34,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Default"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -36,8 +48,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Default"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -46,8 +62,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Default"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -56,8 +76,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Default"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -66,8 +90,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Default"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -76,8 +104,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Default"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Default, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -86,8 +118,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Hover"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -96,8 +132,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Hover"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -106,8 +146,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Hover"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -116,8 +160,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Hover"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -126,8 +174,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Hover"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -136,8 +188,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Hover"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -146,8 +202,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Hover"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -156,8 +216,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Hover"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Hover, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -166,8 +230,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Active"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -176,8 +244,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Active"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -186,8 +258,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Active"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -196,8 +272,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Active"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -206,8 +286,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Active"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -216,8 +300,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Active"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -226,8 +314,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Active"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -236,8 +328,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Active"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Active, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -246,8 +342,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Focus"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -256,8 +356,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Focus"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -266,8 +370,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Focus"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -276,8 +384,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Focus"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -286,8 +398,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Focus"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -296,8 +412,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Focus"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -306,8 +426,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Focus"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -316,8 +440,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Focus"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Focus, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -326,8 +454,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     disabled>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Disabled"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -336,8 +468,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     disabled\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Disabled"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -346,8 +482,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Disabled"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -356,8 +496,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Disabled"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -366,8 +510,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     disabled>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Disabled"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -376,8 +524,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     disabled\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Disabled"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -386,8 +538,12 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Disabled"
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Disabled, Functionality / Check.Size=Small"
   },
   {
     "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
@@ -396,7 +552,571 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
     "success": true,
     "snippet": "<PieSwitch\n     checked\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
     "language": "React",
-    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Disabled"
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Disabled, Functionality / Check.Size=Small"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Default, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Hover, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Active, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n    >\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Focus, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     disabled>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=Off, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     disabled\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=Off, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=Off, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=Off, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     disabled>\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=false, Selected=On, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     disabled\n     label=\"Label\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=false, Selected=On, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=false, Trailing label=true, Selected=On, State=Disabled, Functionality / Check.Size=Large"
+  },
+  {
+    "url": "https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/%E2%9C%A8--Core--Web-Components--PIE-3-?node-id=193-33389",
+    "nodeId": "193:33389",
+    "filePath": "components.figma.batch.json",
+    "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-switch/src/index.ts",
+    "success": true,
+    "snippet": "<PieSwitch\n     checked\n     disabled\n     label=\"Label\"\n     labelPlacement=\"trailing\">\n</PieSwitch>",
+    "imports": [
+      "import { PieSwitch } from '@justeattakeaway/pie-webc/react/switch.js'"
+    ],
+    "functions": [],
+    "language": "React",
+    "propertyCombinationLabel": "Leading label=true, Trailing label=true, Selected=On, State=Disabled, Functionality / Check.Size=Large"
   }
 ]

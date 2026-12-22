@@ -72,6 +72,73 @@
           "Filled"
         ],
         "default": "Placeholder"
+      },
+      {
+        "name": "Form label.Character count",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Optional",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Tooltip icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Help tooltip",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Multiline label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label / Leading content / Label.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Form label / Leading content / Label"
+      },
+      {
+        "name": "Assistive text.[𝐓] Assistive text",
+        "type": "TEXT",
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Assistive text.Validation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Success",
+          "Error"
+        ],
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
       }
     ]
   }
