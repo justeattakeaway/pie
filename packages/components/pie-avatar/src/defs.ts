@@ -73,7 +73,8 @@ export interface AvatarProps {
 
     /**
     * When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`)
-    * cannot be activated, are skipped by Tab and have disabled styling applied.
+    * cannot be activated, are skipped by Tab and have disabled styling applied. Also applied
+    * automatically when the avatar is inside a disabled `pie-radio-group` or `pie-checkbox-group`.
     */
     disabled?: boolean;
 
