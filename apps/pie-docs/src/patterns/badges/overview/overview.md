@@ -389,7 +389,7 @@ The Badge shows a count on, or next to, an interactive anchor element. Overlappi
 
 ### Ideal colour pairings
 
-The notification badge colour is not part of the palette of the anchor element. And placement is not essential for the notification badge to be distinguished.
+The notification badge colour is not part of the palette of the anchor element. Placement is not essential for the notification badge to be distinguished.
 
 {% contentPageImage {
 src: "../../../assets/img/patterns/badges/ideal-colour-pairings.svg",
