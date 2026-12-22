@@ -14,3 +14,11 @@ The notification badge draws attention to a change on the element it’s attache
 src: "../../assets/img/components/notification-badge/overview.svg",
 alt: "A notification badge placed on the top right of an icon button."
 } %}
+
+---
+
+## Resources
+
+{% resourceTable {
+    componentName: 'Notification'
+} %}
