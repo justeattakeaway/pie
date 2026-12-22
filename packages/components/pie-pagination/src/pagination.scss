@@ -42,9 +42,43 @@
         --btn-font-weight: var(--dt-font-body-strong-s-weight);
     }
 
-    &:disabled {
+    &:disabled,
+    &.is-disabled {
         --int-states-mixin-bg-color: transparent;
         --btn-text-color: var(--dt-color-content-disabled-solid);
+
+        cursor: not-allowed;
+    }
+}
+
+.c-pagination-navControl {
+    --int-states-mixin-bg-color: transparent;
+    --icon-size-override: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    inline-size: 32px;
+    block-size: 32px;
+
+    border-radius: var(--dt-radius-rounded-e);
+    background-color: var(--int-states-mixin-bg-color);
+    color: var(--dt-color-content-interactive-secondary);
+
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    outline: none;
+
+    &:focus-visible {
+        @include p.focus;
+    }
+
+    @include p.interactive-states('--dt-color-transparent', 'transparent');
+
+    &.is-disabled {
+        color: var(--dt-color-content-disabled-solid);
 
         cursor: not-allowed;
     }
