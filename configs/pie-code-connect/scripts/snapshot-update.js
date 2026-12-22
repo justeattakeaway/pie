@@ -48,10 +48,8 @@ function main () {
             }
         });
 
-        // A component's two snapshots describe the same point in time, so only commit
-        // them to disk once both previews have succeeded. Writing them independently
-        // would leave a mixed-vintage pair (one fresh file, one stale) behind whenever
-        // a single preview failed, producing diffs unrelated to the change under review.
+        // Only write a component's snapshots once all its previews have succeeded, so
+        // a failed preview cannot leave a mixture of fresh and stale baselines behind.
         if (errors.length === 0) {
             pendingWrites.forEach(({ snapshotPath, content }) => {
                 fs.writeFileSync(snapshotPath, `${content}\n`, 'utf8');

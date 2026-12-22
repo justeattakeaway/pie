@@ -71,10 +71,9 @@ Please remember to unpublish when done.
 
 ### Snapshot testing
 
-Code Connect output is easy to change by accident: a component structure changes,
-an edit to a template, or a utility function, can silently alter the snippet that 
-everyone receives from Figma. These scripts capture that output and diff it
-against a committed baseline, so unintended changes surface in review instead of Figma.
+Code Connect component properties can change when a component structure or its nested
+components change. These scripts capture the Figma property surface and diff it against
+a committed baseline, so unintended changes surface in review instead of Figma.
 
 ```bash
 yarn snapshot:update                    # Regenerate the baseline for all components
@@ -88,18 +87,21 @@ template listed in `components.figma.batch.json` — the same manifest that
 `config/figma-react-components-batch.config.json` publishes from. 
 They need `FIGMA_ACCESS_TOKEN` to be set (see
 [Publishing Code Connect changes](#publishing-code-connect-changes)): preview reads
-component metadata from the Figma API, and the snippets themselves are rendered
-server-side.
+component metadata from the Figma API.
 
-Each component produces two snapshot files:
+Each component currently produces one snapshot file:
 
 - `snapshots/<component>.props.json` - The component's Figma property surface: its
   properties and variants (name, type, options and default), as reported by the API
-- `snapshots/<component>.code.json` - The code rendered for every combination of the
-  component's boolean and variant properties, up to 500 per Figma node
 
-Each is named for what it captures rather than for the Figma CLI flag behind it
-(`--inspect` and `--all` respectively).
+Code snapshots are temporarily disabled. Exposing nested component properties has
+increased the number of possible combinations well beyond the Figma CLI's limit of 500
+per component, making partial code comparisons unreliable. Existing `.code.json` files
+are retained but are not regenerated or compared. They will be re-enabled when
+combination sampling has been addressed.
+
+The props snapshot is named for what it captures rather than for the Figma CLI flag
+behind it (`--inspect`).
 
 Snapshots cover the **React** mappings only, via
 `config/figma-react-components-batch.config.json`. Icons are excluded.
@@ -111,15 +113,14 @@ Snapshots cover the **React** mappings only, via
 
    ```
    pie-divider … ok
-   pie-button … CHANGED (props, code)
-   pie-select … CHANGED (code: 4/96 renders failing)
+   pie-button … CHANGED (props)
+   pie-select … CHANGED (props)
    pie-data-table … FAILED
    ```
 
    `CHANGED` names the checks whose output moved. `FAILED` means the preview itself did
-   not complete, and the reason is listed under `--- Errors ---`. A check is also
-   flagged when a property combination stopped rendering, which is easy to miss
-   otherwise. The run ends with a tally, so nothing has to be counted by hand.
+   not complete, and the reason is listed under `--- Errors ---`. The run ends with a
+   tally, so nothing has to be counted by hand.
 3. Answer `y` at the prompt to rewrite the affected baselines, or `n` to leave them
    alone.
 4. Read the change with `git diff snapshots/`, where it can be reviewed and staged
@@ -134,11 +135,10 @@ Snapshots cover the **React** mappings only, via
   `components.figma.batch.json` adds it to the baseline automatically. A leftover build
   artefact in `dist/` that the manifest does not list is ignored, and a manifest entry
   that has not been built is reported as a failure rather than passed over in silence.
-- **A component that renders nothing is reported as failed, not changed.** The Figma
-  CLI exits non-zero when no property combination renders, so the baseline is left
-  alone rather than recording a broken state. The message comes from the CLI's JSON
-  output (the failing property, and the properties the component does expose) rather
-  than from its exit code, and its startup logging is stripped out.
+- **Unreadable properties are reported as failed, not changed.** If the Figma CLI cannot
+  read a node's property definitions, the baseline is left alone rather than recording
+  an incomplete property surface. Check the token's scopes and its owner's access to
+  the Figma file when this happens.
 - **Use `snapshot:compare:ci` in any non-interactive context.** The interactive variant
   ends at a prompt and will not fail a build.
 - **A diff does not always mean a code change.** Snapshots reflect live Figma state, so
@@ -150,9 +150,9 @@ A scheduled workflow (`.github/workflows/code-connect-snapshot-watchdog.yml`) ru
 `snapshot:compare:ci` every day at 06:00 UTC. It can also be triggered manually
 from the Actions tab (`workflow_dispatch`).
 
-`snapshot:compare:ci` exits non-zero both when a template's output has drifted from its
-baseline and when the Figma CLI fails to render a preview, and either condition raises an
-alert in the `#alerts-design-system` Slack channel with a link to the failed run.
+`snapshot:compare:ci` exits non-zero both when a component's properties have drifted from
+their baseline and when the Figma CLI fails to generate a preview, and either condition
+raises an alert in the `#alerts-design-system` Slack channel with a link to the failed run.
 
 **Required repository secrets**:
 
@@ -285,7 +285,7 @@ yarn publish-components:all
 
 ### 4. Update the components snapshots (optional)
 
-If a new component template was added, run `yarn snapshot:update pie-{component-name}` to regenerate only that component's baseline, then commit the new snapshot files.
+If a new component template was added, run `yarn snapshot:update pie-{component-name}` to regenerate only that component's baseline, then commit the new props snapshot file.
 
 ## Adding New Icons
 
@@ -421,6 +421,7 @@ Scroll to the "Personal access tokens" section, then click "Generate" new token.
 The token should have the following permissions:
 - `file_code_connect:write`
 - `file_content:read`
+- `library_assets:read` (required to resolve nested remote components)
 
 Copy it and set the `FIGMA_ACCESS_TOKEN` env var with its value.
 

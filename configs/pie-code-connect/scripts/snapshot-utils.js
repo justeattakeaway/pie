@@ -10,24 +10,19 @@ const CONFIG = './config/figma-react-components-batch.config.json';
 // The batch manifest with the list of what actually gets published.
 const MANIFEST = path.join(ROOT, 'components.figma.batch.json');
 
-// 500 is both the CLI's default and its hard maximum (a higher value is rejected).
-// Pinning it keeps snapshot sizes predictable and the baseline stable if that
-// default ever changes upstream.
-const MAX_COMBINATIONS = 500;
-
 /**
- * The two previews that together make up one component's baseline, named for what they
- * capture rather than for the CLI flag that produces them:
+ * The previews that make up one component's baseline, named for what they capture
+ * rather than for the CLI flag that produces them.
  *
- * - `props` is the component's Figma property surface — its properties and variants.
- * - `code` is the code the design system renders for every property combination.
- *
- * `--max-combinations` is only valid alongside `--all` — the CLI exits with an error if
- * it is passed on its own, and ignores it under `--inspect`.
+ * Code snapshots are temporarily disabled. Exposing nested component properties has
+ * increased the number of possible combinations well beyond the CLI's 500-combination
+ * limit, so comparing at most 500 no longer provides reliable observability.
+ * Restore the `code` check (`--all --max-combinations 500`) once combination sampling
+ * has been addressed.
  */
 const CHECKS = [
+    // `props` is the component's Figma property surface — its properties and variants.
     { label: 'props', flags: ['--inspect'] },
-    { label: 'code', flags: ['--all', '--max-combinations', MAX_COMBINATIONS] },
 ];
 
 /**
