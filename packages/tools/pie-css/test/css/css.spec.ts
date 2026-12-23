@@ -9,6 +9,11 @@ import {
 
 import { variants as buttonVariants, sizes as buttonSizes } from '../../../../components/pie-button/src/defs';
 
+// TEMPORARILY SKIPPED: The W3C suspended its CSS Validator service following a security incident
+// (https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/).
+// See DSW-4620 and follow-up DSW-4621 to re-enable or replace these checks.
+// The snapshot and class-presence tests below remain active.
+
 // Requires the CSS to have been built before running these tests
 const builtCssFilePath = path.join(__dirname, '../../dist/index.css');
 const builtCssTypographyFilePath = path.join(__dirname, '../../dist/helpers/typography.css');
@@ -19,7 +24,7 @@ const builtCssSpacingFilePath = path.join(__dirname, '../../dist/utilities/spaci
 const builtCssRwdFilePath = path.join(__dirname, '../../dist/utilities/rwd.css');
 
 describe('index.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssFilePath, 'utf8');
 
@@ -45,7 +50,7 @@ describe('index.css', () => {
 });
 
 describe('helpers/typography.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssTypographyFilePath, 'utf8');
 
@@ -71,7 +76,7 @@ describe('helpers/typography.css', () => {
 });
 
 describe('app/base/typography.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssAppTypographyFilePath, 'utf8');
 
@@ -95,7 +100,7 @@ describe('app/base/typography.css', () => {
 });
 
 describe('components/radio.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssRadioFilePath, 'utf8');
 
@@ -127,7 +132,7 @@ describe('components/radio.css', () => {
 });
 
 describe('components/button.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssButtonFilePath, 'utf8');
 
@@ -172,7 +177,7 @@ describe('components/button.css', () => {
 });
 
 describe('utilities/spacing.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssSpacingFilePath, 'utf8');
 
@@ -196,7 +201,7 @@ describe('utilities/spacing.css', () => {
 });
 
 describe('utilities/rwd.css', () => {
-    it('should not throw any unexpected W3C CSS validation errors', async () => {
+    it.skip('should not throw any unexpected W3C CSS validation errors', async () => {
         // Arrange
         const css = await fs.readFile(builtCssRwdFilePath, 'utf8');
 
