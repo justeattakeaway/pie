@@ -32,7 +32,7 @@ shouldShowContents: true
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/android/anatomy.svg",
-    alt: "Annotated diagram of a dropdown component showing its main parts: form label, dropdown field, leading icon, placeholder/selection, chevron icon, clear icon, and assistive text.",
+    alt: "Annotated diagram showing a closed dropdown search component and its main elements: form label, dropdown field, leading icon, placeholder or selection text, chevron icon, assistive text, and clear icon.",
     width: 480
 } %}
 
@@ -44,7 +44,7 @@ shouldShowContents: true
         "**Leading icon:** Visually supports the options.",
         "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
         "**Chevron icon:** Used to indicate there is additional content revealed when interacting with the dropdown.",
-        "**Clear icon (Optional):** Appears upon user selection, and clears the selection when clicked.",
+        "**Clear icon (Optional):** Appears upon user selection, and clears the selection when tapped.",
         "**Assistive text (Optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages."
     ]
 } %}
@@ -101,7 +101,7 @@ The multi select variant allows users to select one or more options from a list.
 
 #### Type
 
-**Placeholder**
+#### Placeholder
 
 Placeholder text should not contain crucial information, and should only be displayed if beneficial to the user. Placeholder text disappears after the user has selected an option.
 
@@ -111,7 +111,7 @@ Placeholder text should not contain crucial information, and should only be disp
     width: 880
 } %}
 
-**Filled**
+##### Filled
 
 The user's selection is always displayed in the field for both single and multi select.
 
@@ -138,7 +138,7 @@ You can remove the label in situations where the dropdown's purpose is already c
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/android/modifiers-field-form-label.svg",
-    alt: "Two dropdown components side by side: one with a visible form label and one without.",
+    alt: "A dropdown search displayed without a form label.",
     width: 256
 } %}
 
@@ -204,7 +204,7 @@ Use a consistent dropdown height when it is being used alongside other component
 
 {% contentLayout %}
   {% contentItem %}
-    <h3>Small</h3>
+    <h4>Small</h4>
     <p>Use when there isn't enough vertical space for the default dropdown size.</p>
     {% contentPageImage {
       src: "../../../assets/img/components/dropdown/android/sizes-height-small.svg",
@@ -213,7 +213,7 @@ Use a consistent dropdown height when it is being used alongside other component
     } %}
   {% endcontentItem %}
   {% contentItem %}
-    <h3>Medium</h3>
+    <h4>Medium</h4>
     <p>Default size and should be used whenever possible.</p>
     {% contentPageImage {
       src: "../../../assets/img/components/dropdown/android/sizes-height-medium.svg",
@@ -223,7 +223,7 @@ Use a consistent dropdown height when it is being used alongside other component
   {% endcontentItem %}
 {% endcontentLayout %}
 
-### Large
+#### Large
 
 Choose this size when there is a lot of space to work with.
 
@@ -253,7 +253,7 @@ Use clear placeholder text for the dropdown so that users understand the purpose
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/android/content-placeholder.svg",
-    alt: "A dropdown component with the label 'Restaurant locations', the placeholder 'Select countries', and an open popover listing countries.",
+    alt: "A dropdown search field with the form label 'Restaurant locations' and the placeholder text 'Search countries'.",
     width: 256
 } %}
 

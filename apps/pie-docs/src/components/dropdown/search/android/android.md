@@ -33,7 +33,7 @@ shouldShowContents: true
 
 {% contentPageImage {
     src: "../../../../assets/img/components/dropdown/search/android/anatomy.svg",
-    alt: "Annotated diagram of a closed dropdown search showing its main parts. Numbers 1 to 7 indicate the form label, dropdown field, leading icon, placeholder and selection text, chevron icon, assistive text and clear icon.",
+    alt: "Annotated diagram showing a closed dropdown search component and its main elements: form label, dropdown field, leading icon, placeholder or selection text, chevron icon, assistive text, and clear icon.",
     width: 480
 } %}
 
@@ -52,7 +52,7 @@ shouldShowContents: true
 
 {% contentPageImage {
     src: "../../../../assets/img/components/dropdown/search/android/anatomy-2.svg",
-    alt: "Annotated diagram of two open dropdown searches side by side: a single select and a multi select with a chip, search cursor, checkboxes and a scrollbar. Numbers 7 to 14 indicate the placeholder and selection text, multi select chip, search cursor, dropdown popover, option, checkbox, check icon and scrollbar.",
+    alt: "Annotated diagram showing two open dropdown search components side by side: a single-select and a multi-select. Include a placeholder and selected text, a selected chip, search cursor, dropdown popover, option, checkbox, check icon, and scrollbar.",
     width: 826
 } %}
 
@@ -204,12 +204,10 @@ A leading icon can be added to visually support the options, and is persistent.
 
 Use a consistent dropdown height when it is being used alongside other components on the same page.
 
-#### Small
-
-Use when there isn't enough vertical space for the default dropdown size.
-
 {% contentLayout %}
   {% contentItem %}
+    <h4>Small</h4>
+    <p>Use when there isn't enough vertical space for the default dropdown size.</p>
     {% contentPageImage {
         src: "../../../../assets/img/components/dropdown/search/android/sizes-height-small.svg",
         alt: "A dropdown search with a small field height.",
@@ -217,6 +215,8 @@ Use when there isn't enough vertical space for the default dropdown size.
     } %}
   {% endcontentItem %}
   {% contentItem %}
+    <h4>Medium</h4>
+    <p>Default size and should be used whenever possible.</p>
     {% contentPageImage {
         src: "../../../../assets/img/components/dropdown/search/android/sizes-height-medium.svg",
         alt: "A dropdown search with a medium field height.",

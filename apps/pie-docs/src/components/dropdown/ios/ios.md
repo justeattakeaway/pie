@@ -44,13 +44,13 @@ shouldShowContents: true
         "**Leading icon:** Visually supports the options.",
         "**Placeholder/Selection:** Indicates the placeholder text or option selected by the user.",
         "**Chevron icon:** Used to indicate there is additional content revealed when interacting with the dropdown.",
-        "**Clear icon (Optional):** Appears upon user selection, and clears the selection when clicked.",        "**Assistive text (Optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages."
+        "**Clear icon (Optional):** Appears upon user selection, and clears the selection when tapped.",        "**Assistive text (Optional):** The [assistive text](/components/assistive-text/) provides additional instructional information, as well as error and success messages."
     ]
 } %}
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/ios/anatomy-2.svg",
-    alt: "Annotated diagram showing a single select dropdown with a check icon on the selected option, and a multi select dropdown with a chip, checkboxes, and a scrollbar. Numbers 8 to 14 indicate the placeholder/selection, multi-select chip, dropdown popover, option, checkbox, check icon, and scrollbar.",
+    alt: "Annotated diagram showing two open dropdown search components side by side: a single-select and a multi-select. Include a placeholder and selected text, a selected chip, search cursor, dropdown popover, option, checkbox, check icon, and scrollbar.",
     width: 817
 } %}
 
@@ -137,7 +137,7 @@ You can remove the label in situations where the dropdown's purpose is already c
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/ios/modifiers-field-form-label.svg",
-    alt: "Two dropdown components side by side: one with a visible form label and one without.",
+    alt: "A dropdown search displayed without a form label.",
     width: 256
 } %}
 
@@ -203,7 +203,7 @@ Use a consistent dropdown height when it is being used alongside other component
 
 {% contentLayout %}
   {% contentItem %}
-    <h3>Small</h3>
+    <h4>Small</h4>
     <p>Use when there isn't enough vertical space for the default dropdown size.</p>
     {% contentPageImage {
       src: "../../../assets/img/components/dropdown/ios/sizes-height-small.svg",
@@ -212,7 +212,7 @@ Use a consistent dropdown height when it is being used alongside other component
     } %}
   {% endcontentItem %}
   {% contentItem %}
-    <h3>Medium</h3>
+    <h4>Medium</h4>
     <p>Default size and should be used whenever possible.</p>
     {% contentPageImage {
       src: "../../../assets/img/components/dropdown/ios/sizes-height-medium.svg",
@@ -222,7 +222,7 @@ Use a consistent dropdown height when it is being used alongside other component
   {% endcontentItem %}
 {% endcontentLayout %}
 
-### Large
+#### Large
 
 Choose this size when there is a lot of space to work with.
 
@@ -252,7 +252,7 @@ Use clear placeholder text for the dropdown so that users understand the purpose
 
 {% contentPageImage {
     src:"../../../assets/img/components/dropdown/ios/content-placeholder.svg",
-    alt: "A dropdown component with the label 'Restaurant locations', the placeholder 'Select countries', and an open popover listing countries.",
+    alt: "A dropdown search field with the form label 'Restaurant locations' and the placeholder text 'Search countries'.",
     width: 256
 } %}
 
