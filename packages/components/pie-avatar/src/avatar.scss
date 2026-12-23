@@ -13,6 +13,11 @@
     @include p.visually-hidden;
 }
 
+.c-avatar-initial {
+    // Own box per initial so joining scripts do not connect adjacent initials.
+    display: inline-block;
+}
+
 .c-avatar {
     --int-states-mixin-bg-color: var(--dt-color-container-inverse);
 

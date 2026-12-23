@@ -107,6 +107,11 @@ export const StaticLabelProvided = createStory<OptionalAvatarProps>(Template, {
     label: 'Alice Johnson',
 })();
 
+export const ArabicLabel = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    label: 'محمد علي',
+})();
+
 export const WithStaticImage = createStory<OptionalAvatarProps>(Template, {
     tag: 'div',
     src: './static/images/pie-avatar--static-image.jpg',

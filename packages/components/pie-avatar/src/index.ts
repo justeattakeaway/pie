@@ -106,7 +106,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
             }
 
             return {
-                visual: initials.join(''),
+                visual: initials,
                 screenreader: initials.join(', '), // joins the two words by comma so initials are correctly pronounced by screenreaders
             };
         } catch (error) {
@@ -115,13 +115,16 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     }
 
     /**
-     * Renders the initials both for visual display and for screen readers.
+     * Renders the initials visually (one box per initial so joining scripts don't connect)
+     * and for screen readers. `dir="auto"` orders initials by the name's script.
      *
      * @private
      */
     private renderInitials (initials: Initials): TemplateResult {
+        const visualInitials = initials.visual.map((initial) => html`<span class="c-avatar-initial" data-test-id="pie-avatar-initial">${initial}</span>`);
+
         return html`
-            <span aria-hidden="true" data-test-id="pie-avatar-initials-visual">${initials.visual}</span>
+            <span aria-hidden="true" dir="auto" data-test-id="pie-avatar-initials-visual">${visualInitials}</span>
             <span class="c-avatar-visuallyHidden" data-test-id="pie-avatar-initials-screenreader">${initials.screenreader}</span>
         `;
     }

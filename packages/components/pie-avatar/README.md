@@ -39,7 +39,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `href` | — | The URL the avatar links to. Only applied when `tag` is `a`. | `""` |
 | `target` | — | Where to display the linked URL, such as `_self`, `_blank`, `_parent` or `_top`. Only applied when `tag` is `a`. | `""` |
 | `rel` | — | The relationship of the linked URL. Only applied when `tag` is `a`. | `""` |
-| `label` | - | User or company name that is rendered as initials inside the avatar. Note that if both `label` and `src` are provided, the image is rendered; if the image fails to load, the user icon is rendered instead.  | `""` |
+| `label` | - | User or company name that is rendered as initials inside the avatar.  Note that if both `label` and `src` are provided, the image is rendered; if the image fails to load, the user icon is rendered instead. Each initial is rendered in its own box so joining scripts (such as Arabic) do not connect them, and the initials' direction follows the name's script so initials read in the correct order in both LTR and RTL contexts. | `""` |
 | `size` | "xxsmall", "xsmall", "small", "medium", "large" | The size of the avatar. Scales the container, font size and icon size together. | `small` |
 | `isIcon` | — | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
 | `variant` | "neutral", "brand-01", "brand-03", "brand-04", "brand-05", "brand-06", "brand-08" | The colour variant of the avatar. | `neutral` |
