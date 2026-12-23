@@ -1,7 +1,7 @@
 {
   "name": "@justeattakeaway/pie-dropdown",
   "description": "PIE Design System Dropdown built using Web Components",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "repository": {
     "type": "git",
     "url": "https://github.com/justeattakeaway/pie",
@@ -46,12 +46,12 @@
     "@justeattakeaway/pie-monorepo-utils": "0.9.16"
   },
   "dependencies": {
-    "@justeattakeaway/pie-assistive-text": "1.0.23",
-    "@justeattakeaway/pie-checkbox": "1.4.17",
-    "@justeattakeaway/pie-checkbox-group": "1.2.19",
-    "@justeattakeaway/pie-chip": "1.0.24",
+    "@justeattakeaway/pie-assistive-text": "1.0.24",
+    "@justeattakeaway/pie-checkbox": "1.4.18",
+    "@justeattakeaway/pie-checkbox-group": "1.2.20",
+    "@justeattakeaway/pie-chip": "1.0.25",
     "@justeattakeaway/pie-form-label": "1.0.5",
-    "@justeattakeaway/pie-icons-webc": "1.32.3",
+    "@justeattakeaway/pie-icons-webc": "1.33.0",
     "@justeattakeaway/pie-list": "1.1.4",
     "@justeattakeaway/pie-spinner": "1.5.15",
     "@justeattakeaway/pie-webc-core": "22.2.0",

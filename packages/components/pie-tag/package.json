@@ -45,7 +45,7 @@
   "devDependencies": {
     "@justeattakeaway/pie-components-config": "0.21.8",
     "@justeattakeaway/pie-css": "1.9.4",
-    "@justeattakeaway/pie-icons-webc": "1.32.3",
+    "@justeattakeaway/pie-icons-webc": "1.33.0",
     "@justeattakeaway/pie-monorepo-utils": "0.9.16",
     "@justeattakeaway/pie-wrapper-react": "0.14.6"
   },

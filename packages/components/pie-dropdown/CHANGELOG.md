@@ -1,5 +1,16 @@
 # @justeattakeaway/pie-dropdown
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [[`0410423`](https://github.com/justeattakeaway/pie/commit/0410423d2548474fa6551549d6a6df8caf30d359)]:
+  - @justeattakeaway/pie-icons-webc@1.33.0
+  - @justeattakeaway/pie-assistive-text@1.0.24
+  - @justeattakeaway/pie-chip@1.0.25
+  - @justeattakeaway/pie-checkbox@1.4.18
+  - @justeattakeaway/pie-checkbox-group@1.2.20
+
 ## 0.2.1
 
 ### Patch Changes
