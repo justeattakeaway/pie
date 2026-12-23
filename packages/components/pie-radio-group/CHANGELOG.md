@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-radio-group
 
+## 1.2.21
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-assistive-text@1.0.24
+
 ## 1.2.20
 
 ### Patch Changes

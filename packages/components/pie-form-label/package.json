@@ -44,8 +44,8 @@
     "@justeattakeaway/pie-components-config": "0.21.8",
     "@justeattakeaway/pie-css": "1.9.4",
     "@justeattakeaway/pie-monorepo-utils": "0.9.16",
-    "@justeattakeaway/pie-switch": "2.7.15",
-    "@justeattakeaway/pie-text-input": "0.31.6",
+    "@justeattakeaway/pie-switch": "2.7.16",
+    "@justeattakeaway/pie-text-input": "0.31.7",
     "@justeattakeaway/pie-wrapper-react": "0.14.6"
   },
   "dependencies": {
