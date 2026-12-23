@@ -512,6 +512,8 @@ For our raw CSS styles, we test two things:
 
 1. Ensure that all our our CSS passes W3C CSS validation. This is done by reading the built CSS file and making a network request to the W3C validation service.
 
+   > **Note:** This check is temporarily disabled. The W3C suspended its CSS Validator service following a [security incident](https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/). See DSW-4620 and follow-up DSW-4621.
+
 2. Ensure that our CSS output is what we expect via snapshot testing. We use some tools such as PostCSS to generate the output, so we want to ensure that we catch any regressions before our consumers do!
 
 > **Note:** Our CSS tests can be found under `/test/css`.
@@ -523,5 +525,7 @@ Our SCSS styles are tested in a number of ways:
 1. Unit tests to ensure that our SCSS mixins and functions output the expected CSS. These unit tests are written using `vitest`. What we do is write out a string of SCSS that calls the SCSS code we want to test and then run it through a compiler function to generate CSS. We then compare the output CSS to what we expect. This is done for all SCSS. To make things easier, we strip whitespace from the compiled CSS we test.
 
 2. Ensure that all of the compiled CSS passes W3C CSS validation. This is done by compiling the SCSS to CSS and then making a request to the W3C validation service. Because we do not want to spam network requests, we add all the SCSS to `./test/scss/validityTest.scss` and use that file to compile during the test.
+
+   > **Note:** This check is temporarily disabled. The W3C suspended its CSS Validator service following a [security incident](https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/). See DSW-4620 and follow-up DSW-4621.
 
 > **Note:** Our SCSS tests can be found under `/test/scss`.
