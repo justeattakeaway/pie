@@ -21,7 +21,7 @@ eleventyComputed:
     dont: {
         type: usageTypes.text,
         items: [
-            "Don't use for alphanumeric content — use the Tag component."
+            "Don't use for alphanumeric content. Use the Tag component."
         ]
     }
 } %}
@@ -103,6 +103,36 @@ src: "../../../assets/img/components/badge/behaviour.svg",
 alt: "Example of the badge behaviour when the quantity changes.",
 width: 200
 } %}
+
+### Adding a badge
+ 
+Can be added when a value needs to be surfaced from another level of the UI to create contextual clarity and guide the user towards interaction.
+ 
+{% contentPageImage {
+src: "../../../assets/img/components/badge/behaviour-adding.svg",
+alt: "The steps for adding a badge to the basket button when the item amount changes.",
+width: 946
+} %}
+
+1. Empty basket viewing an item
+2. Item is added to basket and is now on checkout screen.
+3. Amount of items is changed.
+4. Badge has been added and value reflects the value in the numeric input.
+
+### Removing a badge
+ 
+Can be removed when the linked value is no longer relevant.
+ 
+{% contentPageImage {
+src: "../../../assets/img/components/badge/behaviour-removing.svg",
+alt: "The steps for removing the badge from the basket button when there are no items left.",
+width: 946
+} %}
+
+1. Basket CTA displays 10 items within the badge.
+2. On the checkout screen the numeric stepper value is updated.
+3. The item has been removed from the basket
+4. Badge is removed since there is no numeric value to reflect.
 
 ---
 
