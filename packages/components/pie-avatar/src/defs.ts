@@ -97,6 +97,6 @@ export const defaultProps: DefaultProps = {
 };
 
 export type Initials = {
-    visual: string,
+    visual: string[],
     screenreader: string
 }

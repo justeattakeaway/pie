@@ -147,5 +147,25 @@ test.describe('PieAvatar - Visual tests`', () => {
         // Assert
         await percySnapshot(page, 'PieAvatar - Disabled variations', percyWidths);
     });
+
+    const readingDirections = ['ltr', 'rtl'];
+
+    readingDirections.forEach((direction) => {
+        test(`should render initials in writing direction: ${direction}`, async ({ page }) => {
+            const avatarPage = new BasePage(page, 'avatar--static-label-provided');
+            await avatarPage.load({}, { writingDirection: direction });
+
+            await expect.soft(page.getByTestId(avatar.selectors.initialsVisual.dataTestId)).toBeVisible();
+            await percySnapshot(page, `PieAvatar - Initials - ${direction}`);
+        });
+
+        test(`should render Arabic initials in writing direction: ${direction}`, async ({ page }) => {
+            const avatarPage = new BasePage(page, 'avatar--arabic-label');
+            await avatarPage.load({}, { writingDirection: direction });
+
+            await expect.soft(page.getByTestId(avatar.selectors.initialsVisual.dataTestId)).toBeVisible();
+            await percySnapshot(page, `PieAvatar - Arabic Initials - ${direction}`);
+        });
+    });
 });
 

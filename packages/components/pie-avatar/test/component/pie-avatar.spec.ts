@@ -22,7 +22,8 @@ const avatarInitialsTestCases = [
     { input: '!! John Bell !!', expectedVisual: 'JB', expectedScreenReader: 'J, B' },
     { input: 'Óleg Łukaszewicz', expectedVisual: 'ÓŁ', expectedScreenReader: 'Ó, Ł' },
     { input: 'anne johnson', expectedVisual: 'AJ', expectedScreenReader: 'A, J' },
-
+    // Expected values are two separate characters (م then ع); editors display adjacent Arabic letters in joined form.
+    { input: 'محمد علي', expectedVisual: 'مع', expectedScreenReader: 'م, ع' },
 ];
 const avatarEdgeTestCases = [
     { input: '' },
@@ -266,6 +267,66 @@ avatarInitialsTestCases.forEach(({ input, expectedVisual, expectedScreenReader }
         await expect(avatarComponentVisual).toHaveAttribute('aria-hidden');
         await expect(avatarComponentScreenreader).toHaveText(expectedScreenReader);
         await expect(avatarComponentScreenreader).not.toHaveAttribute('aria-hidden');
+    });
+});
+
+test.describe('PieAvatar - Initials typography', () => {
+    test('should render each initial in its own box so joining scripts do not connect them', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+
+        // Act — Arabic initials would otherwise be shaped into one connected glyph.
+        await page.evaluate(() => {
+            document.querySelector('pie-avatar')?.setAttribute('label', 'محمد علي');
+        });
+
+        const initials = page.getByTestId('pie-avatar-initial');
+
+        // Assert
+        await expect(initials).toHaveCount(2);
+        await expect(initials.first()).toHaveText('م');
+        await expect(initials.last()).toHaveText('ع');
+        await expect(initials.first()).toHaveCSS('display', 'inline-block');
+        await expect(initials.last()).toHaveCSS('display', 'inline-block');
+    });
+
+    test('should resolve Arabic initials right-to-left regardless of page direction', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load();
+
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+
+        // Act — LTR page showing an Arabic name.
+        await page.evaluate(() => {
+            document.querySelector('pie-avatar')?.setAttribute('label', 'محمد علي');
+        });
+
+        // Assert
+        const initialsVisual = page.getByTestId('pie-avatar-initials-visual');
+        await expect(initialsVisual).toHaveAttribute('dir', 'auto');
+        await expect(initialsVisual).toHaveCSS('direction', 'rtl');
+    });
+
+    test('should resolve Latin initials left-to-right regardless of page direction', async ({ page }) => {
+        // Arrange
+        const avatarPage = new BasePage(page, 'avatar--default');
+        await avatarPage.load({}, { writingDirection: 'rtl' });
+
+        await page.locator('pie-avatar').waitFor({ state: 'visible' });
+
+        // Act — RTL page showing a Latin name.
+        await page.evaluate(() => {
+            document.querySelector('pie-avatar')?.setAttribute('label', 'Alice Johnson');
+        });
+
+        // Assert
+        const initialsVisual = page.getByTestId('pie-avatar-initials-visual');
+        await expect(initialsVisual).toHaveAttribute('dir', 'auto');
+        await expect(initialsVisual).toHaveCSS('direction', 'ltr');
     });
 });
 
