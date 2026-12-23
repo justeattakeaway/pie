@@ -7,7 +7,7 @@
   </a>
 </p>
 
-`@justeattakeaway/pie-avatar` is a Web Component built using the Lit library. It offers a simple and accessible button component for web applications.
+`@justeattakeaway/pie-avatar` is a Web Component built using the Lit library. It offers a simple and accessible avatar component for web applications.
 
 ## Table of Contents
 
@@ -33,35 +33,34 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 
 | Prop | Options | Description | Default |
 |------|---------|-------------|---------|
-| `aria` | — | The ARIA attributes for the avatar. Offers `label` — use it when no visible text is associated with the avatar. Not applied when `tag` is `div`. The label variant already exposes the initials — set `aria.label` only to override (e.g. to announce the full name). `aria-label` on `pie-avatar` has no effect due to shadow DOM constraints — use the `aria` property instead (e.g. `aria={{ label: 'Example' }}`). | `{}` |
-| `src` | — | The `src` attribute for the underlying image tag.  If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails. The image is decorative (`alt=""`), so an interactive avatar (`tag` of `a` or `button`) showing an image needs an accessible name via the `aria` prop. | `""` |
-| `tag` | "button",  "a",  "div" | Which HTML element to use when rendering the avatar.| `div` |
-| `href` | — | The URL the avatar links to. Only applied when `tag` is `a`. | `""` |
-| `target` | — | Where to display the linked URL, such as `_self`, `_blank`, `_parent` or `_top`. Only applied when `tag` is `a`. | `""` |
-| `rel` | — | The relationship of the linked URL. Only applied when `tag` is `a`. | `""` |
-| `label` | - | User or company name that is rendered as initials inside the avatar. Note that if both `label` and `src` are provided, the image is rendered; if the image fails to load, the user icon is rendered instead.  | `""` |
-| `size` | "xxsmall", "xsmall", "small", "medium", "large" | The size of the avatar. Scales the container, font size and icon size together. | `small` |
-| `isIcon` | — | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
-| `variant` | "neutral", "brand-01", "brand-03", "brand-04", "brand-05", "brand-06", "brand-08" | The colour variant of the avatar. | `neutral` |
-| `isSubtle` | — | When `true`, applies subtle styling. | `false` |
-| `isUnauthenticated` | — | When `true`, renders the user icon using the unauthenticated styling. The colour variant and `isSubtle` are ignored and the avatar renders without a background, other than the hover and active tints on interactive avatars. | `false` |
-| `disabled` | — | When `true`, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab. Disabled links omit `href`, `target` and `rel` and are exposed as disabled links. Also applied automatically when the avatar is inside a disabled `pie-radio-group` or `pie-checkbox-group`. | `false` |
-| `hasOutline` | — | When `true`, applies a border around the image variant of the avatar. | `false` |
+| `aria` | `{ label?: string }` | The ARIA attributes for the avatar. Offers `label` — use it when no visible text is associated with the avatar. Not applied when `tag` is `div`. The label variant already exposes the initials — set `aria.label` only to override (e.g. to announce the full name). `aria-label` on `pie-avatar` has no effect due to shadow DOM constraints — use the `aria` property instead (e.g. `aria={{ label: 'Example' }}`). | `undefined` |
+| `label` | — | User or company name rendered as initials. If `src` is provided, the image is shown instead; if the image fails to load, the user icon is shown. | `undefined` |
+| `tag` | `"a"`, `"button"`, `"div"` | Which HTML element to use when rendering the avatar. | `"div"` |
+| `src` | — | The `src` attribute for the underlying image tag. If the image fails to load, the user icon is rendered instead. Changing `src` retries the load, falling back to the icon again if the new image also fails. The image is decorative (`alt=""`), so an interactive avatar (`tag` of `a` or `button`) showing an image needs an accessible name via the `aria` prop. | `undefined` |
+| `isIcon` | `true`, `false` | When `true`, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity. | `false` |
+| `size` | `"xxsmall"`, `"xsmall"`, `"small"`, `"medium"`, `"large"` | The size of the avatar. Scales the container, font size and icon size together. | `"small"` |
+| `href` | — | The URL the avatar links to. Only applied when `tag` is `a`. | `undefined` |
+| `target` | — | Where to display the linked URL, such as `_self`, `_blank`, `_parent` or `_top`. Only applied when `tag` is `a`. | `undefined` |
+| `rel` | — | The relationship of the linked URL. Only applied when `tag` is `a`. | `undefined` |
+| `variant` | `"neutral"`, `"brand-01"`, `"brand-03"`, `"brand-04"`, `"brand-05"`, `"brand-06"`, `"brand-08"` | The colour variant of the avatar. | `"neutral"` |
+| `isSubtle` | `true`, `false` | When `true`, applies subtle styling. | `false` |
+| `isUnauthenticated` | `true`, `false` | When `true`, renders the user icon using the unauthenticated styling. The colour variant and `isSubtle` are ignored and the avatar renders without a background, other than the hover and active tints on interactive avatars. | `false` |
+| `disabled` | `true`, `false` | When `true`, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab. Disabled links omit `href`, `target` and `rel` and are exposed as disabled links. Also applied automatically when the avatar is inside a disabled `pie-radio-group` or `pie-checkbox-group`. | `false` |
+| `hasOutline` | `true`, `false` | When `true`, applies a border around the image variant of the avatar. | `false` |
 
 ### Slots
-| Slot     | Description                                                                                                                                                                                                                                                                         |
-|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|  | |
+
+This component does not have any slots. All content is controlled through properties.
 
 ### CSS Variables
-| Variable | Description                                                                                                                                                                                                                 | Default |
-|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+
+| Variable | Description | Default |
+|----------|-------------|---------|
 | `--avatar-object-fit` | Controls how the avatar image fits its container (sets the CSS `object-fit` of the underlying image). | `cover` |
 
 ### Events
-| Event | Type                                                                                                                                                                                                                 | Description |
-|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| | | |
+
+This component does not emit any custom events. In order to add event listening to this component, you can treat it like a native HTML element in your application.
 
 ## Usage Examples
 
@@ -74,7 +73,11 @@ import '@justeattakeaway/pie-webc/components/avatar.js'
 
 ```html
 <!-- pass js file into <script> tag -->
-
+<pie-avatar label="Foo Bar"></pie-avatar>
+<pie-avatar src="./avatar.jpg" hasOutline></pie-avatar>
+<pie-avatar isIcon></pie-avatar>
+<pie-avatar tag="a" href="https://pie.design" label="Foo Bar"></pie-avatar>
+<pie-avatar tag="button" label="Foo Bar"></pie-avatar>
 <script type="module" src="/main.js"></script>
 ```
 
@@ -82,8 +85,9 @@ import '@justeattakeaway/pie-webc/components/avatar.js'
 
 ```js
 // Vue templates (using Nuxt 3)
-import '@justeattakeaway/pie-webc/components/avatar.js'
+import '@justeattakeaway/pie-webc/components/avatar.js';
 
+<pie-avatar label="Foo Bar"></pie-avatar>
 ```
 
 **For React Applications:**
@@ -91,6 +95,10 @@ import '@justeattakeaway/pie-webc/components/avatar.js'
 ```jsx
 import { PieAvatar } from '@justeattakeaway/pie-webc/react/avatar.js';
 
+<PieAvatar label="Foo Bar" />
+
+// Interactive avatars need an accessible name when showing an image or icon
+<PieAvatar tag="button" src="./avatar.jpg" aria={{ label: 'Foo Bar' }} />
 ```
 
 ## Questions and Support

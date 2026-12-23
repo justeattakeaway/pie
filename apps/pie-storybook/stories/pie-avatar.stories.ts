@@ -46,7 +46,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
             control: 'text',
         },
         isIcon: {
-            description: 'Sets default icon when true, even if `label` and `src` are provided. Can be used to represent an entity.',
+            description: 'When true, always renders the user icon, even if `label` and `src` are provided. Suitable for representing an entity.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.isIcon,
@@ -80,22 +80,25 @@ const avatarStoryMeta: AvatarStoryMeta = {
             },
         },
         isUnauthenticated: {
-            description: 'When true, renders the user icon using the unauthenticated styling, ignoring the colour variant and rendering without a background.',
+            description: 'When true, renders the user icon using the unauthenticated styling, ignoring the colour variant and `isSubtle` and rendering without a background, other than the hover and active tints on interactive avatars.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.isUnauthenticated,
             },
         },
         disabled: {
-            description: 'When true, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab.',
+            description: 'When true, applies disabled styling. Interactive avatars (`tag` of `a` or `button`) cannot be activated and are skipped by Tab. Disabled links omit `href`, `target` and `rel` and are exposed as disabled links. Also applied automatically when the avatar is inside a disabled `pie-radio-group` or `pie-checkbox-group`.',
             control: 'boolean',
             defaultValue: {
                 summary: defaultProps.disabled,
             },
         },
         hasOutline: {
-            description: ' When set to true, applies border on the image variant of the pie-avatar.',
+            description: 'When set to true, applies a border around the image variant of the avatar.',
             control: 'boolean',
+            defaultValue: {
+                summary: defaultProps.hasOutline,
+            },
         },
     },
 
@@ -103,7 +106,7 @@ const avatarStoryMeta: AvatarStoryMeta = {
     parameters: {
         design: {
             type: 'figma',
-            url: '',
+            url: 'https://www.figma.com/design/pPSC73rPin4csb8DiK1CRr/?node-id=1573-114512',
         },
     },
 };
