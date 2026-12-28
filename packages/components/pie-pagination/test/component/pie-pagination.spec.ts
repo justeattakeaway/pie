@@ -270,6 +270,60 @@ test.describe('PiePagination - Component tests', () => {
         expect(snapshots).toHaveLength(0);
     });
 
+    test('should not emit pie-pagination-page-change when a listener prevents pie-pagination-prev', async ({ page }) => {
+        // Arrange
+        const paginationPage = new PaginationDefaultPage(page);
+        await paginationPage.load({ currentPage: 3, totalPages: 5 });
+        const { paginationComponent } = paginationPage;
+
+        const eventNames = ['pie-pagination-prev', 'pie-pagination-page-change'];
+        await installMultiEventListener(page, eventNames);
+        await page.evaluate(() => {
+            document.querySelector('pie-pagination')?.addEventListener('pie-pagination-prev', (event) => event.preventDefault());
+        });
+
+        // Act
+        await paginationComponent.previousButtonLocator.click();
+
+        // Flush a couple of animation frames so the synchronous click handlers complete.
+        await page.evaluate(() => new Promise<void>((resolve) => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }));
+
+        const events = await page.evaluate(() => (window as unknown as { __paginationEvents: Record<string, unknown[]> }).__paginationEvents);
+
+        // Assert — prev still fires (so consumers can observe the attempt), but the page change is suppressed.
+        expect(events['pie-pagination-prev']).toEqual([{ currentPage: 2 }]);
+        expect(events['pie-pagination-page-change']).toEqual([]);
+    });
+
+    test('should not emit pie-pagination-page-change when a listener prevents pie-pagination-next', async ({ page }) => {
+        // Arrange
+        const paginationPage = new PaginationDefaultPage(page);
+        await paginationPage.load({ currentPage: 3, totalPages: 5 });
+        const { paginationComponent } = paginationPage;
+
+        const eventNames = ['pie-pagination-next', 'pie-pagination-page-change'];
+        await installMultiEventListener(page, eventNames);
+        await page.evaluate(() => {
+            document.querySelector('pie-pagination')?.addEventListener('pie-pagination-next', (event) => event.preventDefault());
+        });
+
+        // Act
+        await paginationComponent.nextButtonLocator.click();
+
+        // Flush a couple of animation frames so the synchronous click handlers complete.
+        await page.evaluate(() => new Promise<void>((resolve) => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        }));
+
+        const events = await page.evaluate(() => (window as unknown as { __paginationEvents: Record<string, unknown[]> }).__paginationEvents);
+
+        // Assert — next still fires (so consumers can observe the attempt), but the page change is suppressed.
+        expect(events['pie-pagination-next']).toEqual([{ currentPage: 4 }]);
+        expect(events['pie-pagination-page-change']).toEqual([]);
+    });
+
     test('should not emit pie-pagination-page-change when a disabled control is clicked', async ({ page }) => {
         // Arrange
         const paginationPage = new PaginationDefaultPage(page);

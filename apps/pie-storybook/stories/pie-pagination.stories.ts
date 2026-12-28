@@ -54,6 +54,10 @@ const paginationStoryMeta: PaginationStoryMeta = {
             description: 'The ARIA attributes for the pagination. Offers `label` for the wrapping `<nav>` landmark, `previousPage` and `nextPage` for the icon buttons (both required, as the buttons have no visible text), and `page` for the page-number buttons (supports a `{page}` placeholder).',
             control: 'object',
         },
+        hrefTemplate: {
+            description: 'When provided, the controls render as links instead of buttons, using this template as the `href`. A `{page}` placeholder is replaced with the page number, e.g. `/results?page={page}`.',
+            control: 'text',
+        },
     },
     args: defaultArgs,
     parameters: {
@@ -71,6 +75,10 @@ const prevAction = action('pie-pagination-prev');
 const nextAction = action('pie-pagination-next');
 
 const handlePageEvent = (logAction: (detail: unknown) => void) => (event: CustomEvent<{ currentPage: number }>) => {
+    // In link mode the controls are real anchors; cancelling the event stops the
+    // browser navigation so this handler can act as the client-side router.
+    event.preventDefault();
+
     const pagination = event.target as PiePagination;
     pagination.currentPage = event.detail.currentPage;
     logAction(event.detail);
@@ -85,12 +93,14 @@ const Template: TemplateFunction<PaginationProps> = ({
     totalPages,
     disabled,
     aria,
+    hrefTemplate,
 }) => html`
     <pie-pagination
         currentPage="${ifDefined(currentPage)}"
         totalPages="${ifDefined(totalPages)}"
         ?disabled="${disabled}"
         .aria="${aria}"
+        hrefTemplate="${ifDefined(hrefTemplate)}"
         @pie-pagination-page-change="${handlePageChange}"
         @pie-pagination-prev="${handlePrev}"
         @pie-pagination-next="${handleNext}">
@@ -104,4 +114,10 @@ export const Default = createPaginationStory();
 export const LargePageRange = createPaginationStory({
     currentPage: 25,
     totalPages: 50,
+});
+
+export const LinkMode = createPaginationStory({
+    currentPage: 3,
+    totalPages: 10,
+    hrefTemplate: '/results?page={page}',
 });

@@ -42,6 +42,10 @@ const paginationStoryMeta: PaginationStoryMeta = {
             description: 'The ARIA attributes for the pagination. Offers `label` for the wrapping `<nav>` landmark, `previousPage` and `nextPage` for the icon buttons (both required, as the buttons have no visible text), and `page` for the page-number buttons (supports a `{page}` placeholder).',
             control: 'object',
         },
+        hrefTemplate: {
+            description: 'When provided, the controls render as links instead of buttons, using this template as the `href`. A `{page}` placeholder is replaced with the page number.',
+            control: 'text',
+        },
     },
     args: defaultArgs,
 };
@@ -53,15 +57,29 @@ const Template: TemplateFunction<PaginationProps> = ({
     totalPages,
     disabled,
     aria,
+    hrefTemplate,
 }) => html`
     <pie-pagination
         currentPage="${ifDefined(currentPage)}"
         totalPages="${ifDefined(totalPages)}"
         ?disabled="${disabled}"
-        .aria="${aria}">
+        .aria="${aria}"
+        hrefTemplate="${ifDefined(hrefTemplate)}">
     </pie-pagination>
 `;
 
 const createPaginationStory = createStory<PaginationProps>(Template, defaultArgs);
 
 export const Default = createPaginationStory();
+
+export const LinkMode = createPaginationStory({
+    currentPage: 3,
+    totalPages: 10,
+    hrefTemplate: '/results?page={page}',
+});
+
+export const LinkModeNavigation = createPaginationStory({
+    currentPage: 3,
+    totalPages: 10,
+    hrefTemplate: '#page={page}',
+});
