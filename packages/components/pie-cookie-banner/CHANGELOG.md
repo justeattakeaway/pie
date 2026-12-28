@@ -1,5 +1,15 @@
 # @justeattakeaway/pie-cookie-banner
 
+## 1.12.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-icon-button@2.9.1
+  - @justeattakeaway/pie-link@1.5.17
+  - @justeattakeaway/pie-modal@1.27.24
+  - @justeattakeaway/pie-switch@2.7.16
+
 ## 1.12.9
 
 ### Patch Changes

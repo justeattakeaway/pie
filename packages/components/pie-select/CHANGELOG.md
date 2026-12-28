@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-select
 
+## 0.10.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-assistive-text@1.0.24
+
 ## 0.10.6
 
 ### Patch Changes

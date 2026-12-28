@@ -1,5 +1,13 @@
 # @justeattakeaway/pie-breadcrumb
 
+## 1.0.26
+
+### Patch Changes
+
+- Updated dependencies [[`0410423`](https://github.com/justeattakeaway/pie/commit/0410423d2548474fa6551549d6a6df8caf30d359)]:
+  - @justeattakeaway/pie-icons-webc@1.33.0
+  - @justeattakeaway/pie-link@1.5.17
+
 ## 1.0.25
 
 ### Patch Changes

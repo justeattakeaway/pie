@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.27.11
+
+### Patch Changes
+
+- [Changed] - updated snapshots after icons update ([#3423](https://github.com/justeattakeaway/pie/pull/3423)) by [@pie-design-system-app](https://github.com/apps/pie-design-system-app)
+
+- Updated dependencies [[`0410423`](https://github.com/justeattakeaway/pie/commit/0410423d2548474fa6551549d6a6df8caf30d359)]:
+  - @justeattakeaway/pie-icons@5.36.0
+  - @justeattakeaway/pie-icons-webc@1.33.0
+  - @justeattakeaway/pie-webc@1.4.3
+
 ## 5.27.10
 
 ### Patch Changes

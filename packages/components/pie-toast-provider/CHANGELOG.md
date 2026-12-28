@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-toast-provider
 
+## 1.3.12
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-toast@1.2.15
+
 ## 1.3.11
 
 ### Patch Changes

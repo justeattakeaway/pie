@@ -1,5 +1,20 @@
 # @justeattakeaway/pie-avatar
 
+## 0.14.0
+
+### Minor Changes
+
+- [Added] - Consume the shared `parentDisabledContext` so an avatar slotted into a disabled container (such as a `pie-radio-group` or `pie-checkbox-group` inside a `pie-list`) is treated as disabled without the consumer setting `disabled` on it. Applies to the styling and to the interactive behaviour, so a disabled avatar is not clickable and does not navigate. ([#3418](https://github.com/justeattakeaway/pie/pull/3418)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+- [Fixed] - Render each avatar initial in its own box so joining scripts (such as Arabic) do not shape adjacent initials into a single connected glyph. ([#3424](https://github.com/justeattakeaway/pie/pull/3424)) by [@KatarinaNeskovic](https://github.com/KatarinaNeskovic)
+
+  [Fixed] - Resolve the initials' text direction from the name's script so Arabic and Latin initials read in the correct order in both LTR and RTL contexts.
+
+### Patch Changes
+
+- Updated dependencies [[`0410423`](https://github.com/justeattakeaway/pie/commit/0410423d2548474fa6551549d6a6df8caf30d359)]:
+  - @justeattakeaway/pie-icons-webc@1.33.0
+
 ## 0.13.0
 
 ### Minor Changes
