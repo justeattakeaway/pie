@@ -478,11 +478,6 @@
 
     &.c-modal--bg-subtle { --modal-image-slot-bg-color: var(--dt-color-container-subtle); }
 
-    &.c-modal--bg-brand-01 {
-        --modal-content-color: var(--dt-color-content-dark);
-        --modal-bg-color: var(--dt-color-support-brand-01);
-    }
-
     &.c-modal--bg-brand-02 { --modal-bg-color: var(--dt-color-support-brand-02); }
 
     &.c-modal--bg-brand-03 {

@@ -34,7 +34,6 @@ type ActionProps = {
 export const backgroundColors = [
     'default',
     'subtle',
-    'brand-01',
     'brand-02',
     'brand-03',
     'brand-03-subtle',
