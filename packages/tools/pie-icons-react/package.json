@@ -57,7 +57,7 @@
     "test:watch": "run -T vitest"
   },
   "devDependencies": {
-    "@babel/core": "7.29.20",
+    "@babel/core": "7.29.21",
     "@babel/node": "7.29.17",
     "@babel/preset-react": "7.29.17",
     "@justeattakeaway/pie-icons": "5.36.0",
