@@ -139,6 +139,9 @@ Snapshots cover the **React** mappings only, via
   read a node's property definitions, the baseline is left alone rather than recording
   an incomplete property surface. Check the token's scopes and its owner's access to
   the Figma file when this happens.
+- **Previews are throttled and rate limits retried.** The scripts wait between component
+  previews to stay under Figma's API rate limit, and the Figma CLI is preloaded with a
+  fetch wrapper that retries `429` responses using `Retry-After` or exponential backoff.
 - **Use `snapshot:compare:ci` in any non-interactive context.** The interactive variant
   ends at a prompt and will not fail a build.
 - **A diff does not always mean a code change.** Snapshots reflect live Figma state, so
