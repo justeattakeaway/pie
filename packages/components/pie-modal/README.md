@@ -60,7 +60,7 @@ Ideally, you should install the component using the **`@justeattakeaway/pie-webc
 | `imageSlotMode`                | `"image"`, `"illustration"`                         | This property controls if and how the image slot will display its content. `"image"` will display the slot content in a rectangle, covering the entire width of the modal, while `"illustration"` will display the slot content inside a square container. If not specified it will not display the image slot content. | —           |
 | `imageSlotAspectRatio`         | `"small"`, `"medium"`, `"large"`                    | If the `imageSlotMode` is set to `image`, this property controls the aspect ratio of the image container. The aspect ratios are for **narrow** breakpoints: `"small"` : `3:1`, `"medium"` : `16:9`, `"large"` : `4:3`, and for **wide** breakpoints: `"small"` : `4:1`, `"medium"` : `3:1`, `"large"` : `21:9`.                           | `"medium"`     |
 
-> **Deprecated:** The `backgroundColor` value `"brand-01"` is deprecated and will be removed in a future major version. If passed at runtime, it is mapped to `"brand-02"` and a warning is logged to the console.
+> **Deprecated:** The `backgroundColor` value `"brand-01"` is no longer supported. If passed at runtime, it is mapped to `"brand-02"` and a warning is logged to the console.
 
 ### Slots
 | Slot      | Description                                                        |

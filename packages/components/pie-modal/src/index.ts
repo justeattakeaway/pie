@@ -124,7 +124,7 @@ export class PieModal extends PieElement implements ModalProps {
         const deprecatedReplacement = deprecatedBackgroundColors[value as string];
 
         if (deprecatedReplacement) {
-            console.warn(`<${componentSelector}> The "${value}" value for property "backgroundColor" is deprecated and will be removed in a future major version. Falling back to "${deprecatedReplacement}".`);
+            console.warn(`<${componentSelector}> The "${value}" value for property "backgroundColor" is no longer supported. Falling back to "${deprecatedReplacement}".`);
             this._backgroundColor = deprecatedReplacement;
             return;
         }
@@ -152,7 +152,7 @@ export class PieModal extends PieElement implements ModalProps {
     @query('dialog')
     private _dialog!: HTMLDialogElement;
 
-    private _backgroundColor: BackgroundColor = defaultProps.backgroundColor;
+    private _backgroundColor = defaultProps.backgroundColor;
 
     private _scrollableContainer: HTMLElement | null = null;
 
