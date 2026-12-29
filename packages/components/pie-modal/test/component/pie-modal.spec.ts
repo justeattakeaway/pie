@@ -672,7 +672,7 @@ test.describe('Props: `backgroundColor`', () => {
         const warning = await warningPromise;
 
         // Assert
-        expect(warning.text()).toContain('deprecated');
+        expect(warning.text()).toContain('no longer supported');
         expect(warning.text()).toContain('brand-02');
         await expect(modalDefaultPage.modalComponent.componentLocator).toHaveClass(/c-modal--bg-brand-02/);
 
