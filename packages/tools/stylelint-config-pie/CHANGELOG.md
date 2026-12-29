@@ -1,5 +1,13 @@
 # Changelog
 
+## 13.0.0
+
+### Patch Changes
+
+- Updated dependencies [[`a68ddea`](https://github.com/justeattakeaway/pie/commit/a68ddea1828ab8377c618c7499e0b68580cfeb00)]:
+  - @justeat/pie-design-tokens@7.17.0
+  - @justeattakeaway/pie-css@1.9.5
+
 ## 12.0.2
 
 ### Patch Changes
