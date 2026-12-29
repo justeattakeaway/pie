@@ -6,6 +6,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\"\n     disabled\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=True, Placeholder=True, Padding=True"
   },
@@ -16,6 +20,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     disabled\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=True, Placeholder=True, Padding=True"
   },
@@ -26,6 +34,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\"\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=False, Placeholder=True, Padding=True"
   },
@@ -36,6 +48,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=False, Placeholder=True, Padding=True"
   },
@@ -46,6 +62,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\"\n     disabled\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=True, Placeholder=False, Padding=True"
   },
@@ -56,6 +76,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     disabled\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=True, Placeholder=False, Padding=True"
   },
@@ -66,6 +90,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\"\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=False, Placeholder=False, Padding=True"
   },
@@ -76,6 +104,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     hasPadding>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=False, Placeholder=False, Padding=True"
   },
@@ -86,6 +118,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\"\n     disabled>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=True, Placeholder=True, Padding=False"
   },
@@ -96,6 +132,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     disabled>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=True, Placeholder=True, Padding=False"
   },
@@ -106,6 +146,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\">\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=False, Placeholder=True, Padding=False"
   },
@@ -116,6 +160,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n    >\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=False, Placeholder=True, Padding=False"
   },
@@ -126,6 +174,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\"\n     disabled>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=True, Placeholder=False, Padding=False"
   },
@@ -136,6 +188,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     disabled>\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=True, Placeholder=False, Padding=False"
   },
@@ -146,6 +202,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n     variant=\"outline\">\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=True, Disabled=False, Placeholder=False, Padding=False"
   },
@@ -156,6 +216,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-thumbnail/src/index.ts",
     "success": true,
     "snippet": "<PieThumbnail src=\"the-thumbnail-image-url.jpg\"\n    >\n</PieThumbnail>",
+    "imports": [
+      "import { PieThumbnail } from '@justeattakeaway/pie-webc/react/thumbnail.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Outline=False, Disabled=False, Placeholder=False, Padding=False"
   }

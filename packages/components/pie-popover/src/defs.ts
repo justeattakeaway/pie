@@ -4,6 +4,10 @@ export const focusManagementModes = ['auto', 'manual'] as const;
 
 export type FocusManagementMode = typeof focusManagementModes[number];
 
+export const positions = ['bottom-start', 'bottom-end', 'top-start', 'top-end'] as const;
+
+export type PopoverPosition = typeof positions[number];
+
 export type PieTrigger = HTMLElement & {
     aria?: {
         controls?: string;
@@ -30,11 +34,15 @@ export interface PopoverProps {
 
     /** Whether Escape returns focus to the trigger. Opening never moves focus automatically. */
     focusManagement?: FocusManagementMode;
+
+    /** Placement above or below the trigger, aligned to its start or end edge. */
+    position?: PopoverPosition;
 }
 
-export type DefaultProps = ComponentDefaultProps<PopoverProps, 'isOpen' | 'focusManagement'>;
+export type DefaultProps = ComponentDefaultProps<PopoverProps, 'isOpen' | 'focusManagement' | 'position'>;
 
 export const defaultProps: DefaultProps = {
     isOpen: false,
     focusManagement: 'auto',
+    position: 'bottom-start',
 };

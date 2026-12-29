@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-textarea
 
+## 0.23.19
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-assistive-text@1.0.24
+
 ## 0.23.18
 
 ### Patch Changes

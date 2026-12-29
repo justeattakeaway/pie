@@ -54,6 +54,298 @@
           "True"
         ],
         "default": "False"
+      },
+      {
+        "name": "Form label.[𝐓] Multiline label",
+        "type": "TEXT",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Help tooltip",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Optional",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Multiline label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Alert & Info / Help Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Help Circle"
+      },
+      {
+        "name": "Alert & Info / Help Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Help Circle"
+      },
+      {
+        "name": "Checkbox 1.Assistive text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.Leading label",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.Trailing label (Default)",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.Selection",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Selected",
+          "Partial"
+        ],
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled"
+        ],
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 1.Error",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Checkbox 1"
+      },
+      {
+        "name": "Checkbox 2.Assistive text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.Leading label",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.Trailing label (Default)",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.Selection",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Selected",
+          "Partial"
+        ],
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled"
+        ],
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 2.Error",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Checkbox 2"
+      },
+      {
+        "name": "Checkbox 3.Assistive text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.Leading label",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.[𝐓] Secondary text",
+        "type": "TEXT",
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.Secondary text",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.Trailing label (Default)",
+        "type": "BOOLEAN",
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.Selection",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Selected",
+          "Partial"
+        ],
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled"
+        ],
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Checkbox 3.Error",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Checkbox 3"
+      },
+      {
+        "name": "Assistive text.[𝐓] Assistive text",
+        "type": "TEXT",
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Assistive text.Validation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Success",
+          "Error"
+        ],
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": ".Form label.[𝐓] Multiline label",
+        "type": "TEXT",
+        "targetLayer": ".Form label"
+      },
+      {
+        "name": ".Form label.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": ".Form label"
+      },
+      {
+        "name": ".Form label.Help tooltip",
+        "type": "BOOLEAN",
+        "targetLayer": ".Form label"
+      },
+      {
+        "name": ".Form label.Optional",
+        "type": "BOOLEAN",
+        "targetLayer": ".Form label"
+      },
+      {
+        "name": ".Form label.Multiline label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": ".Form label"
       }
     ]
   }

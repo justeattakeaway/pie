@@ -59,7 +59,15 @@ const avatarStoryMeta: AvatarStoryMeta = {
             options: variants,
         },
         isSubtle: {
-            description: 'When true, applies the subtle colour treatment.',
+            description: 'When true, applies subtle styling.',
+            control: 'boolean',
+        },
+        isUnauthenticated: {
+            description: 'When true, renders the user icon using the unauthenticated treatment.',
+            control: 'boolean',
+        },
+        disabled: {
+            description: 'When true, renders the avatar in a disabled state.',
             control: 'boolean',
         },
         hasOutline: {
@@ -72,11 +80,13 @@ const avatarStoryMeta: AvatarStoryMeta = {
 export default avatarStoryMeta;
 
 const Template: TemplateFunction<AvatarProps> = ({
-    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, hasOutline,
+    label, tag, src, aria, isIcon, size, href, target, rel, variant, isSubtle, isUnauthenticated, disabled, hasOutline,
 }: AvatarProps) => html`
     <pie-avatar
     ?isIcon="${isIcon}"
     ?isSubtle="${isSubtle}"
+    ?isUnauthenticated="${isUnauthenticated}"
+    ?disabled="${disabled}"
     tag="${ifDefined(tag)}"
     label="${ifDefined(label)}"
     src="${ifDefined(src)}"
@@ -95,6 +105,11 @@ export const Default = createStory<OptionalAvatarProps>(Template, {})();
 export const StaticLabelProvided = createStory<OptionalAvatarProps>(Template, {
     tag: 'div',
     label: 'Alice Johnson',
+})();
+
+export const ArabicLabel = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    label: 'محمد علي',
 })();
 
 export const WithStaticImage = createStory<OptionalAvatarProps>(Template, {
@@ -149,6 +164,39 @@ export const WithIcon = createStory<OptionalAvatarProps>(Template, {
     isIcon: true,
 })();
 
+export const WithUnauthenticatedIcon = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    isUnauthenticated: true,
+})();
+
+export const WithLabelAndDisabled = createStory<OptionalAvatarProps>(Template, {
+    tag: 'div',
+    label: 'Alice Johnson',
+    disabled: true,
+})();
+
+export const WithButtonAsImageAndDisabled = createStory<OptionalAvatarProps>(Template, {
+    tag: 'button',
+    src: './static/images/pie-avatar--static-image.jpg',
+    disabled: true,
+})();
+
+export const WithAnchorAsImageAndDisabled = createStory<OptionalAvatarProps>(Template, {
+    tag: 'a',
+    src: './static/images/pie-avatar--static-image.jpg',
+    href: 'https://pie.design',
+    target: '_blank',
+    rel: 'noopener',
+    aria: { label: 'Test label' },
+    disabled: true,
+})();
+
+export const WithButtonAsIconAndDisabled = createStory<OptionalAvatarProps>(Template, {
+    tag: 'button',
+    aria: { label: 'Accessible button' },
+    disabled: true,
+})();
+
 const sizePropOptions = {
     size: [...sizes],
 };
@@ -165,6 +213,12 @@ const variantPropOptions = {
 
 export const VariantVariations = createVariantStory<AvatarProps>(
     ({ variant, isSubtle }) => html`<pie-avatar variant="${ifDefined(variant)}" ?isSubtle="${isSubtle}" label="Alice Johnson"></pie-avatar>`,
+    variantPropOptions,
+    { multiColumn: true },
+);
+
+export const DisabledVariations = createVariantStory<AvatarProps>(
+    ({ variant, isSubtle }) => html`<pie-avatar variant="${ifDefined(variant)}" ?isSubtle="${isSubtle}" ?disabled="${true}" label="Alice Johnson"></pie-avatar>`,
     variantPropOptions,
     { multiColumn: true },
 );

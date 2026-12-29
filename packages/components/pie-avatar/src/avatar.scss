@@ -13,6 +13,11 @@
     @include p.visually-hidden;
 }
 
+.c-avatar-initial {
+    // Own box per initial so joining scripts do not connect adjacent initials.
+    display: inline-block;
+}
+
 .c-avatar {
     --int-states-mixin-bg-color: var(--dt-color-container-inverse);
 
@@ -63,6 +68,7 @@
     }
 }
 
+// Color variants and subtle treatment
 .c-avatar--neutral {
     --int-states-mixin-bg-color: var(--dt-color-container-inverse);
     color: var(--dt-color-content-interactive-primary);
@@ -203,6 +209,16 @@
     }
 }
 
+.c-avatar--unauthenticated {
+    --int-states-mixin-bg-color: var(--dt-color-transparent);
+    color: var(--dt-color-content-default-solid);
+
+    &.c-avatar--button,
+    &.c-avatar--anchor {
+        @include p.interactive-states('--dt-color-transparent', 'transparent');
+    }
+}
+
 .c-avatar--button:has(> .c-avatar--image),
 .c-avatar--anchor:has(> .c-avatar--image) {
     --int-states-mixin-bg-color: var(--dt-color-transparent);
@@ -217,6 +233,31 @@
     @include p.interactive-states('--dt-color-transparent', 'transparent');
 }
 
+// Disabled state
+.c-avatar.is-disabled {
+    --int-states-mixin-bg-color: var(--dt-color-disabled-01);
+    color: var(--dt-color-content-disabled);
+    cursor: default;
+
+    &.c-avatar--anchor {
+        pointer-events: none;
+    }
+}
+
+.c-avatar.is-disabled.c-avatar--unauthenticated {
+    --int-states-mixin-bg-color: var(--dt-color-transparent);
+    color: var(--dt-color-content-disabled-solid);
+}
+
+.c-avatar.is-disabled:has(> .c-avatar--image) {
+    --int-states-mixin-bg-color: var(--dt-color-transparent);
+
+    > .c-avatar--image {
+        opacity: 0.5;
+    }
+}
+
+// Sizes
 .c-avatar--xxsmall {
     --avatar-size: 24px;
     --avatar-font-size: #{p.font-size(--dt-font-caption-size)};

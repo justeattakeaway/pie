@@ -26,6 +26,163 @@
           "Last"
         ],
         "default": "First"
+      },
+      {
+        "name": "Icon button.Replace icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Primary",
+          "Primary - alternative",
+          "Secondary",
+          "Outline",
+          "Translucent",
+          "Ghost",
+          "Ghost secondary",
+          "Ghost secondary dark",
+          "Inverse",
+          "Inverse outline",
+          "Inverse ghost",
+          "Inverse ghost light"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small",
+          "XSmall"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Icon button.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus",
+          "Disabled",
+          "Loading"
+        ],
+        "targetLayer": "Icon button"
+      },
+      {
+        "name": "Chevron / Chevron Left.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron / Chevron Left"
+      },
+      {
+        "name": ".Pagination Control.[𝐓] Number",
+        "type": "TEXT",
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": ".Pagination Control.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active",
+          "Focus"
+        ],
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": ".Pagination Control.Selected",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": ".Pagination Control.Ellipsis",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": ".Pagination Control"
+      },
+      {
+        "name": "Chevron / Chevron Right.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron / Chevron Right"
+      },
+      {
+        "name": "Select Input.Form label",
+        "type": "BOOLEAN",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Assistive text",
+        "type": "BOOLEAN",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Replace leading icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.[𝐓] String",
+        "type": "TEXT",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Leading icon",
+        "type": "BOOLEAN",
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Active - open",
+          "Focus",
+          "Disabled",
+          "Error"
+        ],
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Select Input.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Medium",
+          "Small"
+        ],
+        "targetLayer": "Select Input"
+      },
+      {
+        "name": "Chevron / Chevron Down.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "Chevron / Chevron Down"
       }
     ]
   }

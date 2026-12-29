@@ -3,10 +3,11 @@ import {
 } from 'lit';
 import { PieElement } from '@justeattakeaway/pie-webc-core/src/internals/PieElement';
 import {
-    DelegatesFocusMixin, RtlMixin, safeCustomElement, validPropertyValues,
+    DelegatesFocusMixin, RtlMixin, parentDisabledContext, safeCustomElement, validPropertyValues,
 } from '@justeattakeaway/pie-webc-core';
 import '@justeattakeaway/pie-icons-webc/dist/IconUser.js';
 
+import { consume } from '@lit/context';
 import { property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -62,9 +63,19 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     @property({ type: Boolean })
     public isSubtle: AvatarProps['isSubtle'] = defaultProps.isSubtle;
 
+    @property({ type: Boolean })
+    public isUnauthenticated: AvatarProps['isUnauthenticated'] = defaultProps.isUnauthenticated;
+
+    @property({ type: Boolean })
+    public disabled: AvatarProps['disabled'] = defaultProps.disabled;
+
     @property({ type: String })
     @validPropertyValues(componentSelector, variants, defaultProps.variant)
     public variant = defaultProps.variant;
+
+    @consume({ context: parentDisabledContext, subscribe: true })
+    @state()
+    private _parentDisabled = false;
 
     @query('img')
     private img!: HTMLImageElement;
@@ -95,7 +106,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
             }
 
             return {
-                visual: initials.join(''),
+                visual: initials,
                 screenreader: initials.join(', '), // joins the two words by comma so initials are correctly pronounced by screenreaders
             };
         } catch (error) {
@@ -104,13 +115,16 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
     }
 
     /**
-     * Renders the initials both for visual display and for screen readers.
+     * Renders the initials visually (one box per initial so joining scripts don't connect)
+     * and for screen readers. `dir="auto"` orders initials by the name's script.
      *
      * @private
      */
     private renderInitials (initials: Initials): TemplateResult {
+        const visualInitials = initials.visual.map((initial) => html`<span class="c-avatar-initial" data-test-id="pie-avatar-initial">${initial}</span>`);
+
         return html`
-            <span aria-hidden="true" data-test-id="pie-avatar-initials-visual">${initials.visual}</span>
+            <span aria-hidden="true" dir="auto" data-test-id="pie-avatar-initials-visual">${visualInitials}</span>
             <span class="c-avatar-visuallyHidden" data-test-id="pie-avatar-initials-screenreader">${initials.screenreader}</span>
         `;
     }
@@ -164,6 +178,32 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         this._checkImageError();
     }
 
+    private get _isDisabled (): boolean {
+        return this.disabled || this._parentDisabled;
+    }
+
+    /**
+     * Prevents the default action and stops disabled avatar clicks bubbling beyond the host.
+     *
+     * @private
+     */
+    private _handleClick = (event: MouseEvent): void => {
+        if (this._isDisabled) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    };
+
+    connectedCallback (): void {
+        super.connectedCallback();
+        this.addEventListener('click', this._handleClick);
+    }
+
+    disconnectedCallback (): void {
+        this.removeEventListener('click', this._handleClick);
+        super.disconnectedCallback();
+    }
+
     /**
      * Renders an image.
      * We assign an empty string to the alt attribute for a11y clarity as it explicitly declares the image as decorative
@@ -185,7 +225,7 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
      * @private
      */
     private get avatarContent (): TemplateResult {
-        if (this.isIcon) {
+        if (this.isIcon || this.isUnauthenticated) {
             return this.renderIcon();
         }
 
@@ -219,23 +259,27 @@ export class PieAvatar extends RtlMixin(DelegatesFocusMixin(PieElement)) impleme
         const classes = {
             'c-avatar': true,
             [`c-avatar--${this.size}`]: true,
-            [`c-avatar--${this.variant}`]: true,
-            'c-avatar--subtle': this.isSubtle === true,
+            [`c-avatar--${this.variant}`]: !this.isUnauthenticated,
+            'c-avatar--subtle': !this.isUnauthenticated && this.isSubtle === true,
+            'c-avatar--unauthenticated': this.isUnauthenticated === true,
+            'is-disabled': this._isDisabled,
             'c-avatar--button': tag === 'button',
             'c-avatar--anchor': tag === 'a',
         };
 
         if (tag === 'button') {
-            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}">${content}</button>`;
+            return html`<button data-test-id="pie-avatar-button" class="${classMap(classes)}" aria-label="${ifDefined(aria?.label)}" ?disabled=${this._isDisabled}>${content}</button>`;
         }
 
         if (tag === 'a') {
             return html`<a
                 data-test-id="pie-avatar-anchor"
                 class="${classMap(classes)}"
-                href=${ifDefined(href)}
-                target=${ifDefined(target)}
-                rel=${ifDefined(rel)}
+                href=${ifDefined(this._isDisabled ? undefined : href)}
+                target=${ifDefined(this._isDisabled ? undefined : target)}
+                rel=${ifDefined(this._isDisabled ? undefined : rel)}
+                role=${ifDefined(this._isDisabled ? 'link' : undefined)}
+                aria-disabled=${ifDefined(this._isDisabled ? 'true' : undefined)}
                 aria-label="${ifDefined(aria?.label)}">${content}</a>`;
         }
 

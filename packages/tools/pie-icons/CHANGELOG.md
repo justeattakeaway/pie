@@ -1,5 +1,28 @@
 # Changelog
 
+## 5.36.0
+
+### Minor Changes
+
+- [Added] - Icons ([#3423](https://github.com/justeattakeaway/pie/pull/3423)) by [@pie-design-system-app](https://github.com/apps/pie-design-system-app)
+
+  ## Brand
+
+  - orderpad-filled-large
+  - orderpad-filled
+  - orderpad-large
+  - orderpad
+
+  ## Lock
+
+  - unlock-large
+  - unlock
+
+  ## Technology
+
+  - ai-search-large
+  - ai-search
+
 ## 5.35.2
 
 ### Patch Changes

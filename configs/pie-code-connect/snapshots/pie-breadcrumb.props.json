@@ -60,6 +60,15 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "Chevron.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron"
       }
     ]
   },
@@ -80,6 +89,15 @@
           "False"
         ],
         "default": "False"
+      },
+      {
+        "name": "Chevron / Chevron Left.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron / Chevron Left"
       }
     ]
   }

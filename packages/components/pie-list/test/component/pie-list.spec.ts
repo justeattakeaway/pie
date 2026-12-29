@@ -572,7 +572,7 @@ test.describe('PieList - Component tests', () => {
         });
     });
 
-    test.describe('slotted tag and thumbnail disabled behaviour', () => {
+    test.describe('slotted tag, thumbnail and avatar disabled behaviour', () => {
         // Reads the className of the inner `.c-tag` element inside a pie-tag's shadow root.
         const getTagClass = (page: Page, testId: string) => page.evaluate(
             (id) => document.querySelector(`[data-test-id="${id}"]`)?.shadowRoot?.querySelector('.c-tag')?.className ?? '',
@@ -582,6 +582,12 @@ test.describe('PieList - Component tests', () => {
         // Reads the className of the inner `.c-thumbnail` element inside a pie-thumbnail's shadow root.
         const getThumbnailClass = (page: Page, testId: string) => page.evaluate(
             (id) => document.querySelector(`[data-test-id="${id}"]`)?.shadowRoot?.querySelector('.c-thumbnail')?.className ?? '',
+            testId,
+        );
+
+        // Reads the className of the inner `.c-avatar` element inside a pie-avatar's shadow root.
+        const getAvatarClass = (page: Page, testId: string) => page.evaluate(
+            (id) => document.querySelector(`[data-test-id="${id}"]`)?.shadowRoot?.querySelector('.c-avatar')?.className ?? '',
             testId,
         );
 
@@ -598,6 +604,11 @@ test.describe('PieList - Component tests', () => {
             test('should NOT apply is-disabled to a thumbnail when the list-item is disabled but disabled is not set', async ({ page }) => {
                 // A disabled list-item must not propagate its disabled state to slotted thumbnails.
                 expect(await getThumbnailClass(page, 'thumbnail-disabled-no-dimmed')).not.toContain('is-disabled');
+            });
+
+            test('should NOT apply is-disabled to an avatar when the list-item is disabled but disabled is not set', async ({ page }) => {
+                // A disabled list-item must not propagate its disabled state to slotted avatars.
+                expect(await getAvatarClass(page, 'avatar-disabled-no-disabled')).not.toContain('is-disabled');
             });
         });
 
@@ -618,6 +629,14 @@ test.describe('PieList - Component tests', () => {
                 test('should NOT apply is-disabled to a thumbnail inside an enabled pie-radio-group', async ({ page }) => {
                     expect(await getThumbnailClass(page, 'thumbnail-group-enabled-2')).not.toContain('is-disabled');
                 });
+
+                test('should apply is-disabled to an avatar inside a disabled pie-radio-group', async ({ page }) => {
+                    expect(await getAvatarClass(page, 'avatar-group-disabled')).toContain('is-disabled');
+                });
+
+                test('should NOT apply is-disabled to an avatar inside an enabled pie-radio-group', async ({ page }) => {
+                    expect(await getAvatarClass(page, 'avatar-group-enabled')).not.toContain('is-disabled');
+                });
             });
 
             test.describe('pie-checkbox-group', () => {
@@ -635,6 +654,14 @@ test.describe('PieList - Component tests', () => {
 
                 test('should NOT apply is-disabled to a thumbnail inside an enabled pie-checkbox-group', async ({ page }) => {
                     expect(await getThumbnailClass(page, 'thumbnail-checkbox-group-enabled-2')).not.toContain('is-disabled');
+                });
+
+                test('should apply is-disabled to an avatar inside a disabled pie-checkbox-group', async ({ page }) => {
+                    expect(await getAvatarClass(page, 'avatar-checkbox-group-disabled')).toContain('is-disabled');
+                });
+
+                test('should NOT apply is-disabled to an avatar inside an enabled pie-checkbox-group', async ({ page }) => {
+                    expect(await getAvatarClass(page, 'avatar-checkbox-group-enabled')).not.toContain('is-disabled');
                 });
             });
         });

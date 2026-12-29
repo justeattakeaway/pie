@@ -6,6 +6,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Default"
   },
@@ -16,6 +20,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Default"
   },
@@ -26,6 +34,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Default"
   },
@@ -36,6 +48,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Default"
   },
@@ -46,6 +62,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Default"
   },
@@ -56,6 +76,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Default"
   },
@@ -66,6 +90,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Default"
   },
@@ -76,6 +104,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Default"
   },
@@ -86,6 +118,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Hover"
   },
@@ -96,6 +132,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Hover"
   },
@@ -106,6 +146,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Hover"
   },
@@ -116,6 +160,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Hover"
   },
@@ -126,6 +174,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Hover"
   },
@@ -136,6 +188,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Hover"
   },
@@ -146,6 +202,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Hover"
   },
@@ -156,6 +216,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Hover"
   },
@@ -166,6 +230,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Active"
   },
@@ -176,6 +244,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Active"
   },
@@ -186,6 +258,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Active"
   },
@@ -196,6 +272,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Active"
   },
@@ -206,6 +286,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Active"
   },
@@ -216,6 +300,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Active"
   },
@@ -226,6 +314,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Active"
   },
@@ -236,6 +328,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Active"
   },
@@ -246,6 +342,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Focus"
   },
@@ -256,6 +356,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Focus"
   },
@@ -266,6 +370,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Focus"
   },
@@ -276,6 +384,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Focus"
   },
@@ -286,6 +398,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Focus"
   },
@@ -296,6 +412,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Focus"
   },
@@ -306,6 +426,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Focus"
   },
@@ -316,6 +440,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Focus"
   },
@@ -326,6 +454,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Error"
   },
@@ -336,6 +468,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Error"
   },
@@ -346,6 +482,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Error"
   },
@@ -356,6 +496,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Error"
   },
@@ -366,6 +510,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Error"
   },
@@ -376,6 +524,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Error"
   },
@@ -386,6 +538,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Error"
   },
@@ -396,6 +552,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     status=\"error\">\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Error"
   },
@@ -406,6 +566,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=False, State=Disabled"
   },
@@ -416,6 +580,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=False, State=Disabled"
   },
@@ -426,6 +594,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=False, State=Disabled"
   },
@@ -436,6 +608,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=False, State=Disabled"
   },
@@ -446,6 +622,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=false, Selected=True, State=Disabled"
   },
@@ -456,6 +636,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=false, Selected=True, State=Disabled"
   },
@@ -466,6 +650,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=false, Secondary text=true, Selected=True, State=Disabled"
   },
@@ -476,6 +664,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-radio/src/index.ts",
     "success": true,
     "snippet": "<PieRadio\n     value=\"Label\"\n     checked\n     disabled>\n    Label\n</PieRadio>",
+    "imports": [
+      "import { PieRadio } from '@justeattakeaway/pie-webc/react/radio.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Label=true, Secondary text=true, Selected=True, State=Disabled"
   }

@@ -62,9 +62,21 @@ export interface AvatarProps {
     variant?: typeof variants[number];
 
     /**
-    * When true, renders the avatar with the subtle colour treatment.
+    * When true, renders the avatar with subtle styling.
     */
     isSubtle?: boolean;
+
+    /**
+    * When true, renders the avatar with the user icon using the unauthenticated styling.
+    */
+    isUnauthenticated?: boolean;
+
+    /**
+    * When true, renders the avatar in a disabled state. Interactive avatars (`tag` of `a` or `button`)
+    * cannot be activated, are skipped by Tab and have disabled styling applied. Also applied
+    * automatically when the avatar is inside a disabled `pie-radio-group` or `pie-checkbox-group`.
+    */
+    disabled?: boolean;
 
     /**
      * When set to true, applies border on the image variant of the pie-avatar.
@@ -79,10 +91,12 @@ export const defaultProps: DefaultProps = {
     size: 'small',
     variant: 'neutral',
     isSubtle: false,
+    isUnauthenticated: false,
+    disabled: false,
     hasOutline: false,
 };
 
 export type Initials = {
-    visual: string,
+    visual: string[],
     screenreader: string
 }

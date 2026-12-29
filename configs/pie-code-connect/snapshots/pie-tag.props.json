@@ -70,6 +70,15 @@
           "True"
         ],
         "default": "False"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
       }
     ]
   },
@@ -121,6 +130,15 @@
           "Disabled"
         ],
         "default": "Default"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
       }
     ]
   }

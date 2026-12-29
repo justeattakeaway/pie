@@ -50,6 +50,27 @@
           "Loading"
         ],
         "default": "Default"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
+      },
+      {
+        "name": "Spinner.Variant",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Brand",
+          "Secondary",
+          "Secondary dark",
+          "Inverse",
+          "Inverse light"
+        ],
+        "targetLayer": "Spinner"
       }
     ]
   }

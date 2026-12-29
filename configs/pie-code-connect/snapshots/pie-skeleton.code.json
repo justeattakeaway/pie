@@ -6,6 +6,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n    >\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Box, Colour=Default"
   },
@@ -16,6 +20,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"circle\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Circle, Colour=Default"
   },
@@ -26,6 +34,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"pill\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Pill, Colour=Default"
   },
@@ -36,6 +48,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"text\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Text, Colour=Default"
   },
@@ -46,6 +62,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"star\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=1 Star, Colour=Default"
   },
@@ -56,6 +76,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"star\"\n     stars={5}>\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=5 Stars, Colour=Default"
   },
@@ -66,6 +90,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     variant=\"strong\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Box, Colour=Strong"
   },
@@ -76,6 +104,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"circle\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Circle, Colour=Strong"
   },
@@ -86,6 +118,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"pill\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Pill, Colour=Strong"
   },
@@ -96,6 +132,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"text\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Text, Colour=Strong"
   },
@@ -106,6 +146,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"strong\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=1 Star, Colour=Strong"
   },
@@ -116,6 +160,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"strong\"\n     stars={5}>\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=5 Stars, Colour=Strong"
   },
@@ -126,6 +174,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     variant=\"subtle\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Box, Colour=Subtle"
   },
@@ -136,6 +188,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"circle\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Circle, Colour=Subtle"
   },
@@ -146,6 +202,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"pill\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Pill, Colour=Subtle"
   },
@@ -156,6 +216,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"text\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=Text, Colour=Subtle"
   },
@@ -166,6 +230,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"subtle\">\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=1 Star, Colour=Subtle"
   },
@@ -176,6 +244,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-skeleton/src/index.ts",
     "success": true,
     "snippet": "<PieSkeleton\n     shape=\"star\"\n     variant=\"subtle\"\n     stars={5}>\n</PieSkeleton>",
+    "imports": [
+      "import { PieSkeleton } from '@justeattakeaway/pie-webc/react/skeleton.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Type=5 Stars, Colour=Subtle"
   }

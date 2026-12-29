@@ -147,9 +147,8 @@ async function main () {
     const answer = await prompt('\nUpdate all snapshots with the new output? (y/N) ');
 
     if (answer === 'y' || answer === 'yes') {
-        // A component whose preview failed only has a new snapshot for the check that
-        // succeeded. Writing it would leave a mixed baseline pair (one fresh file,
-        //  one stale), so skip that component entirely and leave both files alone.
+        // Skip components with a failed preview so a partial update cannot leave a
+        // mixture of fresh and stale baselines behind.
         const writable = diffs.filter(({ component }) => !failedComponents.has(component));
         const skipped = diffs.filter(({ component }) => failedComponents.has(component));
 

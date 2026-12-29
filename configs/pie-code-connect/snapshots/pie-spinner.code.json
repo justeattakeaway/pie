@@ -6,6 +6,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-spinner/src/index.ts",
     "success": true,
     "snippet": "<PieSpinner\n    >\n</PieSpinner>",
+    "imports": [
+      "import { PieSpinner } from '@justeattakeaway/pie-webc/react/spinner.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Brand"
   },
@@ -16,6 +20,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-spinner/src/index.ts",
     "success": true,
     "snippet": "<PieSpinner\n     variant=\"secondary\">\n</PieSpinner>",
+    "imports": [
+      "import { PieSpinner } from '@justeattakeaway/pie-webc/react/spinner.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Secondary"
   },
@@ -26,6 +34,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-spinner/src/index.ts",
     "success": true,
     "snippet": "<PieSpinner\n     variant=\"secondary-dark\">\n</PieSpinner>",
+    "imports": [
+      "import { PieSpinner } from '@justeattakeaway/pie-webc/react/spinner.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Secondary dark"
   },
@@ -36,6 +48,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-spinner/src/index.ts",
     "success": true,
     "snippet": "<PieSpinner\n     variant=\"inverse\">\n</PieSpinner>",
+    "imports": [
+      "import { PieSpinner } from '@justeattakeaway/pie-webc/react/spinner.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse"
   },
@@ -46,6 +62,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-spinner/src/index.ts",
     "success": true,
     "snippet": "<PieSpinner\n     variant=\"inverse-light\">\n</PieSpinner>",
+    "imports": [
+      "import { PieSpinner } from '@justeattakeaway/pie-webc/react/spinner.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse light"
   }

@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-checkbox
 
+## 1.4.18
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @justeattakeaway/pie-assistive-text@1.0.24
+
 ## 1.4.17
 
 ### Patch Changes

@@ -80,6 +80,65 @@
           "True"
         ],
         "default": "False"
+      },
+      {
+        "name": "Placeholder / Icon only.size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Placeholder / Icon only"
+      },
+      {
+        "name": "Chevron / Chevron Down.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "Chevron / Chevron Down"
+      },
+      {
+        "name": "Divider.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Orientation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Horizontal",
+          "Vertical"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Type",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Inverse"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Divider.Label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Divider"
+      },
+      {
+        "name": "Chevron / Chevron Up.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Chevron / Chevron Up"
       }
     ]
   }

@@ -369,6 +369,14 @@
                 {
                     "name": "brand-highlight",
                     "displayName": "Brand Highlight"
+                },
+                {
+                    "name": "orderpad",
+                    "displayName": "Orderpad"
+                },
+                {
+                    "name": "orderpad-filled",
+                    "displayName": "Orderpad Filled"
                 }
             ]
         },
@@ -1579,6 +1587,10 @@
                 {
                     "name": "lock",
                     "displayName": "Lock"
+                },
+                {
+                    "name": "unlock",
+                    "displayName": "Unlock"
                 }
             ]
         },
@@ -2635,6 +2647,10 @@
                 {
                     "name": "ai-filled",
                     "displayName": "Ai Filled"
+                },
+                {
+                    "name": "ai-search",
+                    "displayName": "Ai Search"
                 },
                 {
                     "name": "at-symbol",

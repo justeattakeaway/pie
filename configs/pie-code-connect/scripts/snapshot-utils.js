@@ -10,24 +10,49 @@ const CONFIG = './config/figma-react-components-batch.config.json';
 // The batch manifest with the list of what actually gets published.
 const MANIFEST = path.join(ROOT, 'components.figma.batch.json');
 
-// 500 is both the CLI's default and its hard maximum (a higher value is rejected).
-// Pinning it keeps snapshot sizes predictable and the baseline stable if that
-// default ever changes upstream.
-const MAX_COMBINATIONS = 500;
+// Preloaded into the Figma CLI process so its fetch calls retry Figma API 429s.
+const FETCH_RETRY_PRELOAD = path.join(__dirname, 'fetch-retry-preload.js');
+
+// A full run averages about 4 Figma API calls per component; Figma's rate limit
+// rejects bursts around 50 requests/minute, so leave a clear gap between previews.
+const PREVIEW_INTERVAL_MS = 5000;
+
+let lastPreviewFinishedAt = 0;
+
+function sleepSync (ms) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function waitForPreviewSlot () {
+    const remaining = PREVIEW_INTERVAL_MS - (Date.now() - lastPreviewFinishedAt);
+
+    if (remaining > 0) {
+        sleepSync(remaining);
+    }
+}
+
+function previewEnv () {
+    const existing = process.env.NODE_OPTIONS ? `${process.env.NODE_OPTIONS} ` : '';
+
+    return {
+        ...process.env,
+        NODE_OPTIONS: `${existing}--require=${FETCH_RETRY_PRELOAD}`,
+    };
+}
 
 /**
- * The two previews that together make up one component's baseline, named for what they
- * capture rather than for the CLI flag that produces them:
+ * The previews that make up one component's baseline, named for what they capture
+ * rather than for the CLI flag that produces them.
  *
- * - `props` is the component's Figma property surface — its properties and variants.
- * - `code` is the code the design system renders for every property combination.
- *
- * `--max-combinations` is only valid alongside `--all` — the CLI exits with an error if
- * it is passed on its own, and ignores it under `--inspect`.
+ * Code snapshots are temporarily disabled. Exposing nested component properties has
+ * increased the number of possible combinations well beyond the CLI's 500-combination
+ * limit, so comparing at most 500 no longer provides reliable observability.
+ * Restore the `code` check (`--all --max-combinations 500`) once combination sampling
+ * has been addressed.
  */
 const CHECKS = [
+    // `props` is the component's Figma property surface — its properties and variants.
     { label: 'props', flags: ['--inspect'] },
-    { label: 'code', flags: ['--all', '--max-combinations', MAX_COMBINATIONS] },
 ];
 
 /**
@@ -240,6 +265,9 @@ function runPreview (templateFile, flags) {
         throw new Error(`${templateFile} has not been built — check the manifest entry and run \`yarn build:react\``);
     }
 
+    // Keep request rate under Figma's limit between component previews.
+    waitForPreviewSlot();
+
     // The CLI calls `process.exit(1)` right after printing its JSON when nothing
     // rendered. Through a pipe that write is asynchronous, so the exit cuts the output
     // off at the 64KB pipe buffer and leaves unparseable JSON. Writes to a file are
@@ -257,10 +285,12 @@ function runPreview (templateFile, flags) {
             {
                 cwd: ROOT,
                 encoding: 'utf8',
+                env: previewEnv(),
                 stdio: ['ignore', stdoutFd, 'pipe'],
             },
         );
     } finally {
+        lastPreviewFinishedAt = Date.now();
         fs.closeSync(stdoutFd);
         stdout = fs.readFileSync(stdoutPath, 'utf8');
         fs.rmSync(tempDir, { recursive: true, force: true });

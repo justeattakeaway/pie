@@ -6,6 +6,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n    >\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Default, State=Default"
   },
@@ -16,6 +20,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Outline, State=Default"
   },
@@ -26,6 +34,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse, State=Default"
   },
@@ -36,6 +48,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline-inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse Outline, State=Default"
   },
@@ -46,6 +62,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n    >\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Default, State=Hover"
   },
@@ -56,6 +76,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Outline, State=Hover"
   },
@@ -66,6 +90,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse, State=Hover"
   },
@@ -76,6 +104,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline-inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse Outline, State=Hover"
   },
@@ -86,6 +118,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n    >\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Default, State=Active"
   },
@@ -96,6 +132,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Outline, State=Active"
   },
@@ -106,6 +146,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse, State=Active"
   },
@@ -116,6 +160,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline-inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse Outline, State=Active"
   },
@@ -126,6 +174,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n    >\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Default, State=Focus"
   },
@@ -136,6 +188,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Outline, State=Focus"
   },
@@ -146,6 +202,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse, State=Focus"
   },
@@ -156,6 +216,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline-inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse Outline, State=Focus"
   },
@@ -166,6 +230,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n    >\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Default, State=Drag"
   },
@@ -176,6 +244,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Outline, State=Drag"
   },
@@ -186,6 +258,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse, State=Drag"
   },
@@ -196,6 +272,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline-inverse\">\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse Outline, State=Drag"
   },
@@ -206,6 +286,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     disabled>\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Default, State=Disabled"
   },
@@ -216,6 +300,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline\"\n     disabled>\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Outline, State=Disabled"
   },
@@ -226,6 +314,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"inverse\"\n     disabled>\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse, State=Disabled"
   },
@@ -236,6 +328,10 @@
     "source": "https://github.com/justeattakeaway/pie/tree/main/packages/components/pie-card/src/index.ts",
     "success": true,
     "snippet": "<PieCard\n     variant=\"outline-inverse\"\n     disabled>\n    \n</PieCard>",
+    "imports": [
+      "import { PieCard } from '@justeattakeaway/pie-webc/react/card.js'"
+    ],
+    "functions": [],
     "language": "React",
     "propertyCombinationLabel": "Variant=Inverse Outline, State=Disabled"
   }

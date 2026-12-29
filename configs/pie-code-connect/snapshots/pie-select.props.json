@@ -50,6 +50,234 @@
           "Small"
         ],
         "default": "Medium"
+      },
+      {
+        "name": "Form label.Tooltip icon",
+        "type": "INSTANCE_SWAP",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.[𝐓] Multiline label",
+        "type": "TEXT",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Optional",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.[𝐓] Label",
+        "type": "TEXT",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Help tooltip",
+        "type": "BOOLEAN",
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Form label.Multiline label",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Form label"
+      },
+      {
+        "name": "Chevron / Chevron Down.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "Chevron / Chevron Down"
+      },
+      {
+        "name": "Assistive text.[𝐓] Assistive text",
+        "type": "TEXT",
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Assistive text.Validation",
+        "type": "VARIANT",
+        "variantOptions": [
+          "None",
+          "Success",
+          "Error"
+        ],
+        "targetLayer": "Assistive text"
+      },
+      {
+        "name": "Popover.Select...",
+        "type": "BOOLEAN",
+        "targetLayer": "Popover"
+      },
+      {
+        "name": "Popover.Grouped options",
+        "type": "VARIANT",
+        "variantOptions": [
+          "False",
+          "True"
+        ],
+        "targetLayer": "Popover"
+      },
+      {
+        "name": "Select....[𝐓] Option",
+        "type": "TEXT",
+        "targetLayer": "Select..."
+      },
+      {
+        "name": "Select....Selected",
+        "type": "BOOLEAN",
+        "targetLayer": "Select..."
+      },
+      {
+        "name": "Select....State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Disabled"
+        ],
+        "targetLayer": "Select..."
+      },
+      {
+        "name": "Functionality / Check.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Functionality / Check"
+      },
+      {
+        "name": "Option 1.[𝐓] Option",
+        "type": "TEXT",
+        "targetLayer": "Option 1"
+      },
+      {
+        "name": "Option 1.Selected",
+        "type": "BOOLEAN",
+        "targetLayer": "Option 1"
+      },
+      {
+        "name": "Option 1.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Disabled"
+        ],
+        "targetLayer": "Option 1"
+      },
+      {
+        "name": "Option 2.[𝐓] Option",
+        "type": "TEXT",
+        "targetLayer": "Option 2"
+      },
+      {
+        "name": "Option 2.Selected",
+        "type": "BOOLEAN",
+        "targetLayer": "Option 2"
+      },
+      {
+        "name": "Option 2.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Disabled"
+        ],
+        "targetLayer": "Option 2"
+      },
+      {
+        "name": "Option 3.[𝐓] Option",
+        "type": "TEXT",
+        "targetLayer": "Option 3"
+      },
+      {
+        "name": "Option 3.Selected",
+        "type": "BOOLEAN",
+        "targetLayer": "Option 3"
+      },
+      {
+        "name": "Option 3.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Disabled"
+        ],
+        "targetLayer": "Option 3"
+      },
+      {
+        "name": "Option 4.[𝐓] Option",
+        "type": "TEXT",
+        "targetLayer": "Option 4"
+      },
+      {
+        "name": "Option 4.Selected",
+        "type": "BOOLEAN",
+        "targetLayer": "Option 4"
+      },
+      {
+        "name": "Option 4.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Disabled"
+        ],
+        "targetLayer": "Option 4"
+      },
+      {
+        "name": "Option 5.[𝐓] Option",
+        "type": "TEXT",
+        "targetLayer": "Option 5"
+      },
+      {
+        "name": "Option 5.Selected",
+        "type": "BOOLEAN",
+        "targetLayer": "Option 5"
+      },
+      {
+        "name": "Option 5.State",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Default",
+          "Hover",
+          "Disabled"
+        ],
+        "targetLayer": "Option 5"
+      },
+      {
+        "name": "ChevronDown.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Large",
+          "Small"
+        ],
+        "targetLayer": "ChevronDown"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Size",
+        "type": "VARIANT",
+        "variantOptions": [
+          "Small",
+          "Large"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
+      },
+      {
+        "name": "Alert & Info / Alert Circle.Fill",
+        "type": "VARIANT",
+        "variantOptions": [
+          "True",
+          "False"
+        ],
+        "targetLayer": "Alert & Info / Alert Circle"
       }
     ]
   }
