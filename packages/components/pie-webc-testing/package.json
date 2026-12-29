@@ -21,7 +21,7 @@
     "lint:scripts:fix": "run -T eslint . --fix"
   },
   "devDependencies": {
-    "@justeattakeaway/pie-css": "1.9.4"
+    "@justeattakeaway/pie-css": "1.9.5"
   },
   "peerDependencies": {
     "@axe-core/playwright": "^4.11.3",

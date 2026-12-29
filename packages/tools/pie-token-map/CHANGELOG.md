@@ -1,5 +1,12 @@
 # @justeattakeaway/pie-token-map
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [[`a68ddea`](https://github.com/justeattakeaway/pie/commit/a68ddea1828ab8377c618c7499e0b68580cfeb00)]:
+  - @justeat/pie-design-tokens@7.17.0
+
 ## 0.3.2
 
 ### Patch Changes
