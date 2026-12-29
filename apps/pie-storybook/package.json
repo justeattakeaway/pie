@@ -1,6 +1,6 @@
 {
   "name": "@justeattakeaway/pie-storybook",
-  "version": "1.93.3",
+  "version": "1.93.4",
   "private": true,
   "description": "Storybook for PIE Design System components",
   "scripts": {
@@ -16,8 +16,8 @@
   "author": "Just Eat Takeaway.com - Design System Team",
   "license": "Apache-2.0",
   "dependencies": {
-    "@justeat/pie-design-tokens": "7.16.1",
-    "@justeattakeaway/pie-css": "1.9.4",
+    "@justeat/pie-design-tokens": "7.17.0",
+    "@justeattakeaway/pie-css": "1.9.5",
     "@justeattakeaway/pie-icons-webc": "1.33.0",
     "@justeattakeaway/pie-webc": "1.4.3",
     "dompurify": "3.5.2"
