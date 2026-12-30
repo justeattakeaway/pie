@@ -2,7 +2,7 @@
   "name": "@justeattakeaway/pie-docs",
   "private": true,
   "description": "Documentation website for the PIE design system",
-  "version": "5.27.12",
+  "version": "5.27.13",
   "main": "index.js",
   "keywords": [],
   "author": "Just Eat Takeaway.com - Design System Team",
