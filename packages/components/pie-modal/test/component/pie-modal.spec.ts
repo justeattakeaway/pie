@@ -648,6 +648,42 @@ test.describe('actions', () => {
     });
 });
 
+test.describe('Props: `backgroundColor`', () => {
+    test('should map the deprecated `brand-01` value to `brand-02` and emit a warning when set at runtime', async ({ page }) => {
+        // Arrange
+        const modalDefaultPage = new ModalDefaultPage(page);
+        await modalDefaultPage.load(sharedProps);
+
+        const warningPromise = page.waitForEvent(
+            'console',
+            (message) => message.type() === 'warning' && message.text().includes('brand-01'),
+        );
+
+        // Act
+        await page.evaluate(() => {
+            const modal = document.querySelector('pie-modal') as unknown as { backgroundColor: string } | null;
+            if (modal) {
+                modal.backgroundColor = 'brand-01';
+            } else {
+                throw new Error('Modal not found');
+            }
+        });
+
+        const warning = await warningPromise;
+
+        // Assert
+        expect(warning.text()).toContain('no longer supported');
+        expect(warning.text()).toContain('brand-02');
+        await expect(modalDefaultPage.modalComponent.componentLocator).toHaveClass(/c-modal--bg-brand-02/);
+
+        const backgroundColor = await page.evaluate(() => {
+            const modal = document.querySelector('pie-modal') as unknown as { backgroundColor: string } | null;
+            return modal?.backgroundColor;
+        });
+        expect(backgroundColor).toBe('brand-02');
+    });
+});
+
 test.describe('Props: `aria`', () => {
     test.describe('when aria exist', () => {
         test('should render component elements with the correct aria-labels', async ({ page }) => {
@@ -884,7 +920,6 @@ test.describe('`image` slot', () => {
             const bgColorToButtonVariant = {
                 default: 'ghost-secondary',
                 subtle: 'ghost-secondary',
-                'brand-01': 'ghost-secondary-dark',
                 'brand-02': 'ghost-secondary',
                 'brand-03': 'ghost-secondary-dark',
                 'brand-03-subtle': 'ghost-secondary',
@@ -980,7 +1015,6 @@ test.describe('`image` slot', () => {
                             const bgColorToButtonVariant = {
                                 default: 'ghost-secondary',
                                 subtle: 'ghost-secondary',
-                                'brand-01': 'ghost-secondary-dark',
                                 'brand-02': 'ghost-secondary',
                                 'brand-03': 'ghost-secondary-dark',
                                 'brand-03-subtle': 'ghost-secondary',
@@ -1046,7 +1080,6 @@ test.describe('`image` slot', () => {
                             const bgColorToButtonVariant = {
                                 default: 'secondary',
                                 subtle: 'secondary',
-                                'brand-01': 'secondary',
                                 'brand-02': 'secondary',
                                 'brand-03': 'secondary',
                                 'brand-03-subtle': 'secondary',

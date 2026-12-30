@@ -41,6 +41,12 @@ export * from './defs';
 
 const componentSelector = 'pie-modal';
 
+type BackgroundColor = typeof backgroundColors[number];
+
+const deprecatedBackgroundColors: Record<string, BackgroundColor> = {
+    'brand-01': 'brand-02',
+};
+
 export interface ModalEventDetail {
     targetModal: PieModal;
 }
@@ -110,8 +116,31 @@ export class PieModal extends PieElement implements ModalProps {
     public supportingAction: ModalProps['supportingAction'];
 
     @property({ type: String })
-    @validPropertyValues(componentSelector, backgroundColors, defaultProps.backgroundColor)
-    public backgroundColor = defaultProps.backgroundColor;
+    public get backgroundColor (): BackgroundColor {
+        return this._backgroundColor;
+    }
+
+    public set backgroundColor (value: BackgroundColor) {
+        const deprecatedReplacement = deprecatedBackgroundColors[value as string];
+
+        if (deprecatedReplacement) {
+            console.warn(`<${componentSelector}> The "${value}" value for property "backgroundColor" is no longer supported. Falling back to "${deprecatedReplacement}".`);
+            this._backgroundColor = deprecatedReplacement;
+            return;
+        }
+
+        if (!backgroundColors.includes(value)) {
+            console.error(
+                `<${componentSelector}> Invalid value "${value}" provided for property "backgroundColor".`,
+                `Must be one of: ${backgroundColors.join(' | ')}.`,
+                `Falling back to default value: "${defaultProps.backgroundColor}"`,
+            );
+            this._backgroundColor = defaultProps.backgroundColor;
+            return;
+        }
+
+        this._backgroundColor = value;
+    }
 
     @property({ type: String })
     public imageSlotMode: ModalProps['imageSlotMode'];
@@ -122,6 +151,8 @@ export class PieModal extends PieElement implements ModalProps {
 
     @query('dialog')
     private _dialog!: HTMLDialogElement;
+
+    private _backgroundColor = defaultProps.backgroundColor;
 
     private _scrollableContainer: HTMLElement | null = null;
 
