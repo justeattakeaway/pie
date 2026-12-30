@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.27.13
+
+### Patch Changes
+
+- [Updated] - Dropdown Android and iOS docs pages ([#3409](https://github.com/justeattakeaway/pie/pull/3409)) by [@tingting-lau](https://github.com/tingting-lau)
+
+  [Added] - Dropdown search Android and iOS docs pages
+
 ## 5.27.12
 
 ### Patch Changes
