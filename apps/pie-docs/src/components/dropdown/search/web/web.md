@@ -427,7 +427,7 @@ Users can select a single option from the popover list and the popover will clos
 
 #### Removing a selection
 
-The user can remove the selection by clicking the clear icon within the field.
+To remove the current selection, the user must select the alternative option from the dropdown.
 
 {% notification {
     type: "information",

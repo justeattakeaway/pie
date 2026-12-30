@@ -731,6 +731,11 @@
           "description": "Neutral container background with opacity for Android.",
           "globalToken": "$color-truffle-20 @95%"
         },
+        "android-container-decorative": {
+          "category": "containerBackgrounds",
+          "description": "Decorative container background with opacity for Android.",
+          "globalToken": "$color-white @44%"
+        },
         "android-container-prominent": {
           "category": "containerBackgrounds",
           "description": "Prominent container background with opacity for Android.",
@@ -1497,6 +1502,11 @@
           "category": "containerBackgrounds",
           "description": "Neutral container background with opacity for Android.",
           "globalToken": "$color-truffle-70 @85%"
+        },
+        "android-container-decorative": {
+          "category": "containerBackgrounds",
+          "description": "Decorative container background with opacity for Android.",
+          "globalToken": "$color-truffle-90 @44%"
         },
         "android-container-prominent": {
           "category": "containerBackgrounds",

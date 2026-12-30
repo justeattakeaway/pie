@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.17.0
+
+### Minor Changes
+
+- [Added] - Added `android-container-decorative` alias token ([#3432](https://github.com/justeattakeaway/pie/pull/3432)) by [@fernandofranca](https://github.com/fernandofranca)
+
 ## 7.16.1
 
 ### Patch Changes

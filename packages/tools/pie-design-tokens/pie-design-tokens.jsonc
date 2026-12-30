@@ -1053,6 +1053,7 @@
 
             "android-container-base": "white|0.95",
             "android-container-neutral": "truffle-20|0.95",
+            "android-container-decorative": "white|0.44",
             "android-container-prominent": "white|0.82",
             "android-container-base-dark": "truffle-90|0.95",
 
@@ -1259,6 +1260,7 @@
 
             "android-container-base": "white|0.95",
             "android-container-neutral": "truffle-20|0.95",
+            "android-container-decorative": "white|0.44",
             "android-container-prominent": "white|0.82",
             "android-container-base-dark": "truffle-90|0.95",
 
@@ -1465,6 +1467,7 @@
 
             "android-container-base": "truffle-90|0.95",
             "android-container-neutral": "truffle-70|0.85",
+            "android-container-decorative": "truffle-90|0.44",
             "android-container-prominent": "truffle-90|0.95",
             "android-container-base-dark": "truffle-90|0.95",
 
@@ -1671,6 +1674,7 @@
 
             "android-container-base": "truffle-90|0.95",
             "android-container-neutral": "truffle-70|0.85",
+            "android-container-decorative": "truffle-90|0.44",
             "android-container-prominent": "truffle-90|0.95",
             "android-container-base-dark": "truffle-90|0.95",
 
