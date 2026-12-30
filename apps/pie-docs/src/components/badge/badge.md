@@ -1,8 +1,8 @@
 ---
 eleventyNavigation:
     key: 'Badge'
-    parent: Components
-    order: 5
+    parent: badges
+    order: 1
     url: /components/badge/
 permalink: false
 ---
